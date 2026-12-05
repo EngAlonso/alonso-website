@@ -1,4 +1,4 @@
-# ŞæÇÚÏ ÇáÚãá İí ÇáãÔÑæÚ
-- ÈÚÏ ÇáÇäÊåÇÁ ãä Ãí ÊÚÏíá ÈÑãÌí Ãæ ÅÖÇİÉ ãáİÇÊ íØáÈåÇ ÇáãÓÊÎÏã¡ Şã İæÑÇğ ÈÊäİíĞ ÇáÃãÑ ÇáÊÇáí áÑİÚ ÇáÊÍÏíËÇÊ Úáì GitHub:
-  git add . && git commit -m "æÕİ ãÎÊÕÑ ááÊÚÏíá" && git push
-- áÇ ÊäÊÙÑ Ãä íØáÈ ãäß ÇáãÓÊÎÏã ÇáÑİÚ¡ ÇÌÚá ÇáÑİÚ ÎØæÉ ÊáŞÇÆíÉ ÈÚÏ ßá ÊÚÏíá.
+# Project Workflow Rules
+- After completing any code edit or file change requested by the user, immediately run:
+  git add . && git commit -m "chore: update website" && git push
+- Always push changes to GitHub automatically without waiting for the user to ask.
