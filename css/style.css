@@ -947,8 +947,9 @@ footer .container {
 
 .footer-bottom {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
   align-items: center;
+  gap: 12px;
   border-top: 1px solid var(--border);
   padding-top: 22px;
   font-size: 0.85rem;
