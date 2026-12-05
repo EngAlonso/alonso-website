@@ -242,6 +242,23 @@ header.hidden {
   filter: drop-shadow(0 4px 6px rgba(42, 182, 115, 0.35));
 }
 
+.nav-logo {
+  width: 34px;
+  height: 34px;
+  mix-blend-mode: lighten;
+  filter: brightness(1.1) contrast(1.1);
+  border-radius: 6px;
+}
+
+.footer-logo {
+  width: 130px;
+  height: auto;
+  mix-blend-mode: lighten;
+  margin-bottom: 16px;
+  border-radius: 10px;
+  filter: brightness(1.05) contrast(1.05);
+}
+
 .nav-links {
   display: flex;
   gap: 32px;
