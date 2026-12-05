@@ -27,10 +27,10 @@
     document.documentElement.lang = isRTL ? "en" : "ar";
     langToggle.textContent = isRTL ? "AR" : "EN";
 
-    // In a real app, this would require a full translation dictionary.
-    // For now, this just switches the layout direction.
-    // You'll need to manually translate the text content or use a library.
-    alert("Layout switched to " + (isRTL ? "LTR" : "RTL") + ". Note: Text content needs manual translation.");
+    // Handle elements with data-en and data-ar attributes
+    document.querySelectorAll("[data-en][data-ar]").forEach(el => {
+      el.textContent = isRTL ? el.getAttribute("data-en") : el.getAttribute("data-ar");
+    });
   });
 
   // ---------- Footer year ----------
