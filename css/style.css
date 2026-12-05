@@ -236,6 +236,14 @@ header.hidden {
   color: var(--text);
 }
 
+.brand-1 {
+  color: var(--green);
+}
+
+.brand-2 {
+  color: var(--text);
+}
+
 .brand img {
   width: 34px;
   height: 34px;
