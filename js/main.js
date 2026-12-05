@@ -18,6 +18,20 @@
   const filterBtns = document.querySelectorAll(".filter-btn");
   const projectCards = document.querySelectorAll(".project-card");
   const yearEl = document.getElementById("year");
+  const langToggle = document.getElementById("lang-toggle");
+
+  // ---------- Language Switcher ----------
+  langToggle.addEventListener("click", () => {
+    const isRTL = document.documentElement.dir === "rtl";
+    document.documentElement.dir = isRTL ? "ltr" : "rtl";
+    document.documentElement.lang = isRTL ? "en" : "ar";
+    langToggle.textContent = isRTL ? "AR" : "EN";
+
+    // In a real app, this would require a full translation dictionary.
+    // For now, this just switches the layout direction.
+    // You'll need to manually translate the text content or use a library.
+    alert("Layout switched to " + (isRTL ? "LTR" : "RTL") + ". Note: Text content needs manual translation.");
+  });
 
   // ---------- Footer year ----------
   if (yearEl) {

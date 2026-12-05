@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ALONSO | Web Design & Development</title>
-  <meta name="description" content="موقع بورتفوليو احترافي ومودرن لمصمم ومطور ويب — ALONSO" />
+  <meta name="description" content="A professional and modern portfolio website for a web designer and developer — ALONSO" />
   <link rel="preload" as="image" href="assets/logo.svg" />
   <link rel="icon" href="logo/image_c0bf5656.jpg" type="image/jpeg" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
   <!-- Accessibility skip link -->
-  <a href="#main" class="skip-link">انتقل إلى المحتوى الرئيسي</a>
+  <a href="#main" class="skip-link">Skip to main content</a>
 
   <!-- Background decorations -->
   <div class="bg-blobs">
@@ -23,23 +23,24 @@
   <!-- Header / Navbar -->
   <header>
     <nav class="navbar container">
-      <a href="#" class="brand" aria-label="ALONSO الرئيسية">
-        <img src="logo/image_ed57ea1.jpg" alt="شعار ALONSO" class="nav-logo" />
+      <a href="#" class="brand" aria-label="ALONSO Home">
+        <img src="logo/image_ed57ea1.jpg" alt="ALONSO Logo" class="nav-logo" />
         <span><span class="brand-1">ALO</span><span class="brand-2">NSO</span></span>
       </a>
 
       <ul class="nav-links">
-        <li><a href="#home">الرئيسية</a></li>
-        <li><a href="#about">عنّي</a></li>
-        <li><a href="#services">الخدمات</a></li>
-        <li><a href="#projects">الأعمال</a></li>
-        <li><a href="#contact">اتصل بي</a></li>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
 
       <div class="nav-actions">
-        <button class="theme-toggle" aria-label="Switch to dark mode" title="الوضع الفاتح/الداكن">🌙</button>
-        <a href="#contact" class="btn btn-primary btn-sm">اتصل بي</a>
-        <button class="mobile-menu-btn" aria-expanded="false" aria-label="Open menu" title="القائمة">
+        <button class="lang-toggle" id="lang-toggle" aria-label="Switch language">AR</button>
+        <button class="theme-toggle" aria-label="Switch to dark mode" title="Toggle light/dark mode">🌙</button>
+        <a href="#contact" class="btn btn-primary btn-sm">Contact Me</a>
+        <button class="mobile-menu-btn" aria-expanded="false" aria-label="Open menu" title="Menu">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -49,25 +50,25 @@
   <!-- Hero -->
   <section id="home" class="hero">
     <div class="hero-content container reveal reveal-delay-1">
-      <div class="badge">مصمم ومطور ويب</div>
-      <h1>أبني تجارب رقمية <span class="highlight">متميزة</span> لعالم الويب</h1>
-      <p>تصميم واجهات مستخدم حديثة، وتطوير مواقع سريعة الاستجابة بلمسة إبداعية تقنّية، مع التركيز على الأداء وتجربة المستخدم.</p>
+      <div class="badge">Web Designer & Developer</div>
+      <h1>Building <span class="highlight">Exceptional</span> Digital Experiences</h1>
+      <p>Modern UI design and responsive web development with a creative technical touch, focusing on performance and user experience.</p>
       <div class="hero-actions">
-        <a href="#projects" class="btn btn-primary">معرض الأعمال</a>
-        <a href="#contact" class="btn btn-outline">اتصل بي</a>
+        <a href="#projects" class="btn btn-primary">My Work</a>
+        <a href="#contact" class="btn btn-outline">Contact Me</a>
       </div>
       <div class="hero-stats reveal reveal-delay-3">
         <div class="stat-item">
           <span class="number" data-target="50">0</span>
-          <span class="label">مشروع منجز</span>
+          <span class="label">Projects</span>
         </div>
         <div class="stat-item">
           <span class="number" data-target="5">0</span>
-          <span class="label">سنة خبرة</span>
+          <span class="label">Years Exp</span>
         </div>
         <div class="stat-item">
           <span class="number" data-target="100">0</span>
-          <span class="label">عميل راضٍ</span>
+          <span class="label">Happy Clients</span>
         </div>
       </div>
     </div>
@@ -77,25 +78,25 @@
   <section id="about" class="section-padding reveal reveal-delay-2">
     <div class="container about-grid">
       <div class="about-text">
-        <h2>عنّي</h2>
-        <p>مرحباً، أنا ألونسو — مصمم ومطور ويب شغوف بصناعة واجهات مستخدم أنيقة وسهلة الاستخدام، وتطوير تطبيقات ويب عالية الأداء باستخدام أحدث التقنيات.</p>
+        <h2>About Me</h2>
+        <p>Hello, I'm Alonso — a web designer and developer passionate about creating elegant, user-friendly interfaces and developing high-performance web applications using the latest technologies.</p>
         <p>A collected portfolio of web design and development work that blends creativity with clean engineering. I care about accessible, responsive interfaces and meaningful digital experiences.</p>
         <div class="about-stats">
           <div class="stat-card reveal reveal-delay-3">
             <span class="number" data-target="50">0</span>
-            <span class="label">مشروع</span>
+            <span class="label">Projects</span>
           </div>
           <div class="stat-card reveal reveal-delay-1">
             <span class="number" data-target="5">0</span>
-            <span class="label">سنة خبرة</span>
+            <span class="label">Years Exp</span>
           </div>
         </div>
       </div>
       <div class="about-visual reveal reveal-delay-1">
         <div class="visual-card">
           <div class="tag">Web Design & Development</div>
-          <h3>تصميم. تطوير. إلهام.</h3>
-          <p>أعمل على تحويل الأفكار إلى منتجات رقمية واقعية، مع اهتمام بكل تفصيلة من تجربة المستخدم حتى 마지막 سطر من الكود.</p>
+          <h3>Design. Develop. Inspire.</h3>
+          <p>I turn ideas into digital products, paying attention to every detail from user experience to the very last line of code.</p>
         </div>
       </div>
     </div>
@@ -104,29 +105,29 @@
   <!-- Services -->
   <section id="services" class="section-padding reveal reveal-delay-2">
     <div class="container">
-      <h2 class="section-title">الخدمات</h2>
-      <p class="section-subtitle">ما أقدمه من خدمات في تصميم وتطوير الويب</p>
+      <h2 class="section-title">Services</h2>
+      <p class="section-subtitle">What I offer in web design and development</p>
 
       <div class="services-grid">
         <article class="service-card reveal reveal-delay-1">
           <div class="service-icon">🎨</div>
-          <h3>تصميم واجهات المستخدم</h3>
-          <p>تصميم واجهات حديثة وجذابة تضع تجربة المستخدم في المقدمة، مع اهتمام بالتفاصيل البصرية وسهولة الاستخدام.</p>
+          <h3>UI Design</h3>
+          <p>Modern and attractive interfaces that prioritize user experience, with a focus on visual details and usability.</p>
         </article>
         <article class="service-card reveal reveal-delay-2">
           <div class="service-icon">💻</div>
-          <h3>تطوير الواجهات الأمامية</h3>
-          <p>تطوير واجهات أمامية سريعة الاستجابة ومتينة باستخدام HTML5 وCSS3 وJavaScript moderna، تعمل على جميع الأجهزة.</p>
+          <h3>Frontend Development</h3>
+          <p>Fast, responsive, and robust frontend development using HTML5, CSS3, and modern JavaScript, working on all devices.</p>
         </article>
         <article class="service-card reveal reveal-delay-3">
           <div class="service-icon">📱</div>
-          <h3>تصميم متجاوب</h3>
-          <p>ضمان عمل موقعك بشكل مثالي على الهواتف المحمولة والأجهزة اللوحية وأجهزة سطح المكتب على حد سواء.</p>
+          <h3>Responsive Design</h3>
+          <p>Ensuring your website works perfectly on mobile phones, tablets, and desktops alike.</p>
         </article>
         <article class="service-card reveal reveal-delay-1">
           <div class="service-icon">⚡</div>
-          <h3>تحسين الأداء</h3>
-          <p>تحسين سرعة تحميل المواقع وأداء الصفحات لضمان تجربة سلسة للمستخدمين وتصدر نتائج محركات البحث.</p>
+          <h3>Performance Optimization</h3>
+          <p>Optimizing website loading speed and page performance to ensure a smooth user experience and better search engine rankings.</p>
         </article>
       </div>
     </div>
@@ -135,14 +136,14 @@
   <!-- Projects -->
   <section id="projects" class="section-padding reveal reveal-delay-2">
     <div class="container">
-      <h2 class="section-title">أحدث أعمالي</h2>
-      <p class="section-subtitle">مجموعة من المشاريع التي صممتها وطوّرتها</p>
+      <h2 class="section-title">My Latest Work</h2>
+      <p class="section-subtitle">A collection of projects I have designed and developed</p>
 
       <div class="filter-tabs">
-        <button class="filter-btn active" data-filter="all">الكل</button>
-        <button class="filter-btn" data-filter="design">تصميم</button>
-        <button class="filter-btn" data-filter="development">تطوير</button>
-        <button class="filter-btn" data-filter="branding">هوية بصرية</button>
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="design">Design</button>
+        <button class="filter-btn" data-filter="development">Development</button>
+        <button class="filter-btn" data-filter="branding">Branding</button>
       </div>
 
       <div class="projects-grid">
@@ -153,11 +154,11 @@
             </div>
           </div>
           <div class="project-info">
-            <h3>لوحة تحكم تحليلية</h3>
-            <p>تصميم لوحة تحكم شاملة لعرض البيانات والتحليلات بوضوح وسهولة.</p>
+            <h3>Analytics Dashboard</h3>
+            <p>Comprehensive dashboard design to display data and analytics clearly and easily.</p>
             <div class="project-meta">
-              <span>تصميم واجهة</span>
-              <a href="#" class="project-link">عرض المشروع <span>→</span></a>
+              <span>UI Design</span>
+              <a href="#" class="project-link">View Project <span>→</span></a>
             </div>
           </div>
         </article>
@@ -168,11 +169,11 @@
             </div>
           </div>
           <div class="project-info">
-            <h3>متجر إلكتروني</h3>
-            <p>متجر إلكتروني كامل يتيح للمستخدمين تصفح المنتجات وإتمام عمليات الشراء بسهولة.</p>
+            <h3>E-commerce Store</h3>
+            <p>Full e-commerce store allowing users to browse products and complete purchases easily.</p>
             <div class="project-meta">
-              <span>تطوير ويب</span>
-              <a href="#" class="project-link">عرض المشروع <span>→</span></a>
+              <span>Web Development</span>
+              <a href="#" class="project-link">View Project <span>→</span></a>
             </div>
           </div>
         </article>
@@ -183,11 +184,11 @@
             </div>
           </div>
           <div class="project-info">
-            <h3>هوية علامة تجارية</h3>
-            <p>هوية بصرية متكاملة لعلامة تجارية ناشئة تشمل الشعار، الألوان، والمواد التسويقية.</p>
+            <h3>Brand Identity</h3>
+            <p>Integrated visual identity for an emerging brand including logo, colors, and marketing materials.</p>
             <div class="project-meta">
-              <span>هوية بصرية</span>
-              <a href="#" class="project-link">عرض المشروع <span>→</span></a>
+              <span>Branding</span>
+              <a href="#" class="project-link">View Project <span>→</span></a>
             </div>
           </div>
         </article>
@@ -198,11 +199,11 @@
             </div>
           </div>
           <div class="project-info">
-            <h3>موقع شركة ناشئة</h3>
-            <p>موقع شركة ناشئة سريع الاستجابة يعرض الخدمات والمنتجات بأسلوب احترافي وحديث.</p>
+            <h3>Startup Website</h3>
+            <p>Responsive startup website displaying services and products in a professional and modern style.</p>
             <div class="project-meta">
-              <span>تطوير</span>
-              <a href="#" class="project-link">عرض المشروع <span>→</span></a>
+              <span>Development</span>
+              <a href="#" class="project-link">View Project <span>→</span></a>
             </div>
           </div>
         </article>
@@ -213,11 +214,11 @@
             </div>
           </div>
           <div class="project-info">
-            <h3>تطبيق تتبع اللياقة</h3>
-            <p>تطبيق للهواتف الذكية يساعد المستخدمين على تتبع تمارينهم الرياضية وأهدافهم الصحية.</p>
+            <h3>Fitness Tracking App</h3>
+            <p>Smartphone app helping users track their workouts and health goals.</p>
             <div class="project-meta">
-              <span>تصميم تطبيق</span>
-              <a href="#" class="project-link">عرض المشروع <span>→</span></a>
+              <span>App Design</span>
+              <a href="#" class="project-link">View Project <span>→</span></a>
             </div>
           </div>
         </article>
@@ -228,11 +229,11 @@
             </div>
           </div>
           <div class="project-info">
-            <h3>صفحة هبوط لخدمة SaaS</h3>
-            <p>صفحة هبوط تحويلية لبرنامج سحابي تركز على إقناع الزائر وتسجيله في الخدمة.</p>
+            <h3>SaaS Landing Page</h3>
+            <p>High-converting landing page for a SaaS program focused on convincing visitors to sign up.</p>
             <div class="project-meta">
-              <span>صفحة هبوط</span>
-              <a href="#" class="project-link">عرض المشروع <span>→</span></a>
+              <span>Landing Page</span>
+              <a href="#" class="project-link">View Project <span>→</span></a>
             </div>
           </div>
         </article>
@@ -244,28 +245,28 @@
   <section id="contact" class="section-padding reveal reveal-delay-2" id="main">
     <div class="container contact-grid">
       <div class="contact-info reveal reveal-delay-1">
-        <h2>تواصل معي</h2>
-        <p>لديك فكرة أو مشروع؟ أود سماعها. أرسل لي رسالتك وسأرد عليك في أقرب وقت ممكن.</p>
+        <h2>Contact Me</h2>
+        <p>Have an idea or a project? I'd love to hear it. Send me a message and I'll get back to you as soon as possible.</p>
 
         <div class="contact-details">
           <div class="contact-item">
             <div class="icon">✉️</div>
             <div>
-              <h4>البريد الإلكتروني</h4>
+              <h4>Email</h4>
               <p>hello@alonso.design</p>
             </div>
           </div>
           <div class="contact-item">
             <div class="icon">📍</div>
             <div>
-              <h4>الموقع</h4>
-              <p>الرياض، المملكة العربية السعودية</p>
+              <h4>Location</h4>
+              <p>Riyadh, Saudi Arabia</p>
             </div>
           </div>
           <div class="contact-item">
             <div class="icon">📞</div>
             <div>
-              <h4>الهاتف</h4>
+              <h4>Phone</h4>
               <p>+966 50 000 0000</p>
             </div>
           </div>
@@ -281,27 +282,27 @@
 
       <div class="contact-form reveal reveal-delay-2">
         <form id="contact-form" novalidate>
-          <h2>أرسل لي رسالة</h2>
-          <p>املأ النموذج أدناه وسأتواصل معك خلال 24 ساعة.</p>
+          <h2>Send a Message</h2>
+          <p>Fill out the form below and I'll get back to you within 24 hours.</p>
 
           <div class="form-group">
-            <label for="name">الاسم الكامل</label>
-            <input type="text" id="name" name="name" placeholder="أدخل اسمك" required />
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter your name" required />
           </div>
           <div class="form-group">
-            <label for="email">البريد الإلكتروني</label>
+            <label for="email">Email</label>
             <input type="email" id="email" name="email" placeholder="example@email.com" required />
           </div>
           <div class="form-group">
-            <label for="subject">الموضوع</label>
-            <input type="text" id="subject" name="subject" placeholder="موضوع رسالتك" required />
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" placeholder="Subject of your message" required />
           </div>
           <div class="form-group">
-            <label for="message">الرسالة</label>
-            <textarea id="message" name="message" placeholder="اكتب رسالتك هنا..." required></textarea>
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Type your message here..." required></textarea>
           </div>
           <div class="form-status"></div>
-          <button type="submit" class="btn btn-primary">إرسال الرسالة</button>
+          <button type="submit" class="btn btn-primary">Send Message</button>
         </form>
       </div>
     </div>
@@ -312,25 +313,25 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="#" class="brand" aria-label="ALONSO الرئيسية">
-            <img src="logo/image_c0bf5656.jpg" alt="شعار ALONSO" class="footer-brand-icon" />
+          <a href="#" class="brand" aria-label="ALONSO Home">
+            <img src="logo/image_c0bf5656.jpg" alt="ALONSO Icon" class="footer-brand-icon" />
             <span><span class="brand-1">ALO</span><span class="brand-2">NSO</span></span>
           </a>
-          <p>تصميم وتطوير مواقع ويب moderna، مع تركيز على الجمال البصري، الأداء، وتجربة المستخدم.</p>
+          <p>Modern web design and development, focusing on aesthetics, performance, and user experience.</p>
         </div>
         <div class="footer-links">
           <div>
-            <h4>الروابط السريعة</h4>
+            <h4>Quick Links</h4>
             <ul>
-              <li><a href="#home">الرئيسية</a></li>
-              <li><a href="#about">عنّي</a></li>
-              <li><a href="#services">الخدمات</a></li>
-              <li><a href="#projects">الأعمال</a></li>
-              <li><a href="#contact">اتصل بي</a></li>
+              <li><a href="#home">Home</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#services">Services</a></li>
+              <li><a href="#projects">Projects</a></li>
+              <li><a href="#contact">Contact</a></li>
             </ul>
           </div>
           <div>
-            <h4>تواصل معي</h4>
+            <h4>Contact</h4>
             <ul>
               <li><a href="mailto:hello@alonso.design">hello@alonso.design</a></li>
               <li><a href="https://github.com/EngAlonso" target="_blank" rel="noopener">GitHub</a></li>
@@ -341,14 +342,14 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>&copy; <span id="year">2026</span> ALONSO. جميع الحقوق محفوظة.</span>
-        <span>مصمم ومطور بواسطة <a href="#" style="color:var(--green); font-weight:700">ALONSO</a></span>
+        <span>&copy; <span id="year">2026</span> ALONSO. All rights reserved.</span>
+        <span>Designed and developed by <a href="#" style="color:var(--green); font-weight:700">ALONSO</a></span>
       </div>
     </div>
   </footer>
 
   <!-- Back to top -->
-  <button class="back-to-top" aria-label="العودة إلى الأعلى" title="العودة إلى الأعلى">↑</button>
+  <button class="back-to-top" aria-label="Back to top" title="Back to top">↑</button>
 
   <script src="js/main.js"></script>
 </body>
