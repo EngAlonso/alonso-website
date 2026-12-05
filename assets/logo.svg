@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-label="ALONSO logo">
+  <defs>
+    <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2AB673" />
+      <stop offset="100%" stop-color="#146348" />
+    </linearGradient>
+  </defs>
+  <!-- Brand mark: four grid blocks + center accent -->
+  <path d="M8 26h4v-8H8zm10 0h4v-8h-4zM6 10h4V6H6zm10 0h4V6h-4z" fill="url(#logoGrad)" />
+  <path d="M16 26h4v-8h-4z" fill="#F2F2ED" />
+  <circle cx="20" cy="20" r="2" fill="#146348" />
+</svg>
