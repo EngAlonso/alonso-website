@@ -23,20 +23,97 @@
 
   // language toggle (syncs with main site)
   const langBtn = document.getElementById("admin-lang");
-  console.log("admin-lang button:", langBtn);
   function currentLang() { return localStorage.getItem("alonso-lang") || "en"; }
   function setLangBtn() { langBtn.textContent = currentLang() === "ar" ? "EN" : "AR"; }
+
+  const adminTranslations = {
+    en: {
+      "overview": "Overview", "content": "Content", "theme": "Colors & Theme",
+      "backgrounds": "Backgrounds", "submissions": "Submissions",
+      "viewSite": "← View Site", "save": "Save Changes",
+      "statSubmissions": "Total Submissions", "statUnread": "Unread", "statEdits": "Saved Edits",
+      "hint": "Use the sidebar to manage site content, colors, backgrounds, and view form submissions.",
+      "contentHint": "Edit text keys. Changes apply to the main site after Save.",
+      "add": "Add", "clearAll": "Clear All", "footerBg": "Footer background image URL",
+      "bodyBg": "Body background image URL (optional)", "bgHint": "Leave empty to use default.",
+      "themeHint": "Colors are saved to the site theme on Save.",
+      "title": "Admin Panel"
+    },
+    ar: {
+      "overview": "نظرة عامة", "content": "المحتوى", "theme": "الألوان والثيم",
+      "backgrounds": "الخلفيات", "submissions": "الطلبات",
+      "viewSite": "← عرض الموقع", "save": "حفظ التغييرات",
+      "statSubmissions": "إجمالي الطلبات", "statUnread": "غير مقروء", "statEdits": "تعديلات محفوظة",
+      "hint": "استخدم القائمة الجانبية لإدارة محتوى الموقع والألوان والخلفيات وعرض طلبات النموذج.",
+      "contentHint": "عدّل مفاتيح النصوص. التغييرات تُطبق على الموقع الرئيسي بعد الحفظ.",
+      "add": "إضافة", "clearAll": "مسح الكل", "footerBg": "رابط صورة خلفية التذييل",
+      "bodyBg": "رابط صورة خلفية الجسم (اختياري)", "bgHint": "اتركه فارغاً لاستخدام الافتراضي.",
+      "themeHint": "الألوان تُحفظ في ثيم الموقع عند الحفظ.",
+      "title": "لوحة التحكم"
+    }
+  };
+
+  function applyAdminLanguage(lang) {
+    const t = adminTranslations[lang] || adminTranslations.en;
+    const isAr = lang === "ar";
+    document.documentElement.lang = lang;
+    document.documentElement.dir = isAr ? "rtl" : "ltr";
+    document.body.style.fontFamily = isAr ? '"Cairo", "Noto Sans Arabic", system-ui, sans-serif' : "";
+    document.title = t.title;
+
+    // nav buttons
+    document.querySelectorAll(".admin-nav-btn").forEach((b) => {
+      const key = b.dataset.view;
+      if (t[key]) b.textContent = t[key];
+    });
+    // view title
+    const activeBtn = document.querySelector(".admin-nav-btn.active");
+    if (activeBtn) document.getElementById("admin-title").textContent = activeBtn.textContent;
+    // view site link
+    const back = document.querySelector(".admin-back");
+    if (back) back.textContent = t.viewSite;
+    // save button
+    const saveBtn = document.getElementById("save-all");
+    if (saveBtn) saveBtn.textContent = t.save;
+    // stat labels
+    const labels = document.querySelectorAll(".admin-card-label");
+    const statKeys = [t.statSubmissions, t.statUnread, t.statEdits];
+    labels.forEach((l, i) => { if (statKeys[i]) l.textContent = statKeys[i]; });
+    // hints
+    const hints = document.querySelectorAll(".admin-hint");
+    if (hints[0]) hints[0].textContent = t.hint;
+    if (hints[1]) hints[1].textContent = t.contentHint;
+    if (hints[2]) hints[2].textContent = t.themeHint;
+    if (hints[3]) hints[3].textContent = t.bgHint;
+    // add button
+    const addBtn = document.getElementById("add-content");
+    if (addBtn) addBtn.textContent = t.add;
+    // clear submissions
+    const clearBtn = document.getElementById("clear-submissions");
+    if (clearBtn) clearBtn.textContent = t.clearAll;
+    // background labels
+    document.querySelectorAll("label").forEach((lbl) => {
+      const inp = lbl.querySelector("input");
+      if (!inp) return;
+      if (inp.id === "footer-bg") lbl.childNodes[0].textContent = t.footerBg + " ";
+      if (inp.id === "body-bg") lbl.childNodes[0].textContent = t.bodyBg + " ";
+    });
+
+    setLangBtn();
+  }
+
   langBtn.addEventListener("click", () => {
-    console.log("Language button clicked");
     const next = currentLang() === "ar" ? "en" : "ar";
     localStorage.setItem("alonso-lang", next);
-    setLangBtn();
+    applyAdminLanguage(next);
     // notify other tabs (storage event)
     window.dispatchEvent(new StorageEvent("storage", { key: "alonso-lang", newValue: next }));
     // notify same window (custom event)
     window.dispatchEvent(new CustomEvent("alonso-lang-change", { detail: { lang: next } }));
   });
-  setLangBtn();
+
+  // init
+  applyAdminLanguage(currentLang());
 
   // theme inputs
   document.querySelectorAll("[data-var]").forEach((inp) => {
