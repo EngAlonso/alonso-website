@@ -23,9 +23,11 @@
 
   // language toggle (syncs with main site)
   const langBtn = document.getElementById("admin-lang");
+  console.log("admin-lang button:", langBtn);
   function currentLang() { return localStorage.getItem("alonso-lang") || "en"; }
   function setLangBtn() { langBtn.textContent = currentLang() === "ar" ? "EN" : "AR"; }
   langBtn.addEventListener("click", () => {
+    console.log("Language button clicked");
     const next = currentLang() === "ar" ? "en" : "ar";
     localStorage.setItem("alonso-lang", next);
     setLangBtn();
