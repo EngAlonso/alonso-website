@@ -29,10 +29,10 @@
     const next = currentLang() === "ar" ? "en" : "ar";
     localStorage.setItem("alonso-lang", next);
     setLangBtn();
-    // trigger language change on main site (if open in another tab)
+    // notify other tabs (storage event)
     window.dispatchEvent(new StorageEvent("storage", { key: "alonso-lang", newValue: next }));
-    // also apply immediately if on same page (unlikely but safe)
-    try { window.opener?.applyLanguage?.(next); } catch {}
+    // notify same window (custom event)
+    window.dispatchEvent(new CustomEvent("alonso-lang-change", { detail: { lang: next } }));
   });
   setLangBtn();
 

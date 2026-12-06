@@ -505,6 +505,10 @@
       applyLanguage(e.newValue);
     }
   });
+  // listen for language changes from admin panel (same window)
+  window.addEventListener("alonso-lang-change", (e) => {
+    if (e.detail?.lang) applyLanguage(e.detail.lang);
+  });
 
   // ---------- Init language ----------
   applyLanguage(currentLang());
