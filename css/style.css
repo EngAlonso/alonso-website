@@ -960,25 +960,9 @@ footer .container {
   gap: 15px;
 }
 
-.footer-copyright {
-  order: 1;
-}
-
-.footer-designed {
-  order: 2;
-}
-
-/* RTL layout for footer bottom */
+/* RTL: direction: rtl on html makes flexbox reverse naturally with space-between */
 [dir="rtl"] .footer-bottom-row {
   direction: rtl;
-}
-
-[dir="rtl"] .footer-copyright {
-  order: 2;
-}
-
-[dir="rtl"] .footer-designed {
-  order: 1;
 }
 
 .made-with-love {
