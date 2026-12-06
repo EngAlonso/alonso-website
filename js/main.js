@@ -499,6 +499,13 @@
     });
   }
 
+  // listen for language changes from admin panel (other tab)
+  window.addEventListener("storage", (e) => {
+    if (e.key === "alonso-lang" && e.newValue) {
+      applyLanguage(e.newValue);
+    }
+  });
+
   // ---------- Init language ----------
   applyLanguage(currentLang());
   applyOverrides();

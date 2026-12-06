@@ -21,6 +21,21 @@
     });
   });
 
+  // language toggle (syncs with main site)
+  const langBtn = document.getElementById("admin-lang");
+  function currentLang() { return localStorage.getItem("alonso-lang") || "en"; }
+  function setLangBtn() { langBtn.textContent = currentLang() === "ar" ? "EN" : "AR"; }
+  langBtn.addEventListener("click", () => {
+    const next = currentLang() === "ar" ? "en" : "ar";
+    localStorage.setItem("alonso-lang", next);
+    setLangBtn();
+    // trigger language change on main site (if open in another tab)
+    window.dispatchEvent(new StorageEvent("storage", { key: "alonso-lang", newValue: next }));
+    // also apply immediately if on same page (unlikely but safe)
+    try { window.opener?.applyLanguage?.(next); } catch {}
+  });
+  setLangBtn();
+
   // theme inputs
   document.querySelectorAll("[data-var]").forEach((inp) => {
     inp.addEventListener("input", (e) => {
