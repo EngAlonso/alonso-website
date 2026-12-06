@@ -269,6 +269,8 @@
       : "";
 
     localStorage.setItem("alonso-lang", lang);
+    // re-apply admin content overrides after language switch
+    applyOverrides();
   }
 
   function toggleLanguage() {
@@ -293,6 +295,8 @@
       isLight ? translations[currentLang()]["theme.dark"] : translations[currentLang()]["theme.light"]
     );
     localStorage.setItem("alonso-theme", isLight ? "dark" : "light");
+    // re-apply admin theme/background overrides after theme switch
+    applyOverrides();
   });
 
   function currentLang() {
@@ -497,4 +501,5 @@
 
   // ---------- Init language ----------
   applyLanguage(currentLang());
+  applyOverrides();
 })();
