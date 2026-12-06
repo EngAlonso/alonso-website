@@ -287,6 +287,7 @@
   themeToggle.addEventListener("click", () => {
     const isLight = document.documentElement.dataset.theme === "light";
     document.documentElement.dataset.theme = isLight ? "dark" : "light";
+    themeToggle.textContent = isLight ? "🌙" : "☀️";
     themeToggle.setAttribute(
       "aria-label",
       isLight ? translations[currentLang()]["theme.dark"] : translations[currentLang()]["theme.light"]
@@ -301,6 +302,7 @@
   const savedTheme = localStorage.getItem("alonso-theme");
   if (savedTheme) {
     document.documentElement.dataset.theme = savedTheme;
+    themeToggle.textContent = savedTheme === "light" ? "☀️" : "🌙";
   }
 
   // ---------- Mobile menu ----------

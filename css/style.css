@@ -19,6 +19,17 @@
     "Helvetica Neue", Arial, "Noto Sans Arabic", "Segoe UI Arabic", sans-serif;
 }
 
+:root[data-theme="light"] {
+  --bg: #f5f7fa;
+  --green: #2AB673;
+  --green-dark: #146348;
+  --text: #1a1a1a;
+  --text-muted: #555;
+  --card-bg: rgba(0, 0, 0, 0.04);
+  --border: rgba(42, 182, 115, 0.25);
+  --shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.15);
+}
+
 /* ---------- Reset ---------- */
 * {
   margin: 0;
