@@ -3,15 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ALONSO | Web Design & Development</title>
-  <meta name="description" content="A professional and modern portfolio website for a web designer and developer — ALONSO" />
+  <title data-i18n="page.title">ALONSO | Web Design & Development</title>
+  <meta name="description" data-i18n="page.description" content="A professional and modern portfolio website for a web designer and developer — ALONSO" />
   <link rel="preload" as="image" href="assets/logo.svg" />
   <link rel="icon" href="logo/image_c0bf5656.jpg" type="image/jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
   <!-- Accessibility skip link -->
-  <a href="#main" class="skip-link">Skip to main content</a>
+  <a href="#main" class="skip-link" data-i18n="skipLink">Skip to main content</a>
 
   <!-- Background decorations -->
   <div class="bg-blobs">
@@ -29,17 +32,17 @@
       </a>
 
       <ul class="nav-links">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#home" data-i18n="nav.home">Home</a></li>
+        <li><a href="#about" data-i18n="nav.about">About</a></li>
+        <li><a href="#services" data-i18n="nav.services">Services</a></li>
+        <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
       </ul>
 
       <div class="nav-actions">
-        <button class="lang-toggle" id="lang-toggle" aria-label="Switch language">AR</button>
+        <button class="lang-toggle" id="lang-toggle" data-i18n="lang.toggle" data-i18n-placeholder="lang.toggleAria" aria-label="Switch language">AR</button>
         <button class="theme-toggle" aria-label="Switch to dark mode" title="Toggle light/dark mode">🌙</button>
-        <a href="#contact" class="btn btn-primary btn-sm">Contact Me</a>
+        <a href="#contact" class="btn btn-primary btn-sm" data-i18n="nav.contactMe">Contact Me</a>
         <button class="mobile-menu-btn" aria-expanded="false" aria-label="Open menu" title="Menu">
           <span></span><span></span><span></span>
         </button>
@@ -50,25 +53,25 @@
   <!-- Hero -->
   <section id="home" class="hero">
     <div class="hero-content container reveal reveal-delay-1">
-      <div class="badge">Web Designer & Developer</div>
-      <h1>Building <span class="highlight">Exceptional</span> Digital Experiences</h1>
-      <p>Modern UI design and responsive web development with a creative technical touch, focusing on performance and user experience.</p>
+      <div class="badge" data-i18n="hero.badge">Web Designer & Developer</div>
+      <h1 data-i18n="hero.title" data-i18n-html="true">Building <span class="highlight">Exceptional</span> Digital Experiences</h1>
+      <p data-i18n="hero.subtitle">Modern UI design and responsive web development with a creative technical touch, focusing on performance and user experience.</p>
       <div class="hero-actions">
-        <a href="#projects" class="btn btn-primary">My Work</a>
-        <a href="#contact" class="btn btn-outline">Contact Me</a>
+        <a href="#projects" class="btn btn-primary" data-i18n="hero.myWork">My Work</a>
+        <a href="#contact" class="btn btn-outline" data-i18n="hero.contactMe">Contact Me</a>
       </div>
       <div class="hero-stats reveal reveal-delay-3">
         <div class="stat-item">
           <span class="number" data-target="50">0</span>
-          <span class="label">Projects</span>
+          <span class="label" data-i18n="hero.projects">Projects</span>
         </div>
         <div class="stat-item">
           <span class="number" data-target="5">0</span>
-          <span class="label">Years Exp</span>
+          <span class="label" data-i18n="hero.yearsExp">Years Exp</span>
         </div>
         <div class="stat-item">
           <span class="number" data-target="100">0</span>
-          <span class="label">Happy Clients</span>
+          <span class="label" data-i18n="hero.happyClients">Happy Clients</span>
         </div>
       </div>
     </div>
@@ -78,25 +81,25 @@
   <section id="about" class="section-padding reveal reveal-delay-2">
     <div class="container about-grid">
       <div class="about-text">
-        <h2>About Me</h2>
-        <p>Hello, I'm Alonso — a web designer and developer passionate about creating elegant, user-friendly interfaces and developing high-performance web applications using the latest technologies.</p>
-        <p>A collected portfolio of web design and development work that blends creativity with clean engineering. I care about accessible, responsive interfaces and meaningful digital experiences.</p>
+        <h2 data-i18n="about.title">About Me</h2>
+        <p data-i18n="about.p1">Hello, I'm Alonso — a web designer and developer passionate about creating elegant, user-friendly interfaces and developing high-performance web applications using the latest technologies.</p>
+        <p data-i18n="about.p2">A collected portfolio of web design and development work that blends creativity with clean engineering. I care about accessible, responsive interfaces and meaningful digital experiences.</p>
         <div class="about-stats">
           <div class="stat-card reveal reveal-delay-3">
             <span class="number" data-target="50">0</span>
-            <span class="label">Projects</span>
+            <span class="label" data-i18n="about.projects">Projects</span>
           </div>
           <div class="stat-card reveal reveal-delay-1">
             <span class="number" data-target="5">0</span>
-            <span class="label">Years Exp</span>
+            <span class="label" data-i18n="about.yearsExp">Years Exp</span>
           </div>
         </div>
       </div>
       <div class="about-visual reveal reveal-delay-1">
         <div class="visual-card">
-          <div class="tag">Web Design & Development</div>
-          <h3>Design. Develop. Inspire.</h3>
-          <p>I turn ideas into digital products, paying attention to every detail from user experience to the very last line of code.</p>
+          <div class="tag" data-i18n="about.tag">Web Design & Development</div>
+          <h3 data-i18n="about.visualTitle">Design. Develop. Inspire.</h3>
+          <p data-i18n="about.visualText">I turn ideas into digital products, paying attention to every detail from user experience to the very last line of code.</p>
         </div>
       </div>
     </div>
@@ -105,29 +108,29 @@
   <!-- Services -->
   <section id="services" class="section-padding reveal reveal-delay-2">
     <div class="container">
-      <h2 class="section-title">Services</h2>
-      <p class="section-subtitle">What I offer in web design and development</p>
+      <h2 class="section-title" data-i18n="services.title">Services</h2>
+      <p class="section-subtitle" data-i18n="services.subtitle">What I offer in web design and development</p>
 
       <div class="services-grid">
         <article class="service-card reveal reveal-delay-1">
           <div class="service-icon">🎨</div>
-          <h3>UI Design</h3>
-          <p>Modern and attractive interfaces that prioritize user experience, with a focus on visual details and usability.</p>
+          <h3 data-i18n="services.ui.title">UI Design</h3>
+          <p data-i18n="services.ui.text">Modern and attractive interfaces that prioritize user experience, with a focus on visual details and usability.</p>
         </article>
         <article class="service-card reveal reveal-delay-2">
           <div class="service-icon">💻</div>
-          <h3>Frontend Development</h3>
-          <p>Fast, responsive, and robust frontend development using HTML5, CSS3, and modern JavaScript, working on all devices.</p>
+          <h3 data-i18n="services.frontend.title">Frontend Development</h3>
+          <p data-i18n="services.frontend.text">Fast, responsive, and robust frontend development using HTML5, CSS3, and modern JavaScript, working on all devices.</p>
         </article>
         <article class="service-card reveal reveal-delay-3">
           <div class="service-icon">📱</div>
-          <h3>Responsive Design</h3>
-          <p>Ensuring your website works perfectly on mobile phones, tablets, and desktops alike.</p>
+          <h3 data-i18n="services.responsive.title">Responsive Design</h3>
+          <p data-i18n="services.responsive.text">Ensuring your website works perfectly on mobile phones, tablets, and desktops alike.</p>
         </article>
         <article class="service-card reveal reveal-delay-1">
           <div class="service-icon">⚡</div>
-          <h3>Performance Optimization</h3>
-          <p>Optimizing website loading speed and page performance to ensure a smooth user experience and better search engine rankings.</p>
+          <h3 data-i18n="services.perf.title">Performance Optimization</h3>
+          <p data-i18n="services.perf.text">Optimizing website loading speed and page performance to ensure a smooth user experience and better search engine rankings.</p>
         </article>
       </div>
     </div>
@@ -136,104 +139,104 @@
   <!-- Projects -->
   <section id="projects" class="section-padding reveal reveal-delay-2">
     <div class="container">
-      <h2 class="section-title">My Latest Work</h2>
-      <p class="section-subtitle">A collection of projects I have designed and developed</p>
+      <h2 class="section-title" data-i18n="projects.title">My Latest Work</h2>
+      <p class="section-subtitle" data-i18n="projects.subtitle">A collection of projects I have designed and developed</p>
 
       <div class="filter-tabs">
-        <button class="filter-btn active" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="design">Design</button>
-        <button class="filter-btn" data-filter="development">Development</button>
-        <button class="filter-btn" data-filter="branding">Branding</button>
+        <button class="filter-btn active" data-filter="all" data-i18n="projects.filter.all">All</button>
+        <button class="filter-btn" data-filter="design" data-i18n="projects.filter.design">Design</button>
+        <button class="filter-btn" data-filter="development" data-i18n="projects.filter.development">Development</button>
+        <button class="filter-btn" data-filter="branding" data-i18n="projects.filter.branding">Branding</button>
       </div>
 
       <div class="projects-grid">
         <article class="project-card reveal reveal-delay-1" data-category="design">
           <div class="project-image">
             <div class="project-tags">
-              <span class="tag">UI Design</span>
+              <span class="tag" data-i18n="projects.p1.tag">UI Design</span>
             </div>
           </div>
           <div class="project-info">
-            <h3>Analytics Dashboard</h3>
-            <p>Comprehensive dashboard design to display data and analytics clearly and easily.</p>
+            <h3 data-i18n="projects.p1.title">Analytics Dashboard</h3>
+            <p data-i18n="projects.p1.text">Comprehensive dashboard design to display data and analytics clearly and easily.</p>
             <div class="project-meta">
-              <span>UI Design</span>
-              <a href="#" class="project-link">View Project <span>→</span></a>
+              <span data-i18n="projects.p1.cat">UI Design</span>
+              <a href="#" class="project-link" data-i18n="projects.p1.link">View Project <span>→</span></a>
             </div>
           </div>
         </article>
         <article class="project-card reveal reveal-delay-2" data-category="development">
           <div class="project-image">
             <div class="project-tags">
-              <span class="tag">React</span>
+              <span class="tag" data-i18n="projects.p2.tag">React</span>
             </div>
           </div>
           <div class="project-info">
-            <h3>E-commerce Store</h3>
-            <p>Full e-commerce store allowing users to browse products and complete purchases easily.</p>
+            <h3 data-i18n="projects.p2.title">E-commerce Store</h3>
+            <p data-i18n="projects.p2.text">Full e-commerce store allowing users to browse products and complete purchases easily.</p>
             <div class="project-meta">
-              <span>Web Development</span>
-              <a href="#" class="project-link">View Project <span>→</span></a>
+              <span data-i18n="projects.p2.cat">Web Development</span>
+              <a href="#" class="project-link" data-i18n="projects.p2.link">View Project <span>→</span></a>
             </div>
           </div>
         </article>
         <article class="project-card reveal reveal-delay-3" data-category="branding">
           <div class="project-image">
             <div class="project-tags">
-              <span class="tag">Branding</span>
+              <span class="tag" data-i18n="projects.p3.tag">Branding</span>
             </div>
           </div>
           <div class="project-info">
-            <h3>Brand Identity</h3>
-            <p>Integrated visual identity for an emerging brand including logo, colors, and marketing materials.</p>
+            <h3 data-i18n="projects.p3.title">Brand Identity</h3>
+            <p data-i18n="projects.p3.text">Integrated visual identity for an emerging brand including logo, colors, and marketing materials.</p>
             <div class="project-meta">
-              <span>Branding</span>
-              <a href="#" class="project-link">View Project <span>→</span></a>
+              <span data-i18n="projects.p3.cat">Branding</span>
+              <a href="#" class="project-link" data-i18n="projects.p3.link">View Project <span>→</span></a>
             </div>
           </div>
         </article>
         <article class="project-card reveal reveal-delay-1" data-category="development">
           <div class="project-image">
             <div class="project-tags">
-              <span class="tag">Next.js</span>
+              <span class="tag" data-i18n="projects.p4.tag">Next.js</span>
             </div>
           </div>
           <div class="project-info">
-            <h3>Startup Website</h3>
-            <p>Responsive startup website displaying services and products in a professional and modern style.</p>
+            <h3 data-i18n="projects.p4.title">Startup Website</h3>
+            <p data-i18n="projects.p4.text">Responsive startup website displaying services and products in a professional and modern style.</p>
             <div class="project-meta">
-              <span>Development</span>
-              <a href="#" class="project-link">View Project <span>→</span></a>
+              <span data-i18n="projects.p4.cat">Development</span>
+              <a href="#" class="project-link" data-i18n="projects.p4.link">View Project <span>→</span></a>
             </div>
           </div>
         </article>
         <article class="project-card reveal reveal-delay-2" data-category="design">
           <div class="project-image">
             <div class="project-tags">
-              <span class="tag">Mobile App</span>
+              <span class="tag" data-i18n="projects.p5.tag">Mobile App</span>
             </div>
           </div>
           <div class="project-info">
-            <h3>Fitness Tracking App</h3>
-            <p>Smartphone app helping users track their workouts and health goals.</p>
+            <h3 data-i18n="projects.p5.title">Fitness Tracking App</h3>
+            <p data-i18n="projects.p5.text">Smartphone app helping users track their workouts and health goals.</p>
             <div class="project-meta">
-              <span>App Design</span>
-              <a href="#" class="project-link">View Project <span>→</span></a>
+              <span data-i18n="projects.p5.cat">App Design</span>
+              <a href="#" class="project-link" data-i18n="projects.p5.link">View Project <span>→</span></a>
             </div>
           </div>
         </article>
         <article class="project-card reveal reveal-delay-3" data-category="design">
           <div class="project-image">
             <div class="project-tags">
-              <span class="tag">Landing Page</span>
+              <span class="tag" data-i18n="projects.p6.tag">Landing Page</span>
             </div>
           </div>
           <div class="project-info">
-            <h3>SaaS Landing Page</h3>
-            <p>High-converting landing page for a SaaS program focused on convincing visitors to sign up.</p>
+            <h3 data-i18n="projects.p6.title">SaaS Landing Page</h3>
+            <p data-i18n="projects.p6.text">High-converting landing page for a SaaS program focused on convincing visitors to sign up.</p>
             <div class="project-meta">
-              <span>Landing Page</span>
-              <a href="#" class="project-link">View Project <span>→</span></a>
+              <span data-i18n="projects.p6.cat">Landing Page</span>
+              <a href="#" class="project-link" data-i18n="projects.p6.link">View Project <span>→</span></a>
             </div>
           </div>
         </article>
@@ -245,28 +248,28 @@
   <section id="contact" class="section-padding reveal reveal-delay-2" id="main">
     <div class="container contact-grid">
       <div class="contact-info reveal reveal-delay-1">
-        <h2>Contact Me</h2>
-        <p>Have an idea or a project? I'd love to hear it. Send me a message and I'll get back to you as soon as possible.</p>
+        <h2 data-i18n="contact.title">Contact Me</h2>
+        <p data-i18n="contact.subtitle">Have an idea or a project? I'd love to hear it. Send me a message and I'll get back to you as soon as possible.</p>
 
         <div class="contact-details">
           <div class="contact-item">
             <div class="icon">✉️</div>
             <div>
-              <h4>Email</h4>
+              <h4 data-i18n="contact.email">Email</h4>
               <p>hello@alonso.design</p>
             </div>
           </div>
           <div class="contact-item">
             <div class="icon">📍</div>
             <div>
-              <h4>Location</h4>
-              <p>Riyadh, Saudi Arabia</p>
+              <h4 data-i18n="contact.location">Location</h4>
+              <p data-i18n="contact.locationVal">Riyadh, Saudi Arabia</p>
             </div>
           </div>
           <div class="contact-item">
             <div class="icon">📞</div>
             <div>
-              <h4>Phone</h4>
+              <h4 data-i18n="contact.phone">Phone</h4>
               <p>+966 50 000 0000</p>
             </div>
           </div>
@@ -282,27 +285,27 @@
 
       <div class="contact-form reveal reveal-delay-2">
         <form id="contact-form" novalidate>
-          <h2>Send a Message</h2>
-          <p>Fill out the form below and I'll get back to you within 24 hours.</p>
+          <h2 data-i18n="contact.formTitle">Send a Message</h2>
+          <p data-i18n="contact.formSubtitle">Fill out the form below and I'll get back to you within 24 hours.</p>
 
           <div class="form-group">
-            <label for="name">Full Name</label>
-            <input type="text" id="name" name="name" placeholder="Enter your name" required />
+            <label for="name" data-i18n="contact.name">Full Name</label>
+            <input type="text" id="name" name="name" data-i18n-placeholder="contact.namePh" placeholder="Enter your name" required />
           </div>
           <div class="form-group">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="example@email.com" required />
+            <label for="email" data-i18n="contact.emailLabel">Email</label>
+            <input type="email" id="email" name="email" data-i18n-placeholder="contact.emailPh" placeholder="example@email.com" required />
           </div>
           <div class="form-group">
-            <label for="subject">Subject</label>
-            <input type="text" id="subject" name="subject" placeholder="Subject of your message" required />
+            <label for="subject" data-i18n="contact.subject">Subject</label>
+            <input type="text" id="subject" name="subject" data-i18n-placeholder="contact.subjectPh" placeholder="Subject of your message" required />
           </div>
           <div class="form-group">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" placeholder="Type your message here..." required></textarea>
+            <label for="message" data-i18n="contact.message">Message</label>
+            <textarea id="message" name="message" data-i18n-placeholder="contact.messagePh" placeholder="Type your message here..." required></textarea>
           </div>
           <div class="form-status"></div>
-          <button type="submit" class="btn btn-primary">Send Message</button>
+          <button type="submit" class="btn btn-primary" data-i18n="contact.send">Send Message</button>
         </form>
       </div>
     </div>
@@ -317,21 +320,21 @@
             <img src="logo/image_c0bf5656.jpg" alt="ALONSO Icon" class="footer-brand-icon" />
             <span><span class="brand-1">ALO</span><span class="brand-2">NSO</span></span>
           </a>
-          <p>Modern web design and development, focusing on aesthetics, performance, and user experience.</p>
+          <p data-i18n="footer.brandText">Modern web design and development, focusing on aesthetics, performance, and user experience.</p>
         </div>
         <div class="footer-links">
           <div>
-            <h4>Quick Links</h4>
+            <h4 data-i18n="footer.quickLinks">Quick Links</h4>
             <ul>
-              <li><a href="#home">Home</a></li>
-              <li><a href="#about">About</a></li>
-              <li><a href="#services">Services</a></li>
-              <li><a href="#projects">Projects</a></li>
-              <li><a href="#contact">Contact</a></li>
+              <li><a href="#home" data-i18n="nav.home">Home</a></li>
+              <li><a href="#about" data-i18n="nav.about">About</a></li>
+              <li><a href="#services" data-i18n="nav.services">Services</a></li>
+              <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+              <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
             </ul>
           </div>
           <div>
-            <h4>Contact</h4>
+            <h4 data-i18n="footer.contact">Contact</h4>
             <ul>
               <li><a href="mailto:hello@alonso.design">hello@alonso.design</a></li>
               <li><a href="https://github.com/EngAlonso" target="_blank" rel="noopener">GitHub</a></li>
@@ -343,11 +346,11 @@
       </div>
       <div class="footer-bottom">
         <div>
-          <span>&copy; <span id="year">2026</span> ALONSO. All rights reserved.</span>
-          <span>Designed and developed by <a href="#" style="color:var(--green); font-weight:700">ALONSO</a></span>
+          <span>&copy; <span id="year">2026</span> <span data-i18n="footer.copyright">ALONSO. All rights reserved.</span></span>
+          <span data-i18n="footer.designed">Designed and developed by</span> <a href="#" style="color:var(--green); font-weight:700">ALONSO</a>
         </div>
         <div style="margin-top: 10px;">
-          <span class="made-with-love" data-en="Made with ❤️ in Egypt" data-ar="صُنع بـ ❤️ في مصر">Made with ❤️ in Egypt</span>
+          <span class="made-with-love" data-i18n="footer.madeWith">Made with ❤️ in Egypt</span>
         </div>
       </div>
     </div>
