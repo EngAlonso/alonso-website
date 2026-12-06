@@ -1,0 +1,117 @@
+(function () {
+  "use strict";
+  const STORAGE_CONTENT = "alonso-content-overrides";
+  const STORAGE_THEME = "alonso-theme-overrides";
+  const STORAGE_BG = "alonso-bg-overrides";
+  const STORAGE_SUBMISSIONS = "alonso-submissions";
+
+  // navigation
+  const navBtns = document.querySelectorAll(".admin-nav-btn");
+  const views = document.querySelectorAll(".admin-view");
+  const titleEl = document.getElementById("admin-title");
+  navBtns.forEach((b) => {
+    b.addEventListener("click", () => {
+      navBtns.forEach((x) => x.classList.remove("active"));
+      b.classList.add("active");
+      views.forEach((v) => v.classList.remove("active"));
+      document.getElementById("view-" + b.dataset.view).classList.add("active");
+      titleEl.textContent = b.textContent;
+      if (b.dataset.view === "submissions") renderSubmissions();
+      if (b.dataset.view === "content") renderContent();
+    });
+  });
+
+  // theme inputs
+  document.querySelectorAll("[data-var]").forEach((inp) => {
+    inp.addEventListener("input", (e) => {
+      document.documentElement.style.setProperty(inp.dataset.var, inp.value);
+    });
+  });
+
+  // content editor
+  function getContent() { try { return JSON.parse(localStorage.getItem(STORAGE_CONTENT) || "{}"); } catch { return {}; } }
+  function setContent(o) { localStorage.setItem(STORAGE_CONTENT, JSON.stringify(o)); }
+
+  function renderContent() {
+    const data = getContent();
+    const container = document.getElementById("content-editor");
+    container.innerHTML = "";
+    Object.keys(data).forEach((k) => {
+      const item = document.createElement("div");
+      item.className = "admin-item";
+      item.innerHTML = `<input value="${escapeAttr(k)}" data-key readonly /><textarea data-val>${escapeHtml(data[k])}</textarea>`;
+      const ta = item.querySelector("textarea");
+      ta.addEventListener("input", () => { const d = getContent(); d[k] = ta.value; setContent(d); updateStats(); });
+      container.appendChild(item);
+    });
+  }
+
+  document.getElementById("add-content").addEventListener("click", () => {
+    const k = document.getElementById("new-key").value.trim();
+    const v = document.getElementById("new-val").value.trim();
+    if (!k) return;
+    const d = getContent(); d[k] = v; setContent(d);
+    document.getElementById("new-key").value = "";
+    document.getElementById("new-val").value = "";
+    renderContent(); updateStats();
+  });
+
+  // backgrounds
+  function getBg() { try { return JSON.parse(localStorage.getItem(STORAGE_BG) || "{}"); } catch { return {}; } }
+  function setBg(o) { localStorage.setItem(STORAGE_BG, JSON.stringify(o)); }
+  document.getElementById("footer-bg").addEventListener("input", (e) => { const o = getBg(); o.footer = e.target.value; setBg(o); });
+  document.getElementById("body-bg").addEventListener("input", (e) => { const o = getBg(); o.body = e.target.value; setBg(o); });
+
+  // submissions
+  function getSubmissions() { try { return JSON.parse(localStorage.getItem(STORAGE_SUBMISSIONS) || "[]"); } catch { return []; } }
+  function renderSubmissions() {
+    const list = getSubmissions();
+    const container = document.getElementById("submissions-list");
+    container.innerHTML = "";
+    list.slice().reverse().forEach((s, i) => {
+      const item = document.createElement("div");
+      item.className = "admin-item";
+      item.innerHTML = `<strong>${escapeHtml(s.name || "")}</strong> <span style="color:var(--text-muted)">${escapeHtml(s.email || "")}</span><div>${escapeHtml(s.subject || "")}</div><p>${escapeHtml(s.message || "")}</p><small style="color:var(--text-muted)">${new Date(s.date).toLocaleString()}</small>`;
+      container.appendChild(item);
+    });
+    updateStats();
+  }
+  document.getElementById("clear-submissions").addEventListener("click", () => {
+    localStorage.removeItem(STORAGE_SUBMISSIONS);
+    renderSubmissions();
+  });
+
+  // save all
+  document.getElementById("save-all").addEventListener("click", () => {
+    // theme
+    const themeOverrides = {};
+    document.querySelectorAll("[data-var]").forEach((inp) => {
+      if (inp.value) themeOverrides[inp.dataset.var] = inp.value;
+    });
+    localStorage.setItem(STORAGE_THEME, JSON.stringify(themeOverrides));
+    alert("Changes saved.");
+  });
+
+  function updateStats() {
+    document.getElementById("stat-submissions").textContent = getSubmissions().length;
+    document.getElementById("stat-unread").textContent = getSubmissions().length;
+    document.getElementById("stat-edits").textContent = Object.keys(getContent()).length;
+  }
+
+  function escapeHtml(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  function escapeAttr(s) { return String(s).replace(/"/g,"&quot;"); }
+
+  // load saved values
+  (function load() {
+    const theme = JSON.parse(localStorage.getItem(STORAGE_THEME) || "{}");
+    Object.keys(theme).forEach((k) => {
+      const inp = document.querySelector(`[data-var="${k}"]`);
+      if (inp) { inp.value = theme[k]; document.documentElement.style.setProperty(k, theme[k]); }
+    });
+    const bg = getBg();
+    if (bg.footer) document.getElementById("footer-bg").value = bg.footer;
+    if (bg.body) document.getElementById("body-bg").value = bg.body;
+    updateStats();
+    renderContent();
+  })();
+})();

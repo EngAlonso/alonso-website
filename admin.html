@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALONSO Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <div class="admin-brand">
+        <img src="logo/image_c0bf5656.jpg" alt="ALONSO" class="nav-logo" />
+        <span><span class="brand-1">ALO</span><span class="brand-2">NSO</span></span>
+      </div>
+      <nav class="admin-nav">
+        <button class="admin-nav-btn active" data-view="overview">Overview</button>
+        <button class="admin-nav-btn" data-view="content">Content</button>
+        <button class="admin-nav-btn" data-view="theme">Colors & Theme</button>
+        <button class="admin-nav-btn" data-view="backgrounds">Backgrounds</button>
+        <button class="admin-nav-btn" data-view="submissions">Submissions</button>
+      </nav>
+      <a href="index.html" class="admin-back">← View Site</a>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <h1 id="admin-title">Overview</h1>
+        <button id="save-all" class="btn btn-primary btn-sm">Save Changes</button>
+      </header>
+
+      <section id="view-overview" class="admin-view active">
+        <div class="admin-cards">
+          <div class="admin-card"><div class="admin-card-num" id="stat-submissions">0</div><div class="admin-card-label">Total Submissions</div></div>
+          <div class="admin-card"><div class="admin-card-num" id="stat-unread">0</div><div class="admin-card-label">Unread</div></div>
+          <div class="admin-card"><div class="admin-card-num" id="stat-edits">0</div><div class="admin-card-label">Saved Edits</div></div>
+        </div>
+        <p class="admin-hint">Use the sidebar to manage site content, colors, backgrounds, and view form submissions.</p>
+      </section>
+
+      <section id="view-content" class="admin-view">
+        <p class="admin-hint">Edit text keys. Changes apply to the main site after Save.</p>
+        <div id="content-editor" class="admin-list"></div>
+        <div class="admin-add">
+          <input id="new-key" placeholder="key (e.g. hero.title)" />
+          <input id="new-val" placeholder="value" />
+          <button id="add-content" class="btn btn-outline btn-sm">Add</button>
+        </div>
+      </section>
+
+      <section id="view-theme" class="admin-view">
+        <div class="admin-grid">
+          <label>Background <input type="color" data-var="--bg" /></label>
+          <label>Text <input type="color" data-var="--text" /></label>
+          <label>Muted Text <input type="color" data-var="--text-muted" /></label>
+          <label>Green Accent <input type="color" data-var="--green" /></label>
+          <label>Card BG <input type="color" data-var="--card-bg" /></label>
+        </div>
+        <p class="admin-hint">Colors are saved to the site theme on Save.</p>
+      </section>
+
+      <section id="view-backgrounds" class="admin-view">
+        <label>Footer background image URL <input id="footer-bg" type="text" placeholder="logo/image_2c76b1d0.jpg" /></label>
+        <label>Body background image URL (optional) <input id="body-bg" type="text" placeholder="" /></label>
+        <p class="admin-hint">Leave empty to use default.</p>
+      </section>
+
+      <section id="view-submissions" class="admin-view">
+        <div id="submissions-list" class="admin-list"></div>
+        <button id="clear-submissions" class="btn btn-outline btn-sm">Clear All</button>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

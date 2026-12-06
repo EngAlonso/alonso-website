@@ -432,6 +432,31 @@
     });
   });
 
+  // ---------- Admin overrides: content ----------
+  function getContentOverrides() { try { return JSON.parse(localStorage.getItem("alonso-content-overrides") || "{}"); } catch { return {}; } }
+  function getThemeOverrides() { try { return JSON.parse(localStorage.getItem("alonso-theme-overrides") || "{}"); } catch { return {}; } }
+  function getBgOverrides() { try { return JSON.parse(localStorage.getItem("alonso-bg-overrides") || "{}"); } catch { return {}; } }
+
+  function applyOverrides() {
+    const content = getContentOverrides();
+    Object.keys(content).forEach((k) => {
+      // find elements with data-i18n == k
+      document.querySelectorAll(`[data-i18n="${k}"]`).forEach((el) => {
+        if (el.hasAttribute("data-i18n-html")) el.innerHTML = content[k];
+        else el.textContent = content[k];
+      });
+    });
+    const theme = getThemeOverrides();
+    Object.keys(theme).forEach((k) => document.documentElement.style.setProperty(k, theme[k]));
+    const bg = getBgOverrides();
+    if (bg.footer) {
+      const f = document.querySelector("footer");
+      if (f) f.style.backgroundImage = `url('${bg.footer}')`;
+    }
+    if (bg.body) document.body.style.backgroundImage = `url('${bg.body}')`;
+  }
+  applyOverrides();
+
   // ---------- Contact form ----------
   if (contactForm) {
     contactForm.addEventListener("submit", (e) => {
@@ -446,6 +471,19 @@
       status.className = "form-status";
       submitBtn.disabled = true;
       submitBtn.textContent = translations[lang]["form.sending"];
+
+      const data = {
+        name: contactForm.name.value,
+        email: contactForm.email.value,
+        subject: contactForm.subject.value,
+        message: contactForm.message.value,
+        date: Date.now(),
+      };
+      try {
+        const list = JSON.parse(localStorage.getItem("alonso-submissions") || "[]");
+        list.push(data);
+        localStorage.setItem("alonso-submissions", JSON.stringify(list));
+      } catch {}
 
       setTimeout(() => {
         status.textContent = translations[lang]["form.success"];
