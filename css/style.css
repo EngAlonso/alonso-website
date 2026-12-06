@@ -238,7 +238,12 @@ header {
   background: rgba(17, 20, 23, 0.8);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
-  transition: transform var(--transition);
+  transition: transform var(--transition), background var(--transition);
+}
+
+:root[data-theme="light"] header {
+  background: rgba(255, 255, 255, 0.85);
+  border-bottom-color: rgba(0, 0, 0, 0.08);
 }
 
 header.hidden {
@@ -375,6 +380,19 @@ header.hidden {
   justify-content: center;
   gap: 5px;
   transition: all var(--transition);
+}
+
+.lang-toggle,
+.mobile-menu-btn,
+.theme-toggle {
+  border-color: var(--border);
+}
+
+:root[data-theme="light"] .lang-toggle,
+:root[data-theme="light"] .mobile-menu-btn,
+:root[data-theme="light"] .theme-toggle {
+  background: rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.1);
 }
 
 .mobile-menu-btn span {
@@ -902,6 +920,21 @@ footer::before {
   width: 100%;
   height: 100%;
   background: rgba(17, 20, 23, 0.9); /* طبقة تعتيم للحفاظ على قراءة النص */
+  transition: background var(--transition);
+}
+
+:root[data-theme="light"] footer::before {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+:root[data-theme="light"] .footer-brand-icon,
+:root[data-theme="light"] .nav-logo {
+  mix-blend-mode: normal;
+  filter: brightness(0.9);
+}
+
+:root[data-theme="light"] .brand-2 {
+  color: #1a1a1a;
 }
 
 footer .container {
