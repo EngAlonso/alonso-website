@@ -260,17 +260,21 @@ header.hidden {
 }
 
 .brand img {
-  width: 34px;
-  height: 34px;
-  filter: drop-shadow(0 4px 6px rgba(42, 182, 115, 0.35));
+  width: 38px;
+  height: 38px;
+  object-fit: cover;
+  border-radius: 8px;
+  mix-blend-mode: lighten;
+  filter: brightness(1.1) contrast(1.1);
 }
 
 .nav-logo {
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
+  object-fit: cover;
+  border-radius: 8px;
   mix-blend-mode: lighten;
   filter: brightness(1.1) contrast(1.1);
-  border-radius: 6px;
 }
 
 .footer-logo {
