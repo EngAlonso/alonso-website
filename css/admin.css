@@ -26,7 +26,7 @@
 
 /* RTL support for admin panel */
 [dir="rtl"] .admin-shell { grid-template-columns: 1fr 240px; }
-[dir="rtl"] .admin-sidebar { border-right: none; border-left: 1px solid var(--border); }
+[dir="rtl"] .admin-sidebar { border-right: none; border-left: 1px solid var(--border); order: 1; }
 [dir="rtl"] .admin-nav-btn { text-align: right; }
 [dir="rtl"] .admin-topbar { flex-direction: row-reverse; }
 [dir="rtl"] .admin-add { flex-direction: row-reverse; }
