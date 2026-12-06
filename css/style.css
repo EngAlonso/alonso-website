@@ -946,22 +946,45 @@ footer .container {
 }
 
 .footer-bottom {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px; /* تقليل المسافة بين السطرين */
   border-top: 1px solid var(--border);
   padding-top: 22px;
   font-size: 0.85rem;
   color: var(--text-muted);
 }
 
-/* إعادة تنسيق السطر الأول ليعود كما كان (صف واحد) */
-.footer-bottom div {
+.footer-bottom-row {
   display: flex;
-  gap: 15px; /* مسافة بين حقوق النشر والتطوير */
+  justify-content: space-between;
+  align-items: center;
   flex-wrap: wrap;
-  justify-content: center;
+  gap: 15px;
+}
+
+.footer-copyright {
+  order: 1;
+}
+
+.footer-designed {
+  order: 2;
+}
+
+/* RTL layout for footer bottom */
+[dir="rtl"] .footer-bottom-row {
+  direction: rtl;
+}
+
+[dir="rtl"] .footer-copyright {
+  order: 2;
+}
+
+[dir="rtl"] .footer-designed {
+  order: 1;
+}
+
+.made-with-love {
+  display: block;
+  text-align: center;
+  margin-top: 10px;
 }
 /* ---------- Back to Top ---------- */
 .back-to-top {
