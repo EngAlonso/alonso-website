@@ -201,6 +201,44 @@
   border-radius: 8px;
 }
 
+/* Admin topbar brand - identical to main site header brand */
+.admin-sticky-topbar .brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 800;
+  font-size: 1.5rem;
+  letter-spacing: -0.5px;
+  color: var(--admin-text);
+}
+
+.admin-sticky-topbar .brand-1 {
+  color: var(--admin-green);
+}
+
+.admin-sticky-topbar .brand-2 {
+  color: var(--admin-text);
+}
+
+/* Prevent brand text from reversing in RTL */
+:root[data-theme="dark"] .admin-sticky-topbar .brand[dir="ltr"],
+:root[data-theme="light"] .admin-sticky-topbar .brand[dir="ltr"] {
+  flex-direction: row;
+}
+
+/* Light mode brand colors */
+:root[data-theme="light"] .admin-sticky-topbar .brand {
+  color: var(--admin-text);
+}
+
+:root[data-theme="light"] .admin-sticky-topbar .brand-1 {
+  color: var(--admin-green);
+}
+
+:root[data-theme="light"] .admin-sticky-topbar .brand-2 {
+  color: var(--admin-text);
+}
+
 .topbar-divider {
   width: 1px;
   height: 24px;
