@@ -275,6 +275,19 @@ header.hidden {
   color: var(--text);
 }
 
+/* Prevent brand text from reversing in RTL */
+[dir="rtl"] .brand {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .brand span {
+  display: inline-flex;
+}
+
+[dir="rtl"] .footer-brand .brand {
+  flex-direction: row-reverse;
+}
+
 .brand img {
   width: 38px;
   height: 38px;
