@@ -280,6 +280,10 @@ header.hidden {
   flex-direction: row-reverse;
 }
 
+[dir="rtl"] .brand[dir="ltr"] {
+  flex-direction: row;
+}
+
 [dir="rtl"] .brand span {
   display: inline-flex;
 }
