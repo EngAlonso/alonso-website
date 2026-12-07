@@ -687,6 +687,128 @@
   }
 
   // ========================================================================
+  // Hero Glow Mouse Tracking
+  // ========================================================================
+  function initHeroGlowTracking() {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    const heroGlow = $('#heroGlow');
+    const heroGrid = $('#heroGrid');
+    const heroSection = $('#home');
+    if (!heroGlow || !heroSection) return;
+
+    let rafId = null;
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+
+    // Smooth interpolation animation loop
+    function animateGlow() {
+      // Lerp towards target position for smooth following
+      currentX += (targetX - currentX) * 0.1;
+      currentY += (targetY - currentY) * 0.1;
+
+      heroGlow.style.transform = `translate(${currentX}px, ${currentY}px) translate(-50%, -50%)`;
+
+      rafId = requestAnimationFrame(animateGlow);
+    }
+
+    // Track mouse on hero section
+    heroSection.addEventListener('pointermove', (e) => {
+      const rect = heroSection.getBoundingClientRect();
+      targetX = e.clientX - rect.left;
+      targetY = e.clientY - rect.top;
+    });
+
+    // Reset when mouse leaves
+    heroSection.addEventListener('pointerleave', () => {
+      targetX = heroSection.offsetWidth / 2;
+      targetY = heroSection.offsetHeight / 2;
+    });
+
+    // Initialize at center
+    targetX = heroSection.offsetWidth / 2;
+    targetY = heroSection.offsetHeight / 2;
+    currentX = targetX;
+    currentY = targetY;
+
+    // Start animation loop
+    animateGlow();
+
+    // Also track on the grid canvas if present
+    if (heroGrid) {
+      heroGrid.addEventListener('pointermove', (e) => {
+        const rect = heroSection.getBoundingClientRect();
+        targetX = e.clientX - rect.left;
+        targetY = e.clientY - rect.top;
+      });
+    }
+
+    // Cleanup on page unload
+    window.addEventListener('beforeunload', () => {
+      if (rafId) cancelAnimationFrame(rafId);
+    });
+  }
+
+  // ========================================================================
+  // Card Spotlight Effect (--mouse-x/--mouse-y CSS vars)
+  // ========================================================================
+  function initCardSpotlight() {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    // All cards that should have the spotlight effect
+    const cards = $$('.bento-card, .project-card, .step, .why-item');
+
+    cards.forEach((card) => {
+      let rafId = null;
+
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        // Set CSS custom properties for the spotlight effect
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+      });
+
+      card.addEventListener('pointerleave', () => {
+        // Reset to center when mouse leaves for smooth return
+        card.style.setProperty('--mouse-x', `${card.offsetWidth / 2}px`);
+        card.style.setProperty('--mouse-y', `${card.offsetHeight / 2}px`);
+      });
+
+      // Initialize at center
+      card.style.setProperty('--mouse-x', `${card.offsetWidth / 2}px`);
+      card.style.setProperty('--mouse-y', `${card.offsetHeight / 2}px`);
+    });
+  }
+
+  // ========================================================================
+  // Scroll Progress Bar
+  // ========================================================================
+  function initScrollProgress() {
+    const progressBar = $('.scroll-progress');
+    if (!progressBar) return;
+
+    const updateProgress = () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? scrollTop / docHeight : 0;
+      progressBar.style.transform = `scaleX(${progress})`;
+    };
+
+    // Use passive listener for performance
+    window.addEventListener('scroll', updateProgress, { passive: true });
+
+    // Initial call
+    updateProgress();
+  }
+
+  // ========================================================================
   // Initialize All
   // ========================================================================
   function init() {
@@ -714,6 +836,9 @@
     initRevealAnimations();
     initHoverInteractions();
     initParallaxHero();
+    initHeroGlowTracking();
+    initCardSpotlight();
+    initScrollProgress();
 
     // Event listeners for toggles
     const langBtn = $('#langToggle');

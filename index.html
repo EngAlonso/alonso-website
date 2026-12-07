@@ -16,6 +16,9 @@
   <!-- Skip link -->
   <a href="#main" class="skip-link">تجاوز إلى المحتوى الرئيسي</a>
 
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress"></div>
+
   <!-- Header -->
   <header class="header" id="header">
     <div class="container header-inner">
@@ -54,14 +57,19 @@
 
     <!-- Hero -->
     <section id="home" class="hero">
+      <div class="hero-glow" id="heroGlow"></div>
+      <canvas class="hero-grid" id="heroGrid"></canvas>
       <div class="container hero-inner">
-        <div class="hero-content">
-          <span class="hero-badge" data-i18n="hero.badge">وكالة تصميم وهندسة برمجيات</span>
+        <div class="hero-content reveal">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:24px;">
+            <span class="hero-badge" data-i18n="hero.badge">وكالة تصميم وهندسة برمجيات</span>
+            <span class="live-pulse" data-i18n="hero.badgeLive">مباشر</span>
+          </div>
           <h1 class="hero-title" data-i18n="hero.title">ALONSO</h1>
           <p class="hero-lead" data-i18n="hero.subtitle">نحن في ALONSO — فريق تصميم وهندسة برمجيات نبني مواقع سريعة، متاجر إلكترونية، وأنظمة إدارة مخصصة لأصحاب الأعمال في مصر والخليج. لا قوالب جاهزة، ولا أكواد معقدة. فقط أنظمة تعمل.</p>
           <div class="hero-cta">
-            <a href="#contact" class="btn btn-primary" data-i18n="hero.cta.primary">ابدأ مشروعك</a>
-            <a href="#projects" class="btn btn-outline" data-i18n="hero.cta.secondary">شاهد أعمالي</a>
+            <a href="#contact" class="btn btn-primary btn-shimmer" data-i18n="hero.cta.primary">ابدأ مشروعك</a>
+            <a href="#projects" class="btn btn-outline btn-shimmer" data-i18n="hero.cta.secondary">شاهد أعمالنا</a>
           </div>
           <div class="hero-stats">
             <div class="stat">
@@ -74,8 +82,8 @@
             </div>
           </div>
         </div>
-        <div class="hero-visual">
-          <div class="hero-card elevated">
+        <div class="hero-visual reveal">
+          <div class="hero-card">
             <div class="hero-card-inner">
               <div class="hero-card-glow"></div>
               <div class="hero-card-content">
@@ -91,25 +99,25 @@
     <!-- Why ALONSO -->
     <section id="why" class="why">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <h2 class="section-title" data-i18n="why.title">لماذا ALONSO</h2>
           <p class="section-lead" data-i18n="why.subtitle">لا نبيع قوالب جاهزة مكررة. كل موقع أو نظام نبنيه مصمم حسب سير العمل الفعلي لعميلك.</p>
         </div>
-        <div class="why-grid">
-          <div class="why-item">
+        <div class="why-grid stagger-children">
+          <div class="why-item stagger-item">
             <div class="why-icon">⚡</div>
             <h3 data-i18n="why.item1.title">سرعة التسليم</h3>
             <p data-i18n="why.item1.text">نبني ما تحتاجه فعلاً — لا أكثر ولا أقل — في وقت قياسي وبدون تباطؤ بيروقراطي.</p>
           </div>
-          <div class="why-item">
+          <div class="why-item stagger-item">
             <div class="why-icon">🎯</div>
             <h3 data-i18n="why.item2.title">أنظمة مخصصة 100%</h3>
             <p data-i18n="why.item2.text">لا قوالب جاهزة. كل نظام يُصمم خصيصاً لعملياتك: محاسبة، موظفين، مخزون، فواتير — سحابي أو غير متصل.</p>
           </div>
-          <div class="why-item">
+          <div class="why-item stagger-item">
             <div class="why-icon">🛡️</div>
             <h3 data-i18n="why.item3.title">دعم وتطوير مستمر</h3>
-            <p data-i18n="why.item3.text">نمتلك النظام بعد الإطلاق ونواصل modifiche وتطويره حسب متطلباتك المتغيرة.</p>
+            <p data-i18n="why.item3.text">تملك النظام بعد الإطلاق، ونواصل modifiche وتطويره حسب متطلباتك المتغيرة.</p>
           </div>
         </div>
       </div>
@@ -118,27 +126,36 @@
     <!-- Services (Bento Grid) -->
     <section id="services" class="services">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <h2 class="section-title" data-i18n="services.title">خدماتنا</h2>
           <p class="section-lead" data-i18n="services.subtitle">من المواقع التعريفية إلى الأنظمة الإدارية والمحاسبية المخصصة، نغطي احتياجات تحولك الرقمي بالكامل.</p>
         </div>
-        <div class="bento-grid">
-          <article class="bento-card bento-wide" data-i18n-card="services.web">
+        <div class="bento-grid stagger-children">
+          <article class="bento-card bento-wide stagger-item" data-i18n-card="services.web">
             <div class="bento-card-inner">
+              <div class="bento-icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              </div>
               <h3 class="bento-title" data-i18n="services.web.title">مواقع ومتاجر إلكترونية</h3>
               <p class="bento-text" data-i18n="services.web.text">مواقع تُحمل بسرعة وتظهر بأناقة على كل جهاز. من موقع تعريف بسيط إلى متجر إلكتروني كامل مع الدفع والشحن.</p>
               <a href="#contact" class="bento-link" data-i18n="services.web.link">اطلب موقعك الآن <span class="arrow">→</span></a>
             </div>
           </article>
-          <article class="bento-card bento-square" data-i18n-card="services.systems">
+          <article class="bento-card bento-square stagger-item" data-i18n-card="services.systems">
             <div class="bento-card-inner">
+              <div class="bento-icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-0.9a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1h-2a2 2 0 0 1-2-2 2 2 0 0 1 2-2h2a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33h2a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v0.9a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1h2a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-2a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+              </div>
               <h3 class="bento-title" data-i18n="services.systems.title">أنظمة إدارة مخصصة</h3>
               <p class="bento-text" data-i18n="services.systems.text">برمجيات مصممة لعملياتك: محاسبة، موارد بشرية، رواتب، مخزون، فواتير — بنظام سحابي أو غير متصل، حسب كيفية عملك الفعلية.</p>
               <a href="#contact" class="bento-link" data-i18n="services.systems.link">اطلب نظامك الآن <span class="arrow">→</span></a>
             </div>
           </article>
-          <article class="bento-card bento-wide" data-i18n-card="services.hybrid">
+          <article class="bento-card bento-wide stagger-item" data-i18n-card="services.hybrid">
             <div class="bento-card-inner">
+              <div class="bento-icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 0 0 9 4c0-1.11-.24-2.16-.64-3.11l-1.26-.63A2 2 0 0 0 5 0c-1.11 0-2.09.4-2.82 1.12l-1.44 1.42A4 4 0 0 0 2 9.88l-.11.53a8 8 0 0 0 5.82 8.03l.43.21a4 4 0 0 0 2.78.84 9 9 0 0 0 6-1c1.02 0 1.94-.22 2.78-.64L21 17a2 2 0 0 0 2-2v-3a8 8 0 0 0-5-8z"></path></svg>
+              </div>
               <h3 class="bento-title" data-i18n="services.hybrid.title">أنظمة سحابية وغير متصلة</h3>
               <p class="bento-text" data-i18n="services.hybrid.text">أنظمة تعمل في المتصفح وفي أرض المتجر. سواء احتجت نظاماً سحابياً أو إعداداً غير متصل لمتجرك، نبنيه ليناسب مساحتك.</p>
               <a href="#contact" class="bento-link" data-i18n="services.hybrid.link">اطلب نظامك الآن <span class="arrow">→</span></a>
@@ -151,11 +168,11 @@
     <!-- Projects -->
     <section id="projects" class="projects">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <h2 class="section-title" data-i18n="projects.title">أعمالنا الحقيقية</h2>
           <p class="section-lead" data-i18n="projects.subtitle">ثلاثة أنظمة تعمل بالفعل، منشورة ومتاحة للإطلاع. كل نظام بُني خصيصاً لاحتياجات عميله.</p>
         </div>
-        <div class="projects-grid" id="projectsGrid">
+        <div class="projects-grid stagger-children" id="projectsGrid">
           <!-- Projects injected from initial data below -->
         </div>
         <div class="projects-note" data-i18n="projects.note">يمكنك إضافة وتعديل المشاريع لاحقاً من لوحة التحكم — البيانات معدة للإدارة الديناميكية.</div>
@@ -165,30 +182,30 @@
     <!-- How it works -->
     <section id="how" class="how">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <h2 class="section-title" data-i18n="how.title">كيف نبدأ</h2>
           <p class="section-lead" data-i18n="how.subtitle">أربع خطوات فقط بينك وبين نظامك الرقمي الجديد.</p>
         </div>
-        <div class="steps-grid">
-          <div class="step">
+        <div class="steps-grid stagger-children">
+          <div class="step stagger-item">
             <span class="step-num">01</span>
             <h3 class="step-title" data-i18n="how.step1.title">نحكي عن مشكلتك</h3>
             <p class="step-text" data-i18n="how.step1.text">تحدثنا عن الفوضى التي تواجهها في مشروعك، وسنحدد الحل المناسب معًا.</p>
           </div>
-          <div class="step">
+          <div class="step stagger-item">
             <span class="step-num">02</span>
             <h3 class="step-title" data-i18n="how.step2.title">نقترح لك النظام</h3>
             <p class="step-text" data-i18n="how.step2.text">نحدد نطاق العمل، المدة الزمنية، والتكلفة بدقة قبل بدء أي تطوير.</p>
           </div>
-          <div class="step">
+          <div class="step stagger-item">
             <span class="step-num">03</span>
             <h3 class="step-title" data-i18n="how.step3.title">نبنيه ونطلقه معًا</h3>
             <p class="step-text" data-i18n="how.step3.text">نطور النظام بواجهة عصرية ولوحة تحكم سهلة، ثم ننشره لك لتبدأ باستخدامه.</p>
           </div>
-          <div class="step">
+          <div class="step stagger-item">
             <span class="step-num">04</span>
             <h3 class="step-title" data-i18n="how.step4.title">تملكه وندعمك</h3>
-            <p class="step-text" data-i18n="how.step4.text">النظام ملكك完全ًا، ونواصل تطويره ودعمه حسب متطلباتك المتغيرة.</p>
+            <p class="step-text" data-i18n="how.step4.text">النظام ملكك تمامًا، ونواصل تطويره ودعمه حسب متطلباتك المتغيرة.</p>
           </div>
         </div>
       </div>
@@ -198,7 +215,7 @@
     <section id="contact" class="contact">
       <div class="container">
         <div class="contact-wrapper">
-          <div class="contact-info">
+          <div class="contact-info reveal">
             <h2 class="contact-title" data-i18n="contact.title">مستعد للبدء؟</h2>
             <p class="contact-lead" data-i18n="contact.subtitle">حدثني عن مشروعك وسأرد عليك في أقرب وقت.</p>
             <ul class="contact-details">
@@ -207,7 +224,7 @@
               <li><strong>التخصص:</strong> مواقع، متاجر، أنظمة إدارية ومحاسبية مخصصة</li>
             </ul>
           </div>
-          <form class="contact-form" id="contactForm" novalidate>
+          <form class="contact-form reveal" id="contactForm" novalidate>
             <div class="form-group">
               <label for="cfName" data-i18n="contact.name">الاسم</label>
               <input type="text" id="cfName" name="name" required data-i18n-placeholder="contact.namePlaceholder" placeholder="اسمك الكامل">
@@ -224,7 +241,7 @@
               <label for="cfMessage" data-i18n="contact.message">الرسالة</label>
               <textarea id="cfMessage" name="message" rows="5" required data-i18n-placeholder="contact.messagePlaceholder" placeholder="حدثني عن مشروعك وأهدافك..."></textarea>
             </div>
-            <button type="submit" class="btn btn-primary btn-full" data-i18n="contact.submit">إرسال الرسالة</button>
+            <button type="submit" class="btn btn-primary btn-full btn-shimmer" data-i18n="contact.submit">إرسال الرسالة</button>
             <p class="form-msg" id="formMsg" role="status"></p>
           </form>
         </div>
@@ -236,11 +253,11 @@
   <!-- Footer -->
   <footer class="footer">
     <div class="container footer-inner">
-      <div class="footer-brand">
+      <div class="footer-brand reveal">
         <a href="#" class="logo footer-logo" aria-label="ALONSO">ALONSO</a>
         <p class="footer-tagline" data-i18n="footer.tagline">فريق تصميم وهندسة برمجيات نبني أنظمة مخصصة لأصحاب الأعمال.</p>
       </div>
-      <div class="footer-copy">
+      <div class="footer-copy reveal">
         <p>© 2026 ALONSO. All rights reserved.</p>
       </div>
     </div>
