@@ -1105,8 +1105,6 @@
     const t = adminTranslations[currentLang()];
     const isAr = currentLang() === "ar";
     const lang = currentLang();
-    const defaults = DEFAULT_CONTENT[lang] || DEFAULT_CONTENT.en;
-
     container.innerHTML = "";
 
     Object.entries(CONTENT_SECTIONS).forEach(([sectionId, section]) => {
@@ -1128,10 +1126,10 @@
 
         const labelText = t[key] || key;
         // Use stored value if exists, otherwise use default
-        const enValue = data[key + "_en"] || data[key] || defaults[key] || "";
-        const arValue = data[key + "_ar"] || defaults[key] || "";
-        const defaultEn = defaults[key] || "";
-        const defaultAr = defaults[key] || "";
+        const enValue = data[key + "_en"] || data[key] || DEFAULT_CONTENT.en[key] || "";
+        const arValue = data[key + "_ar"] || DEFAULT_CONTENT.ar[key] || "";
+        const defaultEn = DEFAULT_CONTENT.en[key] || "";
+        const defaultAr = DEFAULT_CONTENT.ar[key] || "";
 
         // Determine field type - textarea for longer text
         const isLongText = key.includes("subtitle") || key.includes("p1") || key.includes("p2") ||
@@ -1143,9 +1141,10 @@
           const hasOverride = data[key + keySuffix] !== undefined || data[key] !== undefined;
           const placeholder = escapeAttr(defaultVal);
           const displayValue = escapeHtml(value);
+          // Don't double-escape: defaultVal may contain HTML tags that should render as literal text in hint
           const hintText = isAr
-            ? `النص الافتراضي: "${escapeHtml(defaultVal)}"`
-            : `Default: "${escapeHtml(defaultVal)}"`;
+            ? `النص الافتراضي: "${defaultVal}"`
+            : `Default: "${defaultVal}"`;
           const restoreLabel = isAr ? "استعادة الافتراضي" : "Restore default";
 
           return `
