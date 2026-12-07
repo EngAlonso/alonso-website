@@ -5,10 +5,109 @@
   const STORAGE_BG = "alonso-bg-overrides";
   const STORAGE_SUBMISSIONS = "alonso-submissions";
 
-  // navigation
+  // ===== Auto-save & Toast System =====
+  let saveTimeout = null;
+  let hasUnsavedChanges = false;
+  let isSaving = false;
+
+  function showToast(message, type = "success", duration = 3000) {
+    const container = document.getElementById("toast-container");
+    if (!container) return;
+
+    const toast = document.createElement("div");
+    toast.className = `toast ${type}`;
+    toast.setAttribute("role", "alert");
+    toast.setAttribute("aria-live", "polite");
+
+    const icons = {
+      success: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>`,
+      error: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>`,
+      warning: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>`
+    };
+
+    toast.innerHTML = `${icons[type] || icons.success}<span>${message}</span>`;
+    container.appendChild(toast);
+
+    // Trigger animation
+    requestAnimationFrame(() => toast.classList.add("show"));
+
+    setTimeout(() => {
+      toast.classList.remove("show");
+      setTimeout(() => toast.remove(), 300);
+    }, duration);
+  }
+
+  function markUnsaved() {
+    hasUnsavedChanges = true;
+    const statusEl = document.getElementById("save-status");
+    if (statusEl) {
+      statusEl.textContent = "Unsaved changes";
+      statusEl.className = "save-status unsaved";
+    }
+  }
+
+  function markSaving() {
+    isSaving = true;
+    const statusEl = document.getElementById("save-status");
+    const saveBtn = document.getElementById("save-all");
+    if (statusEl) {
+      statusEl.textContent = "Saving...";
+      statusEl.className = "save-status saving";
+    }
+    if (saveBtn) {
+      saveBtn.disabled = true;
+      saveBtn.innerHTML = `<svg class="spinner" width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="31.4 31.4" stroke-linecap="round"></circle></svg> Saving...`;
+    }
+  }
+
+  function markSaved() {
+    hasUnsavedChanges = false;
+    isSaving = false;
+    const statusEl = document.getElementById("save-status");
+    const saveBtn = document.getElementById("save-all");
+    if (statusEl) {
+      statusEl.textContent = "All changes saved";
+      statusEl.className = "save-status saved";
+    }
+    if (saveBtn) {
+      saveBtn.disabled = false;
+      saveBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg> Save All`;
+    }
+  }
+
+  function debouncedSave() {
+    if (saveTimeout) clearTimeout(saveTimeout);
+    markUnsaved();
+    saveTimeout = setTimeout(() => {
+      saveAll();
+    }, 1500);
+  }
+
+  function saveAll() {
+    if (isSaving) return;
+    markSaving();
+
+    // theme
+    const themeOverrides = {};
+    document.querySelectorAll("[data-var]").forEach((inp) => {
+      if (inp.value) themeOverrides[inp.dataset.var] = inp.value;
+    });
+    localStorage.setItem(STORAGE_THEME, JSON.stringify(themeOverrides));
+
+    // Notify main site of changes
+    window.dispatchEvent(new CustomEvent("alonso-content-change"));
+    window.dispatchEvent(new StorageEvent("storage", { key: STORAGE_THEME, newValue: JSON.stringify(themeOverrides) }));
+
+    setTimeout(() => {
+      markSaved();
+      showToast("Changes saved successfully", "success");
+    }, 300);
+  }
+
+  // ===== Navigation =====
   const navBtns = document.querySelectorAll(".admin-nav-btn");
   const views = document.querySelectorAll(".admin-view");
-  const titleEl = document.getElementById("admin-title");
+  const titleEl = document.getElementById("admin-page-title");
   navBtns.forEach((b) => {
     b.addEventListener("click", () => {
       navBtns.forEach((x) => x.classList.remove("active"));
@@ -18,10 +117,40 @@
       titleEl.textContent = b.textContent;
       if (b.dataset.view === "submissions") renderSubmissions();
       if (b.dataset.view === "content") renderContent();
+      if (b.dataset.view === "projects") renderProjects();
+      if (b.dataset.view === "backgrounds") renderSectionBackgrounds();
+      if (b.dataset.view === "settings") renderStorageInfo();
     });
   });
 
-  // language toggle (syncs with main site)
+  // ===== Sticky Topbar: Sidebar Toggle =====
+  const sidebarToggle = document.getElementById("sidebar-toggle");
+  const adminSidebar = document.querySelector(".admin-sidebar");
+  if (sidebarToggle && adminSidebar) {
+    sidebarToggle.addEventListener("click", () => {
+      adminSidebar.classList.toggle("open");
+    });
+
+    // Close sidebar when clicking backdrop
+    adminSidebar.addEventListener("click", (e) => {
+      if (e.target === adminSidebar) {
+        adminSidebar.classList.remove("open");
+      }
+    });
+  }
+
+  // ===== Preview Site Button =====
+  const previewBtn = document.getElementById("preview-site-btn");
+  if (previewBtn) {
+    previewBtn.addEventListener("click", () => {
+      window.open("index.html", "_blank");
+    });
+  }
+
+  // ===== Save All Button =====
+  document.getElementById("save-all").addEventListener("click", saveAll);
+
+  // ===== Language Toggle =====
   const langBtn = document.getElementById("admin-lang");
   function currentLang() { return localStorage.getItem("alonso-lang") || "en"; }
   function setLangBtn() { langBtn.textContent = currentLang() === "ar" ? "EN" : "AR"; }
@@ -119,6 +248,111 @@
       "nav.contact": "Contact",
       "footer.quickLinks": "Quick Links",
       "branding.navLinks": "Navigation",
+
+      // Content Section Keys - Hero
+      "hero.badge": "Hero Badge",
+      "hero.title": "Hero Title",
+      "hero.subtitle": "Hero Subtitle",
+      "hero.myWork": "Hero CTA Primary",
+      "hero.contactMe": "Hero CTA Secondary",
+      "hero.projects": "Hero Stat: Projects",
+      "hero.yearsExp": "Hero Stat: Years Exp",
+      "hero.happyClients": "Hero Stat: Happy Clients",
+
+      // Content Section Keys - About
+      "about.title": "About Title",
+      "about.p1": "About Paragraph 1",
+      "about.p2": "About Paragraph 2",
+      "about.projects": "About Stat: Projects",
+      "about.yearsExp": "About Stat: Years Exp",
+      "about.tag": "About Visual Tag",
+      "about.visualTitle": "About Visual Title",
+      "about.visualText": "About Visual Text",
+
+      // Content Section Keys - Services
+      "services.title": "Services Title",
+      "services.subtitle": "Services Subtitle",
+      "services.ui.title": "Service: UI Design Title",
+      "services.ui.text": "Service: UI Design Text",
+      "services.frontend.title": "Service: Frontend Title",
+      "services.frontend.text": "Service: Frontend Text",
+      "services.responsive.title": "Service: Responsive Title",
+      "services.responsive.text": "Service: Responsive Text",
+      "services.perf.title": "Service: Performance Title",
+      "services.perf.text": "Service: Performance Text",
+
+      // Content Section Keys - Projects
+      "projects.title": "Projects Title",
+      "projects.subtitle": "Projects Subtitle",
+      "projects.filter.all": "Projects Filter: All",
+      "projects.filter.design": "Projects Filter: Design",
+      "projects.filter.development": "Projects Filter: Development",
+      "projects.filter.branding": "Projects Filter: Branding",
+      "projects.p1.title": "Project 1 Title",
+      "projects.p1.text": "Project 1 Text",
+      "projects.p1.tag": "Project 1 Tag",
+      "projects.p1.cat": "Project 1 Category",
+      "projects.p1.link": "Project 1 Link",
+      "projects.p2.title": "Project 2 Title",
+      "projects.p2.text": "Project 2 Text",
+      "projects.p2.tag": "Project 2 Tag",
+      "projects.p2.cat": "Project 2 Category",
+      "projects.p2.link": "Project 2 Link",
+      "projects.p3.title": "Project 3 Title",
+      "projects.p3.text": "Project 3 Text",
+      "projects.p3.tag": "Project 3 Tag",
+      "projects.p3.cat": "Project 3 Category",
+      "projects.p3.link": "Project 3 Link",
+      "projects.p4.title": "Project 4 Title",
+      "projects.p4.text": "Project 4 Text",
+      "projects.p4.tag": "Project 4 Tag",
+      "projects.p4.cat": "Project 4 Category",
+      "projects.p4.link": "Project 4 Link",
+      "projects.p5.title": "Project 5 Title",
+      "projects.p5.text": "Project 5 Text",
+      "projects.p5.tag": "Project 5 Tag",
+      "projects.p5.cat": "Project 5 Category",
+      "projects.p5.link": "Project 5 Link",
+      "projects.p6.title": "Project 6 Title",
+      "projects.p6.text": "Project 6 Text",
+      "projects.p6.tag": "Project 6 Tag",
+      "projects.p6.cat": "Project 6 Category",
+      "projects.p6.link": "Project 6 Link",
+
+      // Content Section Keys - Contact
+      "contact.title": "Contact Title",
+      "contact.subtitle": "Contact Subtitle",
+      "contact.email": "Contact Email Label",
+      "contact.location": "Contact Location Label",
+      "contact.locationVal": "Contact Location Value",
+      "contact.phone": "Contact Phone Label",
+      "contact.formTitle": "Contact Form Title",
+      "contact.formSubtitle": "Contact Form Subtitle",
+      "contact.name": "Contact Form: Name Label",
+      "contact.namePh": "Contact Form: Name Placeholder",
+      "contact.emailLabel": "Contact Form: Email Label",
+      "contact.emailPh": "Contact Form: Email Placeholder",
+      "contact.subject": "Contact Form: Subject Label",
+      "contact.subjectPh": "Contact Form: Subject Placeholder",
+      "contact.message": "Contact Form: Message Label",
+      "contact.messagePh": "Contact Form: Message Placeholder",
+      "contact.send": "Contact Form: Send Button",
+
+      // Content Section Keys - Footer
+      "footer.brandText": "Footer Brand Text",
+      "footer.quickLinks": "Footer Quick Links Title",
+      "footer.contact": "Footer Contact Title",
+      "footer.copyright": "Footer Copyright",
+      "footer.designed": "Footer Designed By",
+      "footer.madeWith": "Footer Made With",
+
+      // Content Section Keys - Navigation
+      "nav.home": "Nav: Home",
+      "nav.about": "Nav: About",
+      "nav.services": "Nav: Services",
+      "nav.projects": "Nav: Projects",
+      "nav.contact": "Nav: Contact",
+      "nav.contactMe": "Nav: Contact Me",
 
       // Projects
       "projects.manager": "Projects / Portfolio Manager",
@@ -261,6 +495,111 @@
       "footer.quickLinks": "روابط سريعة",
       "branding.navLinks": "روابط التنقل",
 
+      // Content Section Keys - Hero
+      "hero.badge": "شارة البطل",
+      "hero.title": "عنوان البطل",
+      "hero.subtitle": "نص البطل الفرعي",
+      "hero.myWork": "زر البطل الأساسي",
+      "hero.contactMe": "زر البطل الثانوي",
+      "hero.projects": "إحصائية البطل: المشاريع",
+      "hero.yearsExp": "إحصائية البطل: سنوات الخبرة",
+      "hero.happyClients": "إحصائية البطل: العملاء السعداء",
+
+      // Content Section Keys - About
+      "about.title": "عنوان نبذة عني",
+      "about.p1": "فقرة نبذة 1",
+      "about.p2": "فقرة نبذة 2",
+      "about.projects": "إحصائية نبذة: المشاريع",
+      "about.yearsExp": "إحصائية نبذة: سنوات الخبرة",
+      "about.tag": "وسم المرئي",
+      "about.visualTitle": "عنوان المرئي",
+      "about.visualText": "نص المرئي",
+
+      // Content Section Keys - Services
+      "services.title": "عنوان الخدمات",
+      "services.subtitle": "نص الخدمات الفرعي",
+      "services.ui.title": "خدمة: عنوان تصميم الواجهات",
+      "services.ui.text": "خدمة: نص تصميم الواجهات",
+      "services.frontend.title": "خدمة: عنوان تطوير الواجهات",
+      "services.frontend.text": "خدمة: نص تطوير الواجهات",
+      "services.responsive.title": "خدمة: عنوان التصميم المتجاوب",
+      "services.responsive.text": "خدمة: نص التصميم المتجاوب",
+      "services.perf.title": "خدمة: عنوان تحسين الأداء",
+      "services.perf.text": "خدمة: نص تحسين الأداء",
+
+      // Content Section Keys - Projects
+      "projects.title": "عنوان المشاريع",
+      "projects.subtitle": "نص المشاريع الفرعي",
+      "projects.filter.all": "فلتر المشاريع: الكل",
+      "projects.filter.design": "فلتر المشاريع: تصميم",
+      "projects.filter.development": "فلتر المشاريع: تطوير",
+      "projects.filter.branding": "فلتر المشاريع: هوية بصرية",
+      "projects.p1.title": "مشروع 1: العنوان",
+      "projects.p1.text": "مشروع 1: النص",
+      "projects.p1.tag": "مشروع 1: الوسم",
+      "projects.p1.cat": "مشروع 1: التصنيف",
+      "projects.p1.link": "مشروع 1: الرابط",
+      "projects.p2.title": "مشروع 2: العنوان",
+      "projects.p2.text": "مشروع 2: النص",
+      "projects.p2.tag": "مشروع 2: الوسم",
+      "projects.p2.cat": "مشروع 2: التصنيف",
+      "projects.p2.link": "مشروع 2: الرابط",
+      "projects.p3.title": "مشروع 3: العنوان",
+      "projects.p3.text": "مشروع 3: النص",
+      "projects.p3.tag": "مشروع 3: الوسم",
+      "projects.p3.cat": "مشروع 3: التصنيف",
+      "projects.p3.link": "مشروع 3: الرابط",
+      "projects.p4.title": "مشروع 4: العنوان",
+      "projects.p4.text": "مشروع 4: النص",
+      "projects.p4.tag": "مشروع 4: الوسم",
+      "projects.p4.cat": "مشروع 4: التصنيف",
+      "projects.p4.link": "مشروع 4: الرابط",
+      "projects.p5.title": "مشروع 5: العنوان",
+      "projects.p5.text": "مشروع 5: النص",
+      "projects.p5.tag": "مشروع 5: الوسم",
+      "projects.p5.cat": "مشروع 5: التصنيف",
+      "projects.p5.link": "مشروع 5: الرابط",
+      "projects.p6.title": "مشروع 6: العنوان",
+      "projects.p6.text": "مشروع 6: النص",
+      "projects.p6.tag": "مشروع 6: الوسم",
+      "projects.p6.cat": "مشروع 6: التصنيف",
+      "projects.p6.link": "مشروع 6: الرابط",
+
+      // Content Section Keys - Contact
+      "contact.title": "عنوان التواصل",
+      "contact.subtitle": "نص التواصل الفرعي",
+      "contact.email": "التواصل: البريد الإلكتروني",
+      "contact.location": "التواصل: الموقع",
+      "contact.locationVal": "التواصل: قيمة الموقع",
+      "contact.phone": "التواصل: الهاتف",
+      "contact.formTitle": "عنوان نموذج التواصل",
+      "contact.formSubtitle": "نص نموذج التواصل الفرعي",
+      "contact.name": "النموذج: الاسم",
+      "contact.namePh": "النموذج: اسم المقترح",
+      "contact.emailLabel": "النموذج: البريد",
+      "contact.emailPh": "النموذج: بريد مقترح",
+      "contact.subject": "النموذج: الموضوع",
+      "contact.subjectPh": "النموذج: موضوع مقترح",
+      "contact.message": "النموذج: الرسالة",
+      "contact.messagePh": "النموذج: رسالة مقترحة",
+      "contact.send": "النموذج: زر الإرسال",
+
+      // Content Section Keys - Footer
+      "footer.brandText": "نص العلامة التجارية في التذييل",
+      "footer.quickLinks": "التذييل: روابط سريعة",
+      "footer.contact": "التذييل: تواصل",
+      "footer.copyright": "التذييل: حقوق النشر",
+      "footer.designed": "التذييل: صمم بواسطة",
+      "footer.madeWith": "التذييل: صنع بـ",
+
+      // Content Section Keys - Navigation
+      "nav.home": "تنقل: الرئيسية",
+      "nav.about": "تنقل: نبذة",
+      "nav.services": "تنقل: الخدمات",
+      "nav.projects": "تنقل: المشاريع",
+      "nav.contact": "تنقل: تواصل",
+      "nav.contactMe": "تنقل: تواصل معي",
+
       // Projects
       "projects.manager": "مدير المشاريع / المعرض",
       "projects.addNew": "إضافة مشروع جديد",
@@ -332,7 +671,7 @@
     if (back) back.textContent = t.viewSite;
     // save button
     const saveBtn = document.getElementById("save-all");
-    if (saveBtn) saveBtn.textContent = t.save;
+    if (saveBtn) saveBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg> ${t.save}`;
     // stat labels
     const labels = document.querySelectorAll(".admin-card-label");
     const statKeys = [t.statSubmissions, t.statUnread, t.statEdits];
@@ -373,87 +712,914 @@
   // init
   applyAdminLanguage(currentLang());
 
-  // theme inputs
+  // ===== Theme Inputs (Live Preview) =====
   document.querySelectorAll("[data-var]").forEach((inp) => {
     inp.addEventListener("input", (e) => {
       document.documentElement.style.setProperty(inp.dataset.var, inp.value);
+      debouncedSave();
     });
   });
 
-  // content editor
+  // ===== Content Editor - Bilingual Fields =====
   function getContent() { try { return JSON.parse(localStorage.getItem(STORAGE_CONTENT) || "{}"); } catch { return {}; } }
   function setContent(o) { localStorage.setItem(STORAGE_CONTENT, JSON.stringify(o)); }
 
+  // Define all editable content keys with their section groupings
+  const CONTENT_SECTIONS = {
+    hero: {
+      label: { en: "Hero Section", ar: "قسم البطل" },
+      keys: [
+        "hero.badge", "hero.title", "hero.subtitle", "hero.myWork", "hero.contactMe",
+        "hero.projects", "hero.yearsExp", "hero.happyClients"
+      ]
+    },
+    about: {
+      label: { en: "About Section", ar: "قسم نبذة عني" },
+      keys: [
+        "about.title", "about.p1", "about.p2", "about.projects", "about.yearsExp",
+        "about.tag", "about.visualTitle", "about.visualText"
+      ]
+    },
+    services: {
+      label: { en: "Services Section", ar: "قسم الخدمات" },
+      keys: [
+        "services.title", "services.subtitle",
+        "services.ui.title", "services.ui.text",
+        "services.frontend.title", "services.frontend.text",
+        "services.responsive.title", "services.responsive.text",
+        "services.perf.title", "services.perf.text"
+      ]
+    },
+    projects: {
+      label: { en: "Projects Section", ar: "قسم المشاريع" },
+      keys: [
+        "projects.title", "projects.subtitle",
+        "projects.filter.all", "projects.filter.design", "projects.filter.development", "projects.filter.branding",
+        "projects.p1.title", "projects.p1.text", "projects.p1.tag", "projects.p1.cat", "projects.p1.link",
+        "projects.p2.title", "projects.p2.text", "projects.p2.tag", "projects.p2.cat", "projects.p2.link",
+        "projects.p3.title", "projects.p3.text", "projects.p3.tag", "projects.p3.cat", "projects.p3.link",
+        "projects.p4.title", "projects.p4.text", "projects.p4.tag", "projects.p4.cat", "projects.p4.link",
+        "projects.p5.title", "projects.p5.text", "projects.p5.tag", "projects.p5.cat", "projects.p5.link",
+        "projects.p6.title", "projects.p6.text", "projects.p6.tag", "projects.p6.cat", "projects.p6.link"
+      ]
+    },
+    contact: {
+      label: { en: "Contact Section", ar: "قسم التواصل" },
+      keys: [
+        "contact.title", "contact.subtitle",
+        "contact.email", "contact.location", "contact.locationVal", "contact.phone",
+        "contact.formTitle", "contact.formSubtitle",
+        "contact.name", "contact.namePh",
+        "contact.emailLabel", "contact.emailPh",
+        "contact.subject", "contact.subjectPh",
+        "contact.message", "contact.messagePh",
+        "contact.send"
+      ]
+    },
+    footer: {
+      label: { en: "Footer Section", ar: "قسم التذييل" },
+      keys: [
+        "footer.brandText", "footer.quickLinks", "footer.contact",
+        "footer.copyright", "footer.designed", "footer.madeWith"
+      ]
+    },
+    nav: {
+      label: { en: "Navigation", ar: "التنقل" },
+      keys: [
+        "nav.home", "nav.about", "nav.services", "nav.projects", "nav.contact", "nav.contactMe"
+      ]
+    }
+  };
+
   function renderContent() {
     const data = getContent();
-    const container = document.getElementById("content-editor");
+    const container = document.getElementById("content-editor-container");
+    const t = adminTranslations[currentLang()];
+    const isAr = currentLang() === "ar";
+
     container.innerHTML = "";
-    Object.keys(data).forEach((k) => {
+
+    Object.entries(CONTENT_SECTIONS).forEach(([sectionId, section]) => {
+      const sectionLabel = section.label[isAr ? "ar" : "en"];
+
+      // Section header
+      const sectionHeader = document.createElement("div");
+      sectionHeader.className = "content-section-header";
+      sectionHeader.innerHTML = `<h3 style="font-size:1rem;font-weight:700;margin:24px 0 16px;padding-bottom:12px;border-bottom:1px solid var(--admin-border);color:var(--admin-text)">${sectionLabel}</h3>`;
+      container.appendChild(sectionHeader);
+
+      section.keys.forEach((key) => {
+        const item = document.createElement("div");
+        item.className = "bilingual-field";
+        item.dataset.key = key;
+
+        const labelText = t[key] || key;
+        const enValue = data[key + "_en"] || data[key] || "";
+        const arValue = data[key + "_ar"] || "";
+
+        // Determine field type - textarea for longer text
+        const isLongText = key.includes("subtitle") || key.includes("p1") || key.includes("p2") ||
+                          key.includes("visualText") || key.includes(".text") || key.includes("brandText") ||
+                          key.includes("formSubtitle") || key.includes("message") || key.includes("subtitle");
+
+        item.innerHTML = `
+          <div class="form-field">
+            <label>
+              <span>${escapeHtml(labelText)}</span>
+              <span class="lang-badge en">EN</span>
+            </label>
+            ${isLongText
+              ? `<textarea data-key="${escapeAttr(key + "_en")}">${escapeHtml(enValue)}</textarea>`
+              : `<input type="text" data-key="${escapeAttr(key + "_en")}" value="${escapeAttr(enValue)}" />`
+            }
+          </div>
+          <div class="form-field">
+            <label>
+              <span>${escapeHtml(labelText)}</span>
+              <span class="lang-badge ar">AR</span>
+            </label>
+            ${isLongText
+              ? `<textarea data-key="${escapeAttr(key + "_ar")}">${escapeHtml(arValue)}</textarea>`
+              : `<input type="text" data-key="${escapeAttr(key + "_ar")}" value="${escapeAttr(arValue)}" dir="rtl" />`
+            }
+          </div>
+        `;
+
+        // Add input listeners for auto-save
+        item.querySelectorAll("input, textarea").forEach((input) => {
+          input.addEventListener("input", () => {
+            const d = getContent();
+            d[input.dataset.key] = input.value;
+            setContent(d);
+            updateStats();
+            debouncedSave();
+          });
+        });
+
+        container.appendChild(item);
+      });
+    });
+  }
+
+  // ===== Social Links =====
+  const STORAGE_SOCIAL = "alonso-social-links";
+  function getSocial() { try { return JSON.parse(localStorage.getItem(STORAGE_SOCIAL) || "[]"); } catch { return []; } }
+  function setSocial(o) { localStorage.setItem(STORAGE_SOCIAL, JSON.stringify(o)); }
+
+  function renderSocialLinks() {
+    const list = getSocial();
+    const container = document.getElementById("social-links-list");
+    const t = adminTranslations[currentLang()];
+    container.innerHTML = "";
+    list.forEach((item, idx) => {
+      const el = document.createElement("div");
+      el.className = "admin-item social-link-item";
+      el.dataset.index = idx;
+      const typeLabels = {
+        whatsapp: t["branding.social.whatsapp"],
+        linkedin: t["branding.social.linkedin"],
+        github: t["branding.social.github"],
+        behance: t["branding.social.behance"],
+        email: t["branding.social.email"],
+        phone: t["branding.social.phone"],
+        twitter: t["branding.social.twitter"],
+        instagram: t["branding.social.instagram"],
+        custom: t["branding.social.custom"]
+      };
+      el.innerHTML = `
+        <div class="item-main">
+          <span class="item-type">${escapeHtml(typeLabels[item.type] || item.type)}</span>
+          <strong>${escapeHtml(item.label_en || item.label_ar || "")}</strong>
+          <span class="item-url">${escapeHtml(item.url || "")}</span>
+          ${item.icon ? `<span class="item-icon">${escapeHtml(item.icon)}</span>` : ""}
+        </div>
+        <div class="item-actions">
+          <label class="toggle-label">
+            <input type="checkbox" ${item.visible !== false ? "checked" : ""} data-action="toggle-visibility" data-index="${idx}" />
+            <span class="toggle-slider"></span>
+            <span>${t["branding.visible"]}</span>
+          </label>
+          <button class="btn btn-sm btn-outline" data-action="edit-social" data-index="${idx}">${t["branding.add"].replace("Add", "Edit").replace("إضافة", "تعديل")}</button>
+          <button class="btn btn-sm btn-outline danger-btn" data-action="delete-social" data-index="${idx}">${t["common.cancel"].replace("Cancel", "Delete").replace("إلغاء", "حذف")}</button>
+        </div>
+      `;
+      container.appendChild(el);
+    });
+    attachSocialActions();
+  }
+
+  function attachSocialActions() {
+    document.querySelectorAll("[data-action='toggle-visibility']").forEach(btn => {
+      btn.addEventListener("change", (e) => {
+        const idx = parseInt(e.target.dataset.index);
+        const list = getSocial();
+        list[idx].visible = e.target.checked;
+        setSocial(list);
+        debouncedSave();
+        renderSocialLinks();
+      });
+    });
+    document.querySelectorAll("[data-action='edit-social']").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        const idx = parseInt(e.target.dataset.index);
+        openSocialModal(idx);
+      });
+    });
+    document.querySelectorAll("[data-action='delete-social']").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        const idx = parseInt(e.target.dataset.index);
+        const list = getSocial();
+        list.splice(idx, 1);
+        setSocial(list);
+        debouncedSave();
+        renderSocialLinks();
+      });
+    });
+  }
+
+  function openSocialModal(editIndex = -1) {
+    const list = getSocial();
+    const item = editIndex >= 0 ? list[editIndex] : {};
+    const t = adminTranslations[currentLang()];
+    const isEdit = editIndex >= 0;
+
+    document.getElementById("social-type").value = item.type || "whatsapp";
+    document.getElementById("social-label-en").value = item.label_en || "";
+    document.getElementById("social-label-ar").value = item.label_ar || "";
+    document.getElementById("social-url").value = item.url || "";
+    document.getElementById("social-icon").value = item.icon || "";
+    document.getElementById("social-visible").checked = item.visible !== false;
+
+    const form = document.querySelector("#add-social").closest(".form-grid");
+    form.dataset.editIndex = editIndex;
+
+    const addBtn = document.getElementById("add-social");
+    addBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> ${isEdit ? (currentLang() === "ar" ? "تحديث" : "Update") : (currentLang() === "ar" ? "إضافة" : "Add")} Link`;
+  }
+
+  document.getElementById("add-social").addEventListener("click", () => {
+    const form = document.querySelector("#add-social").closest(".form-grid");
+    const editIndex = parseInt(form.dataset.editIndex || "-1");
+    const list = getSocial();
+
+    const newItem = {
+      type: document.getElementById("social-type").value,
+      label_en: document.getElementById("social-label-en").value,
+      label_ar: document.getElementById("social-label-ar").value,
+      url: document.getElementById("social-url").value,
+      icon: document.getElementById("social-icon").value,
+      visible: document.getElementById("social-visible").checked
+    };
+
+    if (editIndex >= 0) {
+      list[editIndex] = newItem;
+    } else {
+      list.push(newItem);
+    }
+    setSocial(list);
+    debouncedSave();
+    renderSocialLinks();
+
+    // Reset form
+    document.getElementById("social-type").value = "whatsapp";
+    document.getElementById("social-label-en").value = "";
+    document.getElementById("social-label-ar").value = "";
+    document.getElementById("social-url").value = "";
+    document.getElementById("social-icon").value = "";
+    document.getElementById("social-visible").checked = true;
+    form.dataset.editIndex = "-1";
+    document.getElementById("add-social").innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> ${currentLang() === "ar" ? "إضافة" : "Add"} Link`;
+    showToast(currentLang() === "ar" ? "تم حفظ الرابط" : "Link saved", "success");
+  });
+
+  // ===== Section Backgrounds =====
+  const STORAGE_SECTION_BG = "alonso-section-bg";
+  function getSectionBg() { try { return JSON.parse(localStorage.getItem(STORAGE_SECTION_BG) || "{}"); } catch { return {}; } }
+  function setSectionBg(o) { localStorage.setItem(STORAGE_SECTION_BG, JSON.stringify(o)); }
+
+  const SECTIONS = [
+    { id: "hero", name: { en: "Hero", ar: "البطل" } },
+    { id: "about", name: { en: "About", ar: "نبذة عني" } },
+    { id: "services", name: { en: "Services", ar: "الخدمات" } },
+    { id: "projects", name: { en: "Projects", ar: "المشاريع" } },
+    { id: "contact", name: { en: "Contact", ar: "التواصل" } },
+    { id: "footer", name: { en: "Footer", ar: "التذييل" } }
+  ];
+
+  function renderSectionBackgrounds() {
+    const data = getSectionBg();
+    const container = document.getElementById("section-bg-list");
+    const t = adminTranslations[currentLang()];
+    const isAr = currentLang() === "ar";
+    container.innerHTML = "";
+
+    SECTIONS.forEach(section => {
+      const bg = data[section.id] || { type: "color", color: "", gradient: "", image: "", overlay: 0 };
       const item = document.createElement("div");
-      item.className = "admin-item";
-      item.innerHTML = `<input value="${escapeAttr(k)}" data-key readonly /><textarea data-val>${escapeHtml(data[k])}</textarea>`;
-      const ta = item.querySelector("textarea");
-      ta.addEventListener("input", () => { const d = getContent(); d[k] = ta.value; setContent(d); updateStats(); });
+      item.className = "admin-item section-bg-item";
+      item.dataset.section = section.id;
+
+      item.innerHTML = `
+        <div class="section-bg-header">
+          <h4>${escapeHtml(section.name[isAr ? "ar" : "en"])}</h4>
+        </div>
+        <div class="form-grid form-grid-2 section-bg-fields">
+          <div class="form-field">
+            <label data-i18n="bg.type">Type</label>
+            <select data-field="type" data-section="${section.id}">
+              <option value="color" ${bg.type === "color" ? "selected" : ""} data-i18n="bg.type.color">Solid Color</option>
+              <option value="gradient" ${bg.type === "gradient" ? "selected" : ""} data-i18n="bg.type.gradient">Gradient</option>
+              <option value="image" ${bg.type === "image" ? "selected" : ""} data-i18n="bg.type.image">Image</option>
+            </select>
+          </div>
+          <div class="form-field" data-show-for="color">
+            <label data-i18n="bg.color">Color</label>
+            <input type="color" data-field="color" data-section="${section.id}" value="${escapeAttr(bg.color || "")}" />
+          </div>
+          <div class="form-field" data-show-for="gradient">
+            <label data-i18n="bg.gradient">Gradient (CSS)</label>
+            <input type="text" data-field="gradient" data-section="${section.id}" placeholder="linear-gradient(135deg, #667eea 0%, #764ba2 100%)" value="${escapeAttr(bg.gradient || "")}" />
+          </div>
+          <div class="form-field form-field-full" data-show-for="image">
+            <label data-i18n="bg.image">Image URL</label>
+            <div class="file-upload-wrapper">
+              <input type="text" data-field="image" data-section="${section.id}" placeholder="URL or upload" value="${escapeAttr(bg.image || "")}" />
+              <input type="file" accept="image/*" class="file-input" data-field="image-file" data-section="${section.id}" aria-label="Upload background image" />
+              <button type="button" class="btn btn-outline btn-sm upload-btn" data-i18n="branding.upload">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <span>Upload</span>
+              </button>
+            </div>
+          </div>
+          <div class="form-field" data-show-for="image">
+            <label data-i18n="bg.overlay">Overlay Opacity (0-1)</label>
+            <input type="number" data-field="overlay" data-section="${section.id}" min="0" max="1" step="0.1" value="${bg.overlay !== undefined ? bg.overlay : 0}" />
+          </div>
+        </div>
+        <div class="field-preview" id="preview-${section.id}" aria-hidden="true"></div>
+      `;
       container.appendChild(item);
     });
+
+    // Attach listeners
+    container.querySelectorAll("select[data-field='type'], input[data-field], textarea[data-field]").forEach(el => {
+      el.addEventListener("input", (e) => {
+        const section = e.target.dataset.section;
+        const field = e.target.dataset.field;
+        const data = getSectionBg();
+        if (!data[section]) data[section] = { type: "color", color: "", gradient: "", image: "", overlay: 0 };
+        if (field === "overlay") {
+          data[section][field] = parseFloat(e.target.value) || 0;
+        } else {
+          data[section][field] = e.target.value;
+        }
+        setSectionBg(data);
+        debouncedSave();
+        updateSectionPreview(section);
+      });
+    });
+
+    // File upload handlers
+    container.querySelectorAll("input[type='file'][data-field='image-file']").forEach(input => {
+      input.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        const section = e.target.dataset.section;
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = (evt) => {
+            const data = getSectionBg();
+            if (!data[section]) data[section] = { type: "color", color: "", gradient: "", image: "", overlay: 0 };
+            data[section].image = evt.target.result;
+            data[section].type = "image";
+            setSectionBg(data);
+            debouncedSave();
+            // Update the text input
+            const textInput = container.querySelector(`input[data-field='image'][data-section='${section}']`);
+            if (textInput) textInput.value = evt.target.result;
+            // Update type select
+            const typeSelect = container.querySelector(`select[data-field='type'][data-section='${section}']`);
+            if (typeSelect) typeSelect.value = "image";
+            updateSectionPreview(section);
+            showToast(currentLang() === "ar" ? "تم رفع الصورة" : "Image uploaded", "success");
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+    });
+
+    // Initial preview
+    SECTIONS.forEach(s => updateSectionPreview(s.id));
   }
 
-  document.getElementById("add-content").addEventListener("click", () => {
-    const k = document.getElementById("new-key").value.trim();
-    const v = document.getElementById("new-val").value.trim();
-    if (!k) return;
-    const d = getContent(); d[k] = v; setContent(d);
-    document.getElementById("new-key").value = "";
-    document.getElementById("new-val").value = "";
-    renderContent(); updateStats();
-  });
+  function updateSectionPreview(sectionId) {
+    const data = getSectionBg();
+    const bg = data[sectionId];
+    const preview = document.getElementById(`preview-${sectionId}`);
+    if (!preview || !bg) return;
 
-  // backgrounds
-  function getBg() { try { return JSON.parse(localStorage.getItem(STORAGE_BG) || "{}"); } catch { return {}; } }
-  function setBg(o) { localStorage.setItem(STORAGE_BG, JSON.stringify(o)); }
-  document.getElementById("footer-bg").addEventListener("input", (e) => { const o = getBg(); o.footer = e.target.value; setBg(o); });
-  document.getElementById("body-bg").addEventListener("input", (e) => { const o = getBg(); o.body = e.target.value; setBg(o); });
+    let style = "";
+    if (bg.type === "color" && bg.color) {
+      style = `background-color: ${bg.color};`;
+    } else if (bg.type === "gradient" && bg.gradient) {
+      style = `background: ${bg.gradient};`;
+    } else if (bg.type === "image" && bg.image) {
+      style = `background-image: url(${bg.image}); background-size: cover; background-position: center;`;
+      if (bg.overlay > 0) {
+        style += ` background-blend-mode: overlay; background-color: rgba(0,0,0,${bg.overlay});`;
+      }
+    }
+    preview.style.cssText = style + " width: 100%; height: 60px; border-radius: var(--admin-radius); border: 1px solid var(--admin-border);";
+  }
 
-  // submissions
-  function getSubmissions() { try { return JSON.parse(localStorage.getItem(STORAGE_SUBMISSIONS) || "[]"); } catch { return []; } }
-  function renderSubmissions() {
-    const list = getSubmissions();
-    const container = document.getElementById("submissions-list");
+  // ===== Projects CRUD =====
+  const STORAGE_PROJECTS = "alonso-projects";
+  function getProjects() { try { return JSON.parse(localStorage.getItem(STORAGE_PROJECTS) || "[]"); } catch { return []; } }
+  function setProjects(o) { localStorage.setItem(STORAGE_PROJECTS, JSON.stringify(o)); }
+
+  function renderProjects() {
+    const list = getProjects();
+    const container = document.getElementById("projects-list");
+    const t = adminTranslations[currentLang()];
     container.innerHTML = "";
-    list.slice().reverse().forEach((s, i) => {
+
+    list.forEach((project, idx) => {
       const item = document.createElement("div");
-      item.className = "admin-item";
-      item.innerHTML = `<strong>${escapeHtml(s.name || "")}</strong> <span style="color:var(--text-muted)">${escapeHtml(s.email || "")}</span><div>${escapeHtml(s.subject || "")}</div><p>${escapeHtml(s.message || "")}</p><small style="color:var(--text-muted)">${new Date(s.date).toLocaleString()}</small>`;
+      item.className = "admin-item project-item";
+      item.dataset.index = idx;
+      item.innerHTML = `
+        <div class="item-main">
+          ${project.cover ? `<img src="${escapeAttr(project.cover)}" alt="" class="project-thumb" />` : ""}
+          <div class="project-info">
+            <strong>${escapeHtml(project.title_en || project.title_ar || "")}</strong>
+            <span class="project-category">${escapeHtml(project.category || "")}</span>
+            <span class="project-tags">${(project.tags || []).map(t => escapeHtml(t)).join(", ")}</span>
+          </div>
+          <div class="project-meta">
+            ${project.featured ? `<span class="badge badge-featured">${t["projects.featured"]}</span>` : ""}
+            ${project.visible !== false ? `<span class="badge badge-visible">${t["branding.visible"]}</span>` : `<span class="badge badge-hidden">${currentLang() === "ar" ? "مخفي" : "Hidden"}</span>`}
+          </div>
+        </div>
+        <div class="item-actions">
+          <button class="btn btn-sm btn-outline" data-action="edit-project" data-index="${idx}">${currentLang() === "ar" ? "تعديل" : "Edit"}</button>
+          <button class="btn btn-sm btn-outline danger-btn" data-action="delete-project" data-index="${idx}">${currentLang() === "ar" ? "حذف" : "Delete"}</button>
+        </div>
+      `;
       container.appendChild(item);
     });
-    updateStats();
-  }
-  document.getElementById("clear-submissions").addEventListener("click", () => {
-    localStorage.removeItem(STORAGE_SUBMISSIONS);
-    renderSubmissions();
-  });
 
-  // save all
-  document.getElementById("save-all").addEventListener("click", () => {
-    // theme
-    const themeOverrides = {};
-    document.querySelectorAll("[data-var]").forEach((inp) => {
-      if (inp.value) themeOverrides[inp.dataset.var] = inp.value;
+    attachProjectActions();
+  }
+
+  function attachProjectActions() {
+    document.querySelectorAll("[data-action='edit-project']").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        const idx = parseInt(e.target.dataset.index);
+        openProjectModal(idx);
+      });
     });
-    localStorage.setItem(STORAGE_THEME, JSON.stringify(themeOverrides));
-    alert("Changes saved.");
-  });
-
-  function updateStats() {
-    document.getElementById("stat-submissions").textContent = getSubmissions().length;
-    document.getElementById("stat-unread").textContent = getSubmissions().length;
-    document.getElementById("stat-edits").textContent = Object.keys(getContent()).length;
+    document.querySelectorAll("[data-action='delete-project']").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        const idx = parseInt(e.target.dataset.index);
+        if (confirm(currentLang() === "ar" ? "هل أنت متأكد من حذف هذا المشروع؟" : "Are you sure you want to delete this project?")) {
+          const list = getProjects();
+          list.splice(idx, 1);
+          setProjects(list);
+          debouncedSave();
+          renderProjects();
+        }
+      });
+    });
   }
 
-  function escapeHtml(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
-  function escapeAttr(s) { return String(s).replace(/"/g,"&quot;"); }
+  function openProjectModal(editIndex = -1) {
+    const list = getProjects();
+    const project = editIndex >= 0 ? list[editIndex] : {};
+    const t = adminTranslations[currentLang()];
+    const isEdit = editIndex >= 0;
 
-  // load saved values
+    document.getElementById("project-id").value = "";
+    document.getElementById("project-order").value = "";
+    document.getElementById("project-title-en").value = project.title_en || "";
+    document.getElementById("project-title-ar").value = project.title_ar || "";
+    document.getElementById("project-category").value = project.category || "design";
+    document.getElementById("project-tags").value = (project.tags || []).join(", ");
+    document.getElementById("project-desc-en").value = project.desc_en || "";
+    document.getElementById("project-desc-ar").value = project.desc_ar || "";
+    document.getElementById("project-cover").value = project.cover || "";
+    document.getElementById("project-gallery").value = (project.gallery || []).join("\n");
+    document.getElementById("project-demo-url").value = project.demo_url || "";
+    document.getElementById("project-repo-url").value = project.repo_url || "";
+    document.getElementById("project-featured").checked = project.featured || false;
+    document.getElementById("project-visible").checked = project.visible !== false;
+
+    updateProjectPreviews(project.cover || "", project.gallery || []);
+
+    document.getElementById("project-modal").classList.add("open");
+    document.getElementById("modal-title").textContent = isEdit ? t["projects.addNew"].replace("Add", "Edit").replace("إضافة", "تعديل") : t["projects.addNew"];
+    document.querySelector("#project-form button[type='submit']").dataset.editIndex = editIndex;
+  }
+
+  function closeProjectModal() {
+    document.getElementById("project-modal").classList.remove("open");
+    document.getElementById("project-form").reset();
+    document.getElementById("project-cover-preview").innerHTML = "";
+    document.getElementById("project-gallery-previews").innerHTML = "";
+  }
+
+  document.querySelector("#project-modal .modal-close").addEventListener("click", closeProjectModal);
+  document.querySelector("#project-modal .modal-cancel").addEventListener("click", closeProjectModal);
+  document.querySelector("#project-modal .modal-backdrop").addEventListener("click", closeProjectModal);
+
+  document.getElementById("project-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const editIndex = parseInt(e.target.querySelector("button[type='submit']").dataset.editIndex || "-1");
+    const list = getProjects();
+
+    const tags = document.getElementById("project-tags").value.split(",").map(t => t.trim()).filter(Boolean);
+    const gallery = document.getElementById("project-gallery").value.split("\n").map(u => u.trim()).filter(Boolean);
+
+    const project = {
+      id: editIndex >= 0 ? list[editIndex].id : Date.now().toString(),
+      title_en: document.getElementById("project-title-en").value,
+      title_ar: document.getElementById("project-title-ar").value,
+      category: document.getElementById("project-category").value,
+      tags,
+      desc_en: document.getElementById("project-desc-en").value,
+      desc_ar: document.getElementById("project-desc-ar").value,
+      cover: document.getElementById("project-cover").value,
+      gallery,
+      demo_url: document.getElementById("project-demo-url").value,
+      repo_url: document.getElementById("project-repo-url").value,
+      featured: document.getElementById("project-featured").checked,
+      visible: document.getElementById("project-visible").checked,
+      order: editIndex >= 0 ? list[editIndex].order : list.length
+    };
+
+    if (editIndex >= 0) {
+      list[editIndex] = project;
+    } else {
+      list.push(project);
+    }
+    setProjects(list);
+    debouncedSave();
+    renderProjects();
+    closeProjectModal();
+    showToast(currentLang() === "ar" ? "تم حفظ المشروع" : "Project saved", "success");
+  });
+
+  document.getElementById("add-project").addEventListener("click", () => openProjectModal(-1));
+
+  // Project file uploads
+  function setupProjectUploads() {
+    const coverInput = document.getElementById("project-cover-file");
+    const coverUrlInput = document.getElementById("project-cover");
+    const coverPreview = document.getElementById("project-cover-preview");
+    const coverUploadBtn = document.getElementById("project-cover-upload-btn");
+
+    coverUploadBtn.addEventListener("click", () => coverInput.click());
+    coverInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (evt) => {
+          coverUrlInput.value = evt.target.result;
+          coverPreview.innerHTML = `<img src="${evt.target.result}" alt="Cover preview" style="max-width:100px;max-height:100px;border-radius:4px;" />`;
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+    coverUrlInput.addEventListener("input", () => {
+      if (coverUrlInput.value) {
+        coverPreview.innerHTML = `<img src="${coverUrlInput.value}" alt="Cover preview" style="max-width:100px;max-height:100px;border-radius:4px;" />`;
+      } else {
+        coverPreview.innerHTML = "";
+      }
+    });
+
+    const galleryInput = document.getElementById("project-gallery-files");
+    const galleryTextarea = document.getElementById("project-gallery");
+    const galleryPreview = document.getElementById("project-gallery-previews");
+    const galleryUploadBtn = document.getElementById("project-gallery-upload-btn");
+
+    galleryUploadBtn.addEventListener("click", () => galleryInput.click());
+    galleryInput.addEventListener("change", (e) => {
+      Array.from(e.target.files).forEach(file => {
+        const reader = new FileReader();
+        reader.onload = (evt) => {
+          const current = galleryTextarea.value;
+          galleryTextarea.value = (current ? current + "\n" : "") + evt.target.result;
+          updateProjectPreviews(document.getElementById("project-cover").value, galleryTextarea.value.split("\n").filter(Boolean));
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+    galleryTextarea.addEventListener("input", () => {
+      updateProjectPreviews(document.getElementById("project-cover").value, galleryTextarea.value.split("\n").filter(Boolean));
+    });
+  }
+
+  function updateProjectPreviews(cover, gallery) {
+    const coverPreview = document.getElementById("project-cover-preview");
+    const galleryPreview = document.getElementById("project-gallery-previews");
+    if (cover) {
+      coverPreview.innerHTML = `<img src="${cover}" alt="Cover preview" style="max-width:100px;max-height:100px;border-radius:4px;" />`;
+    } else {
+      coverPreview.innerHTML = "";
+    }
+    galleryPreview.innerHTML = "";
+    gallery.forEach(url => {
+      if (url) {
+        const img = document.createElement("img");
+        img.src = url;
+        img.alt = "Gallery preview";
+        img.style.cssText = "max-width:80px;max-height:80px;border-radius:4px;margin:4px;";
+        galleryPreview.appendChild(img);
+      }
+    });
+  }
+
+  setupProjectUploads();
+
+  // ===== Branding Fields =====
+  const STORAGE_BRANDING = "alonso-branding";
+  function getBranding() { try { return JSON.parse(localStorage.getItem(STORAGE_BRANDING) || "{}"); } catch { return {}; } }
+  function setBranding(o) { localStorage.setItem(STORAGE_BRANDING, JSON.stringify(o)); }
+
+  function loadBranding() {
+    const b = getBranding();
+    document.getElementById("site-title").value = b.site_title || "";
+    document.getElementById("site-favicon").value = b.favicon || "";
+    document.getElementById("site-logo").value = b.logo || "";
+    document.getElementById("footer-text").value = b.footer_text || "";
+    updateBrandingPreviews();
+  }
+
+  function updateBrandingPreviews() {
+    const faviconPreview = document.getElementById("favicon-preview");
+    const logoPreview = document.getElementById("logo-preview");
+    const faviconVal = document.getElementById("site-favicon").value;
+    const logoVal = document.getElementById("site-logo").value;
+    if (faviconVal) faviconPreview.innerHTML = `<img src="${faviconVal}" alt="Favicon" style="width:32px;height:32px;border-radius:4px;" />`;
+    if (logoVal) logoPreview.innerHTML = `<img src="${logoVal}" alt="Logo" style="max-width:150px;max-height:60px;border-radius:4px;" />`;
+  }
+
+  ["site-title", "site-favicon", "site-logo", "footer-text"].forEach(id => {
+    document.getElementById(id).addEventListener("input", () => {
+      const b = getBranding();
+      b[id.replace("site-", "").replace("footer-", "footer_")] = document.getElementById(id).value;
+      setBranding(b);
+      updateBrandingPreviews();
+      debouncedSave();
+    });
+  });
+
+  // Logo upload
+  document.getElementById("logo-upload-btn").addEventListener("click", () => {
+    document.getElementById("site-logo-file").click();
+  });
+  document.getElementById("site-logo-file").addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (evt) => {
+        document.getElementById("site-logo").value = evt.target.result;
+        updateBrandingPreviews();
+        const b = getBranding();
+        b.logo = evt.target.result;
+        setBranding(b);
+        debouncedSave();
+        showToast(currentLang() === "ar" ? "تم رفع الشعار" : "Logo uploaded", "success");
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+
+  // Body & Footer background uploads
+  document.getElementById("body-bg-upload-btn").addEventListener("click", () => document.getElementById("body-bg-file").click());
+  document.getElementById("body-bg-file").addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (evt) => {
+        document.getElementById("body-bg-image").value = evt.target.result;
+        document.getElementById("body-bg-preview").innerHTML = `<img src="${evt.target.result}" alt="Body BG" style="max-width:150px;max-height:80px;border-radius:4px;" />`;
+        const bg = getBg();
+        bg.body = evt.target.result;
+        setBg(bg);
+        debouncedSave();
+        showToast(currentLang() === "ar" ? "تم رفع خلفية الجسم" : "Body background uploaded", "success");
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+  document.getElementById("body-bg-image").addEventListener("input", () => {
+    const val = document.getElementById("body-bg-image").value;
+    document.getElementById("body-bg-preview").innerHTML = val ? `<img src="${val}" alt="Body BG" style="max-width:150px;max-height:80px;border-radius:4px;" />` : "";
+  });
+
+  document.getElementById("footer-bg-upload-btn").addEventListener("click", () => document.getElementById("footer-bg-file").click());
+  document.getElementById("footer-bg-file").addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (evt) => {
+        document.getElementById("footer-bg-image").value = evt.target.result;
+        document.getElementById("footer-bg-preview").innerHTML = `<img src="${evt.target.result}" alt="Footer BG" style="max-width:150px;max-height:80px;border-radius:4px;" />`;
+        const bg = getBg();
+        bg.footer = evt.target.result;
+        setBg(bg);
+        debouncedSave();
+        showToast(currentLang() === "ar" ? "تم رفع خلفية التذييل" : "Footer background uploaded", "success");
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+  document.getElementById("footer-bg-image").addEventListener("input", () => {
+    const val = document.getElementById("footer-bg-image").value;
+    document.getElementById("footer-bg-preview").innerHTML = val ? `<img src="${val}" alt="Footer BG" style="max-width:150px;max-height:80px;border-radius:4px;" />` : "";
+  });
+
+  // Background size selects
+  document.getElementById("body-bg-size").addEventListener("change", (e) => {
+    const bg = getBg();
+    bg.body_size = e.target.value;
+    setBg(bg);
+    debouncedSave();
+  });
+  document.getElementById("footer-bg-size").addEventListener("change", (e) => {
+    const bg = getBg();
+    bg.footer_size = e.target.value;
+    setBg(bg);
+    debouncedSave();
+  });
+
+  // Load background sizes
+  (function loadBgSizes() {
+    const bg = getBg();
+    if (bg.body_size) document.getElementById("body-bg-size").value = bg.body_size;
+    if (bg.footer_size) document.getElementById("footer-bg-size").value = bg.footer_size;
+  })();
+
+  // ===== Theme Typography =====
+  ["font-family", "border-radius", "transition-speed"].forEach(id => {
+    document.getElementById(id).addEventListener("input", () => {
+      const val = document.getElementById(id).value;
+      document.documentElement.style.setProperty("--" + id, val + (id === "transition-speed" ? "s" : id === "border-radius" ? "px" : ""));
+      debouncedSave();
+    });
+  });
+
+  // Load typography
+  (function loadTypography() {
+    const theme = JSON.parse(localStorage.getItem(STORAGE_THEME) || "{}");
+    if (theme["--font-family"]) document.getElementById("font-family").value = theme["--font-family"];
+    if (theme["--border-radius"]) document.getElementById("border-radius").value = theme["--border-radius"].replace("px", "");
+    if (theme["--transition-speed"]) document.getElementById("transition-speed").value = theme["--transition-speed"].replace("s", "");
+  })();
+
+  // Reset theme
+  document.getElementById("reset-theme").addEventListener("click", () => {
+    if (confirm(currentLang() === "ar" ? "إعادة الثيم للافتراضي؟" : "Reset theme to defaults?")) {
+      localStorage.removeItem(STORAGE_THEME);
+      location.reload();
+    }
+  });
+
+  // Apply theme preview
+  document.getElementById("apply-theme").addEventListener("click", () => {
+    saveAll();
+    showToast(currentLang() === "ar" ? "تم تطبيق المعاينة" : "Preview applied", "success");
+  });
+
+  // ===== Export / Import =====
+  document.getElementById("export-config-btn").addEventListener("click", () => {
+    const config = {
+      branding: getBranding(),
+      theme: JSON.parse(localStorage.getItem(STORAGE_THEME) || "{}"),
+      backgrounds: getBg(),
+      sectionBackgrounds: getSectionBg(),
+      content: getContent(),
+      projects: getProjects(),
+      social: getSocial(),
+      submissions: getSubmissions()
+    };
+    const blob = new Blob([JSON.stringify(config, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `alonso-config-${new Date().toISOString().split("T")[0]}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast(currentLang() === "ar" ? "تم تصدير الإعدادات" : "Configuration exported", "success");
+  });
+
+  document.getElementById("import-config-btn").addEventListener("click", () => {
+    document.getElementById("import-config-file").click();
+  });
+  document.getElementById("import-config-file").addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (evt) => {
+      try {
+        const config = JSON.parse(evt.target.result);
+        if (config.branding) setBranding(config.branding);
+        if (config.theme) localStorage.setItem(STORAGE_THEME, JSON.stringify(config.theme));
+        if (config.backgrounds) setBg(config.backgrounds);
+        if (config.sectionBackgrounds) setSectionBg(config.sectionBackgrounds);
+        if (config.content) setContent(config.content);
+        if (config.projects) setProjects(config.projects);
+        if (config.social) setSocial(config.social);
+        if (config.submissions) localStorage.setItem(STORAGE_SUBMISSIONS, JSON.stringify(config.submissions));
+        showToast(currentLang() === "ar" ? "تم استيراد الإعدادات بنجاح" : "Configuration imported successfully", "success");
+        setTimeout(() => location.reload(), 500);
+      } catch (err) {
+        showToast(currentLang() === "ar" ? "ملف غير صالح" : "Invalid file", "error");
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  // ===== Reset Functions =====
+  function resetSection(key, storageKey, message) {
+    if (confirm(currentLang() === "ar" ? `إعادة ${message} للافتراضي؟` : `Reset ${message} to defaults?`)) {
+      localStorage.removeItem(storageKey);
+      location.reload();
+    }
+  }
+
+  document.getElementById("reset-branding").addEventListener("click", () => resetSection("branding", STORAGE_BRANDING, currentLang() === "ar" ? "العلامة التجارية" : "Branding"));
+  document.getElementById("reset-theme").addEventListener("click", () => resetSection("theme", STORAGE_THEME, currentLang() === "ar" ? "الثيم" : "Theme"));
+  document.getElementById("reset-content").addEventListener("click", () => resetSection("content", STORAGE_CONTENT, currentLang() === "ar" ? "المحتوى" : "Content"));
+  document.getElementById("reset-projects").addEventListener("click", () => resetSection("projects", STORAGE_PROJECTS, currentLang() === "ar" ? "المشاريع" : "Projects"));
+  document.getElementById("reset-backgrounds").addEventListener("click", () => resetSection("backgrounds", STORAGE_BG, currentLang() === "ar" ? "الخلفيات" : "Backgrounds"));
+  document.getElementById("reset-all").addEventListener("click", () => {
+    if (confirm(currentLang() === "ar" ? "تحذير: سيؤدي هذا إلى إعادة تعيين كل شيء. هل أنت متأكد؟" : "Warning: This will reset EVERYTHING. Are you sure?")) {
+      [STORAGE_BRANDING, STORAGE_THEME, STORAGE_CONTENT, STORAGE_BG, STORAGE_SECTION_BG, STORAGE_PROJECTS, STORAGE_SOCIAL, STORAGE_SUBMISSIONS].forEach(k => localStorage.removeItem(k));
+      location.reload();
+    }
+  });
+
+  // ===== Storage Info =====
+  function renderStorageInfo() {
+    const container = document.getElementById("storage-info");
+    const keys = [
+      { key: STORAGE_BRANDING, label: currentLang() === "ar" ? "العلامة التجارية" : "Branding" },
+      { key: STORAGE_THEME, label: currentLang() === "ar" ? "الثيم" : "Theme" },
+      { key: STORAGE_CONTENT, label: currentLang() === "ar" ? "المحتوى" : "Content" },
+      { key: STORAGE_BG, label: currentLang() === "ar" ? "الخلفيات" : "Backgrounds" },
+      { key: STORAGE_SECTION_BG, label: currentLang() === "ar" ? "خلفيات الأقسام" : "Section Backgrounds" },
+      { key: STORAGE_PROJECTS, label: currentLang() === "ar" ? "المشاريع" : "Projects" },
+      { key: STORAGE_SOCIAL, label: currentLang() === "ar" ? "روابط التواصل" : "Social Links" },
+      { key: STORAGE_SUBMISSIONS, label: currentLang() === "ar" ? "الطلبات" : "Submissions" }
+    ];
+    container.innerHTML = "";
+    let totalSize = 0;
+    keys.forEach(({ key, label }) => {
+      const val = localStorage.getItem(key) || "";
+      const size = new Blob([val]).size;
+      totalSize += size;
+      const item = document.createElement("div");
+      item.className = "storage-item";
+      item.innerHTML = `<span>${escapeHtml(label)}</span><strong>${formatBytes(size)}</strong>`;
+      container.appendChild(item);
+    });
+    const total = document.createElement("div");
+    total.className = "storage-item storage-total";
+    total.innerHTML = `<span>${currentLang() === "ar" ? "إجمالي" : "Total"}</span><strong>${formatBytes(totalSize)}</strong>`;
+    container.appendChild(total);
+  }
+
+  function formatBytes(bytes) {
+    if (bytes === 0) return "0 Bytes";
+    const k = 1024;
+    const sizes = ["Bytes", "KB", "MB", "GB"];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + " " + sizes[i];
+  }
+
+  // ===== Light mode color inputs =====
+  document.querySelectorAll("[data-var-light]").forEach(inp => {
+    inp.addEventListener("input", (e) => {
+      const theme = JSON.parse(localStorage.getItem(STORAGE_THEME) || "{}");
+      theme[e.target.dataset.varLight + "-light"] = e.target.value;
+      localStorage.setItem(STORAGE_THEME, JSON.stringify(theme));
+      debouncedSave();
+    });
+  });
+
+  // Load light mode values
+  (function loadLightMode() {
+    const theme = JSON.parse(localStorage.getItem(STORAGE_THEME) || "{}");
+    Object.keys(theme).forEach(k => {
+      if (k.endsWith("-light")) {
+        const inp = document.querySelector(`[data-var-light="${k.replace("-light", "")}"]`);
+        if (inp) inp.value = theme[k];
+      }
+    });
+  })();
+
+  // ===== Load Saved Values =====
   (function load() {
     const theme = JSON.parse(localStorage.getItem(STORAGE_THEME) || "{}");
     Object.keys(theme).forEach((k) => {
@@ -461,9 +1627,21 @@
       if (inp) { inp.value = theme[k]; document.documentElement.style.setProperty(k, theme[k]); }
     });
     const bg = getBg();
-    if (bg.footer) document.getElementById("footer-bg").value = bg.footer;
-    if (bg.body) document.getElementById("body-bg").value = bg.body;
+    if (bg.footer) document.getElementById("footer-bg-image").value = bg.footer;
+    if (bg.body) document.getElementById("body-bg-image").value = bg.body;
+    loadBranding();
+    renderSocialLinks();
+    renderSectionBackgrounds();
+    renderProjects();
     updateStats();
     renderContent();
   })();
 })();
+
+// Spinner animation CSS injected dynamically
+const style = document.createElement("style");
+style.textContent = `
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .spinner { animation: spin 1s linear infinite; }
+`;
+document.head.appendChild(style);

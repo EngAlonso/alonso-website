@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -12,13 +12,45 @@
 </head>
 <body>
   <div class="admin-shell">
-    <aside class="admin-sidebar" id="admin-sidebar">
-      <div class="admin-brand">
-        <img src="logo/image_c0bf5656.jpg" alt="ALONSO" class="nav-logo" />
-        <span><span class="brand-1">ALO</span><span class="brand-2">NSO</span></span>
+    <!-- STICKY TOP BAR -->
+    <header class="admin-sticky-topbar" id="admin-sticky-topbar" role="banner">
+      <div class="topbar-left">
+        <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="topbar-brand">
+          <img src="logo/image_c0bf5656.jpg" alt="ALONSO" class="topbar-logo" />
+          <span><span class="brand-1">ALO</span><span class="brand-2">NSO</span></span>
+        </div>
+        <span class="topbar-divider" aria-hidden="true"></span>
+        <h1 id="admin-page-title" class="topbar-title">عام والعلامة التجارية</h1>
       </div>
-      <button id="admin-lang" class="lang-toggle" aria-label="Switch language">AR</button>
-      <nav class="admin-nav" role="navigation" aria-label="Admin navigation">
+      <div class="topbar-center">
+        <div class="save-status" id="save-status" aria-live="polite">
+          <span class="status-indicator" id="status-indicator"></span>
+          <span class="status-text" id="status-text">تم الحفظ</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button id="admin-lang" class="lang-toggle btn btn-sm" aria-label="Switch language">EN</button>
+        <a href="index.html" class="btn btn-outline btn-sm" target="_blank" rel="noopener" id="preview-site-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><path d="M2 12l7-7 7 7"/></svg>
+          <span data-i18n="nav.viewSite">عرض الموقع</span>
+        </a>
+        <button id="save-all" class="btn btn-primary btn-lg save-all-btn" aria-label="Save all changes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          <span data-i18n="common.save">حفظ الكل</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="admin-shell-inner">
+      <aside class="admin-sidebar" id="admin-sidebar">
+        <div class="admin-brand">
+          <img src="logo/image_c0bf5656.jpg" alt="ALONSO" class="nav-logo" />
+          <span><span class="brand-1">ALO</span><span class="brand-2">NSO</span></span>
+        </div>
+        <nav class="admin-nav" role="navigation" aria-label="Admin navigation">
         <button class="admin-nav-btn active" data-view="branding" aria-current="page">
           <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           <span data-i18n="nav.generalBranding">General & Branding</span>
@@ -55,27 +87,8 @@
     </aside>
 
     <main class="admin-main" id="admin-main">
-      <header class="admin-topbar">
-        <h1 id="admin-title">General & Branding</h1>
-        <div class="admin-topbar-actions">
-          <button id="export-config" class="btn btn-outline btn-sm" title="Export Config" aria-label="Export configuration">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span>Export</span>
-          </button>
-          <button id="import-config" class="btn btn-outline btn-sm" title="Import Config" aria-label="Import configuration">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-            <span>Import</span>
-          </button>
-          <input type="file" id="import-file" accept=".json" style="display:none" />
-          <button id="save-all" class="btn btn-primary btn-sm" aria-label="Save all changes">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-            <span data-i18n="common.save">Save Changes</span>
-          </button>
-        </div>
-      </header>
-
       <!-- TOAST CONTAINER -->
-      <div id="toast-container" class="toast-container" aria-live="polite"></div>
+      <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
       <!-- BRANDING VIEW -->
       <section id="view-branding" class="admin-view active" aria-labelledby="branding-title">
@@ -401,18 +414,18 @@
       <section id="view-content" class="admin-view" aria-labelledby="content-title">
         <div class="admin-card">
           <header class="card-header">
-            <h2 id="content-title" class="card-title" data-i18n="content.bilingualEditor">Bilingual Content Editor (EN / AR)</h2>
-            <p class="card-subtitle" data-i18n="content.editorHint">Edit all text content side-by-side in English and Arabic. Toggle section visibility.</p>
+            <h2 id="content-title" class="card-title" data-i18n="content.bilingualEditor">محرر المحتوى ثنائي اللغة (EN / AR)</h2>
+            <p class="card-subtitle" data-i18n="content.editorHint">عدّل جميع نصوص الموقع جنباً إلى جنب بالإنجليزية والعربية. يتحكم في ظهور الأقسام.</p>
           </header>
           <div class="card-body">
             <div class="content-tabs" role="tablist" aria-label="Content sections">
-              <button class="content-tab-btn active" data-section="hero" role="tab" aria-selected="true" data-i18n="nav.home">Hero</button>
-              <button class="content-tab-btn" data-section="about" role="tab" aria-selected="false" data-i18n="nav.about">About</button>
-              <button class="content-tab-btn" data-section="services" role="tab" aria-selected="false" data-i18n="nav.services">Services</button>
-              <button class="content-tab-btn" data-section="projects" role="tab" aria-selected="false" data-i18n="nav.projects">Projects Section</button>
-              <button class="content-tab-btn" data-section="contact" role="tab" aria-selected="false" data-i18n="nav.contact">Contact</button>
-              <button class="content-tab-btn" data-section="footer" role="tab" aria-selected="false" data-i18n="footer.quickLinks">Footer</button>
-              <button class="content-tab-btn" data-section="nav" role="tab" aria-selected="false" data-i18n="branding.navLinks">Navigation</button>
+              <button class="content-tab-btn active" data-section="hero" role="tab" aria-selected="true" data-i18n="nav.home">الرئيسية (Hero)</button>
+              <button class="content-tab-btn" data-section="about" role="tab" aria-selected="false" data-i18n="nav.about">نبذة (About)</button>
+              <button class="content-tab-btn" data-section="services" role="tab" aria-selected="false" data-i18n="nav.services">الخدمات (Services)</button>
+              <button class="content-tab-btn" data-section="projects" role="tab" aria-selected="false" data-i18n="nav.projects">المشاريع (Projects)</button>
+              <button class="content-tab-btn" data-section="contact" role="tab" aria-selected="false" data-i18n="nav.contact">التواصل (Contact)</button>
+              <button class="content-tab-btn" data-section="footer" role="tab" aria-selected="false" data-i18n="footer.quickLinks">التذييل (Footer)</button>
+              <button class="content-tab-btn" data-section="nav" role="tab" aria-selected="false" data-i18n="branding.navLinks">التنقل (Navigation)</button>
             </div>
             <div id="content-editor-container" class="content-editor-container"></div>
           </div>
@@ -651,6 +664,7 @@
         </div>
       </section>
     </main>
+  </div>
   </div>
 
   <script src="js/admin.js"></script>
