@@ -1064,11 +1064,36 @@ footer .container {
   transform: translateY(-3px);
 }
 
-/* ---------- Reveal Animation ---------- */
+/* ==========================================================================
+   MOTION DESIGN TOKENS
+   ========================================================================== */
+:root {
+  /* Professional cubic-bezier easings */
+  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snappy: cubic-bezier(0.2, 0, 0, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Stagger timing */
+  --stagger-base: 0.08s;
+  --stagger-max: 0.6s;
+
+  /* Animation durations */
+  --dur-fast: 0.2s;
+  --dur-base: 0.4s;
+  --dur-slow: 0.6s;
+  --dur-reveal: 0.8s;
+}
+
+/* ==========================================================================
+   REVEAL ANIMATIONS — Staggered with Professional Easing
+   ========================================================================== */
 .reveal {
   opacity: 0;
-  transform: translateY(30px);
-  transition: all 0.8s ease;
+  transform: translateY(24px);
+  transition: opacity var(--dur-reveal) var(--ease-smooth),
+              transform var(--dur-reveal) var(--ease-smooth);
+  will-change: opacity, transform;
 }
 
 .reveal.revealed {
@@ -1076,16 +1101,352 @@ footer .container {
   transform: translateY(0);
 }
 
-.reveal-delay-1 {
-  transition-delay: 0.15s;
+/* Stagger delay utilities - applied via JS for precise control */
+.reveal-delay-1 { transition-delay: calc(var(--stagger-base) * 1); }
+.reveal-delay-2 { transition-delay: calc(var(--stagger-base) * 2); }
+.reveal-delay-3 { transition-delay: calc(var(--stagger-base) * 3); }
+.reveal-delay-4 { transition-delay: calc(var(--stagger-base) * 4); }
+.reveal-delay-5 { transition-delay: calc(var(--stagger-base) * 5); }
+.reveal-delay-6 { transition-delay: calc(var(--stagger-base) * 6); }
+.reveal-delay-7 { transition-delay: calc(var(--stagger-base) * 7); }
+.reveal-delay-8 { transition-delay: calc(var(--stagger-base) * 8); }
+
+/* Staggered children - parent gets .stagger-children, children get .stagger-item */
+.stagger-children .stagger-item {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity var(--dur-reveal) var(--ease-smooth),
+              transform var(--dur-reveal) var(--ease-smooth);
 }
 
-.reveal-delay-2 {
-  transition-delay: 0.3s;
+.stagger-children.revealed .stagger-item {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-.reveal-delay-3 {
-  transition-delay: 0.45s;
+/* Reveal variants */
+.reveal-fade {
+  opacity: 0;
+  transform: none;
+  transition: opacity var(--dur-reveal) var(--ease-smooth);
+}
+
+.reveal-fade.revealed {
+  opacity: 1;
+}
+
+.reveal-slide-up {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity var(--dur-reveal) var(--ease-smooth),
+              transform var(--dur-reveal) var(--ease-smooth);
+}
+
+.reveal-slide-up.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-slide-down {
+  opacity: 0;
+  transform: translateY(-32px);
+  transition: opacity var(--dur-reveal) var(--ease-smooth),
+              transform var(--dur-reveal) var(--ease-smooth);
+}
+
+.reveal-slide-down.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity var(--dur-reveal) var(--ease-smooth),
+              transform var(--dur-reveal) var(--ease-smooth);
+}
+
+.reveal-scale.revealed {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ==========================================================================
+   MICRO-INTERACTIONS — Green Accent (#2AB673)
+   ========================================================================== */
+
+/* Button press/tap feedback */
+.btn:active,
+.filter-btn:active,
+.socials a:active,
+.project-link:active,
+.contact-item:active,
+.stat-card:active,
+.service-card:active,
+.project-card:active,
+.nav-links a:active,
+.theme-toggle:active,
+.lang-toggle:active,
+.mobile-menu-btn:active {
+  transform: scale(0.98);
+  transition: transform 0.05s var(--ease-snappy);
+}
+
+/* Button hover with green glow */
+.btn-primary:hover,
+.filter-btn:hover,
+.filter-btn.active,
+.socials a:hover,
+.project-link:hover,
+.nav-links a:hover,
+.nav-links a.active,
+.theme-toggle:hover,
+.lang-toggle:hover,
+.mobile-menu-btn:hover {
+  box-shadow: 0 0 0 1px var(--green), 0 8px 24px -6px rgba(42, 182, 115, 0.4);
+}
+
+/* Card hover lift with green border accent */
+.service-card:hover,
+.project-card:hover,
+.stat-card:hover,
+.contact-item:hover .icon,
+.about-visual .visual-card:hover {
+  border-color: var(--green);
+  box-shadow: var(--shadow), 0 0 0 1px rgba(42, 182, 115, 0.15);
+}
+
+/* Form focus with green ring */
+.form-group input:focus,
+.form-group textarea:focus,
+.contact-form input:focus,
+.contact-form textarea:focus {
+  box-shadow: 0 0 0 3px rgba(42, 182, 115, 0.25), var(--shadow);
+  border-color: var(--green);
+}
+
+/* Nav active indicator animation */
+.nav-links a.active::after {
+  animation: indicator-slide var(--dur-base) var(--ease-smooth);
+}
+
+@keyframes indicator-slide {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+  to {
+    width: 100%;
+    opacity: 1;
+  }
+}
+
+/* Hero badge entrance */
+.hero .badge {
+  animation: badge-enter 0.6s var(--ease-smooth) both;
+  animation-delay: 0.2s;
+}
+
+@keyframes badge-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Hero stats counter animation */
+.hero-stats .stat-item {
+  animation: stat-enter 0.6s var(--ease-smooth) both;
+}
+
+.hero-stats .stat-item:nth-child(1) { animation-delay: 0.4s; }
+.hero-stats .stat-item:nth-child(2) { animation-delay: 0.5s; }
+.hero-stats .stat-item:nth-child(3) { animation-delay: 0.6s; }
+.hero-stats .stat-item:nth-child(4) { animation-delay: 0.7s; }
+
+@keyframes stat-enter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animated counters */
+.counter {
+  transition: none; /* JS handles animation */
+}
+
+/* Background blob subtle interaction on hover */
+.bg-blobs .blob {
+  transition: opacity var(--dur-slow) var(--ease-smooth);
+}
+
+body:hover .bg-blobs .blob {
+  opacity: 0.45;
+}
+
+/* Scroll indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  animation: scroll-bounce 2s var(--ease-bounce) infinite;
+  opacity: 0;
+  animation-fill-mode: forwards;
+  animation-delay: 1.5s;
+}
+
+.scroll-indicator svg {
+  width: 24px;
+  height: 24px;
+  animation: arrow-bounce 1.5s var(--ease-bounce) infinite;
+}
+
+@keyframes scroll-bounce {
+  0%, 100% { opacity: 0.4; transform: translateX(-50%) translateY(0); }
+  50% { opacity: 1; transform: translateX(-50%) translateY(4px); }
+}
+
+@keyframes arrow-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+/* ==========================================================================
+   SMOOTH TRANSITIONS — View/Tab/Menu
+   ========================================================================== */
+
+/* Mobile menu slide */
+.nav-links {
+  transition: transform var(--dur-base) var(--ease-smooth),
+              opacity var(--dur-base) var(--ease-smooth),
+              visibility var(--dur-base) var(--ease-smooth);
+}
+
+.nav-links.open {
+  animation: menu-slide-in var(--dur-base) var(--ease-smooth);
+}
+
+@keyframes menu-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Header hide/show */
+header {
+  transition: transform var(--dur-slow) var(--ease-smooth),
+              background var(--dur-base) var(--ease-smooth),
+              box-shadow var(--dur-base) var(--ease-smooth);
+}
+
+/* Section background image cross-fade */
+section[data-bg] {
+  transition: background-image var(--dur-slow) var(--ease-smooth);
+}
+
+/* Project filter animation */
+.projects-grid {
+  transition: opacity var(--dur-fast) var(--ease-smooth);
+}
+
+.projects-grid.filtering {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   REDUCED MOTION SUPPORT
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Disable specific animations that could cause issues */
+  .reveal,
+  .stagger-children .stagger-item,
+  .hero .badge,
+  .hero-stats .stat-item,
+  .scroll-indicator,
+  .nav-links {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .reveal.revealed,
+  .stagger-children.revealed .stagger-item {
+    opacity: 1;
+    transform: none;
+  }
+
+  .bg-blobs .blob {
+    animation: none !important;
+  }
+
+  /* Instant state changes */
+  .btn:active,
+  .filter-btn:active,
+  .socials a:active,
+  .project-link:active,
+  .contact-item:active,
+  .stat-card:active,
+  .service-card:active,
+  .project-card:active,
+  .nav-links a:active,
+  .theme-toggle:active,
+  .lang-toggle:active,
+  .mobile-menu-btn:active {
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   PERFORMANCE: will-change management
+   ========================================================================== */
+/* Only apply will-change during active animations */
+.reveal:not(.revealed),
+.stagger-item:not([style*="opacity: 1"]),
+.project-card:hover .project-image img,
+.service-card:hover,
+.stat-card:hover {
+  will-change: transform, opacity;
+}
+
+.reveal.revealed,
+.stagger-item[style*="opacity: 1"],
+.project-card:not(:hover) .project-image img,
+.service-card:not(:hover),
+.stat-card:not(:hover) {
+  will-change: auto;
 }
 
 /* ---------- Responsive ---------- */

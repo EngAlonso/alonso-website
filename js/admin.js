@@ -120,6 +120,8 @@
       if (b.dataset.view === "projects") renderProjects();
       if (b.dataset.view === "backgrounds") renderSectionBackgrounds();
       if (b.dataset.view === "settings") renderStorageInfo();
+      // Initialize reveal animations for the new view
+      setTimeout(initAdminRevealAnimations, 0);
     });
   });
 
@@ -709,8 +711,12 @@
     window.dispatchEvent(new CustomEvent("alonso-lang-change", { detail: { lang: next } }));
   });
 
+  // Re-init reveal animations on language change (content may change)
+  window.addEventListener("alonso-lang-change", initAdminRevealAnimations);
+
   // init
   applyAdminLanguage(currentLang());
+  initAdminRevealAnimations();
 
   // ===== Theme Inputs (Live Preview) =====
   document.querySelectorAll("[data-var]").forEach((inp) => {
@@ -873,7 +879,7 @@
     container.innerHTML = "";
     list.forEach((item, idx) => {
       const el = document.createElement("div");
-      el.className = "admin-item social-link-item";
+      el.className = "admin-item social-link-item stagger-item";
       el.dataset.index = idx;
       const typeLabels = {
         whatsapp: t["branding.social.whatsapp"],
@@ -1016,7 +1022,7 @@
     SECTIONS.forEach(section => {
       const bg = data[section.id] || { type: "color", color: "", gradient: "", image: "", overlay: 0 };
       const item = document.createElement("div");
-      item.className = "admin-item section-bg-item";
+      item.className = "admin-item section-bg-item stagger-item";
       item.dataset.section = section.id;
 
       item.innerHTML = `
@@ -1144,7 +1150,7 @@
 
     list.forEach((project, idx) => {
       const item = document.createElement("div");
-      item.className = "admin-item project-item";
+      item.className = "admin-item project-item stagger-item";
       item.dataset.index = idx;
       item.innerHTML = `
         <div class="item-main">
@@ -1559,6 +1565,123 @@
       location.reload();
     }
   });
+
+  // ===== Submissions =====
+  function getSubmissions() { try { return JSON.parse(localStorage.getItem(STORAGE_SUBMISSIONS) || "[]"); } catch { return []; } }
+  function setSubmissions(o) { localStorage.setItem(STORAGE_SUBMISSIONS, JSON.stringify(o)); }
+
+  function renderSubmissions() {
+    const list = getSubmissions();
+    const container = document.getElementById("submissions-list");
+    const t = adminTranslations[currentLang()];
+    container.innerHTML = "";
+
+    if (list.length === 0) {
+      container.innerHTML = `<div class="admin-empty" style="text-align:center;padding:48px 24px;color:var(--admin-text-muted)">${currentLang() === "ar" ? "لا توجد طلبات حتى الآن" : "No submissions yet"}</div>`;
+      return;
+    }
+
+    list.slice().reverse().forEach((submission, idx) => {
+      const item = document.createElement("div");
+      item.className = "admin-item submission-item stagger-item";
+      item.dataset.index = idx;
+      const date = new Date(submission.date).toLocaleString(currentLang() === "ar" ? "ar-SA" : "en-US");
+      item.innerHTML = `
+        <div class="item-main submission-main">
+          <div class="submission-header">
+            <strong>${escapeHtml(submission.name || "")}</strong>
+            <span class="submission-date">${date}</span>
+          </div>
+          <div class="submission-meta">
+            <span>${escapeHtml(submission.email || "")}</span>
+            <span>${escapeHtml(submission.subject || "")}</span>
+          </div>
+          <p class="submission-message">${escapeHtml(submission.message || "")}</p>
+        </div>
+        <div class="item-actions">
+          <button class="btn btn-sm btn-outline danger-btn" data-action="delete-submission" data-index="${idx}">${currentLang() === "ar" ? "حذف" : "Delete"}</button>
+        </div>
+      `;
+      container.appendChild(item);
+    });
+
+    attachSubmissionActions();
+  }
+
+  function attachSubmissionActions() {
+    document.querySelectorAll("[data-action='delete-submission']").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        const idx = parseInt(e.target.dataset.index);
+        const list = getSubmissions();
+        // Reverse index since we display reversed
+        const actualIdx = list.length - 1 - idx;
+        if (confirm(currentLang() === "ar" ? "هل أنت متأكد من حذف هذا الطلب؟" : "Are you sure you want to delete this submission?")) {
+          list.splice(actualIdx, 1);
+          setSubmissions(list);
+          debouncedSave();
+          renderSubmissions();
+        }
+      });
+    });
+  }
+
+  // ===== Admin Reveal Animations =====
+  function initAdminRevealAnimations() {
+    // Check reduced motion preference
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReducedMotion) {
+      // Instant reveal for reduced motion
+      document.querySelectorAll(".stagger-children, .stagger-item").forEach((el) => {
+        el.style.opacity = "1";
+        el.style.transform = "none";
+        el.classList.add("is-visible");
+      });
+      return;
+    }
+
+    // Staggered children observer - handles .stagger-children containers
+    const staggerObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const container = entry.target;
+            const items = container.querySelectorAll(".stagger-item");
+
+            items.forEach((item, index) => {
+              // Calculate delay with cap at max stagger using CSS custom properties
+              const staggerBase = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--stagger-base")) || 0.06;
+              const staggerMax = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--stagger-max")) || 0.4;
+              const delay = Math.min(index * staggerBase, staggerMax);
+              item.style.transitionDelay = `${delay}s`;
+
+              // Force reflow to ensure transition starts
+              item.offsetHeight;
+              item.classList.add("is-visible");
+            });
+
+            container.classList.add("is-visible");
+            staggerObserver.unobserve(container);
+          }
+        });
+      },
+      {
+        rootMargin: "0px 0px -50px 0px",
+        threshold: 0.1,
+      }
+    );
+
+    // Observe all stagger containers
+    document.querySelectorAll(".stagger-children").forEach((container) => {
+      // Reset any previous state
+      container.classList.remove("is-visible");
+      container.querySelectorAll(".stagger-item").forEach((item) => {
+        item.classList.remove("is-visible");
+        item.style.transitionDelay = "";
+      });
+      staggerObserver.observe(container);
+    });
+  }
 
   // ===== Storage Info =====
   function renderStorageInfo() {

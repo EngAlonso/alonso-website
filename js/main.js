@@ -367,15 +367,78 @@
   window.addEventListener("scroll", setActiveLink);
   window.addEventListener("load", setActiveLink);
 
-  // ---------- Reveal-on-scroll animation ----------
-  const revealElements = document.querySelectorAll(".reveal");
+  // ============================================================================
+// MOTION: Staggered Reveal Animations with IntersectionObserver
+// ============================================================================
+function initRevealAnimations() {
+  // Check reduced motion preference
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  if (prefersReducedMotion) {
+    // Instant reveal for reduced motion
+    document.querySelectorAll(".reveal, .stagger-item").forEach((el) => {
+      el.style.opacity = "1";
+      el.style.transform = "none";
+      el.classList.add("revealed");
+    });
+    document.querySelectorAll(".stagger-children").forEach((el) => {
+      el.classList.add("revealed");
+    });
+    return;
+  }
+
+  // Staggered children observer - handles .stagger-children containers
+  const staggerObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const container = entry.target;
+          const items = container.querySelectorAll(".stagger-item");
+
+          items.forEach((item, index) => {
+            // Calculate delay with cap at max stagger
+            const delay = Math.min(index * 0.08, 0.6);
+            item.style.transitionDelay = `${delay}s`;
+
+            // Force reflow to ensure transition starts
+            item.offsetHeight; // eslint-disable-line no-unused-expressions
+            item.classList.add("revealed");
+          });
+
+          container.classList.add("revealed");
+          staggerObserver.unobserve(container);
+        }
+      });
+    },
+    {
+      threshold: 0.1,
+      rootMargin: "0px 0px -60px 0px",
+    }
+  );
+
+  // Standard reveal observer for .reveal elements
   const revealObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          entry.target.classList.add("revealed");
-          revealObserver.unobserve(entry.target);
+          const el = entry.target;
+
+          // If element has stagger delay classes, they're already in CSS
+          // Just add revealed class to trigger
+          el.classList.add("revealed");
+
+          // If it's a stagger container, also trigger children
+          if (el.classList.contains("stagger-children")) {
+            const items = el.querySelectorAll(".stagger-item");
+            items.forEach((item, index) => {
+              const delay = Math.min(index * 0.08, 0.6);
+              item.style.transitionDelay = `${delay}s`;
+              item.offsetHeight; // force reflow
+              item.classList.add("revealed");
+            });
+          }
+
+          revealObserver.unobserve(el);
         }
       });
     },
@@ -385,7 +448,27 @@
     }
   );
 
-  revealElements.forEach((el) => revealObserver.observe(el));
+  // Observe stagger containers first (they handle their own children)
+  document.querySelectorAll(".stagger-children").forEach((el) => {
+    staggerObserver.observe(el);
+  });
+
+  // Observe standard reveal elements
+  document.querySelectorAll(".reveal:not(.stagger-children)").forEach((el) => {
+    revealObserver.observe(el);
+  });
+
+  // Also observe reveal elements that are inside stagger containers but not the container itself
+  document.querySelectorAll(".stagger-children .reveal").forEach((el) => {
+    revealObserver.observe(el);
+  });
+}
+
+// Initialize on DOM ready
+initRevealAnimations();
+
+// Re-init on language change (content may change)
+window.addEventListener("alonso-lang-change", initRevealAnimations);
 
   // ---------- Animated counters ----------
   const statNumbers = document.querySelectorAll(".number[data-target]");
