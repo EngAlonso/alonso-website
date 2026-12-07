@@ -280,7 +280,8 @@ header.hidden {
   flex-direction: row-reverse;
 }
 
-[dir="rtl"] .brand[dir="ltr"] {
+[dir="rtl"] .brand[dir="ltr"],
+[dir="rtl"] .footer-brand .brand[dir="ltr"] {
   flex-direction: row;
 }
 
