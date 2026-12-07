@@ -18,9 +18,9 @@
         <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar" aria-expanded="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
-        <div class="topbar-brand">
+        <div class="topbar-brand" dir="ltr">
           <img src="logo/image_c0bf5656.jpg" alt="ALONSO" class="topbar-logo" />
-          <span><span class="brand-1">ALO</span><span class="brand-2">NSO</span></span>
+          <span>ALONSO</span>
         </div>
         <span class="topbar-divider" aria-hidden="true"></span>
         <h1 id="admin-page-title" class="topbar-title">عام والعلامة التجارية</h1>
@@ -32,7 +32,8 @@
         </div>
       </div>
       <div class="topbar-right">
-        <button id="admin-lang" class="lang-toggle btn btn-sm" aria-label="Switch language">EN</button>
+        <button id="theme-toggle-admin" class="theme-toggle btn btn-sm" aria-label="Toggle dark mode" title="Toggle dark/light mode">🌙</button>
+        <button id="admin-lang" class="lang-toggle btn btn-sm" aria-label="Switch language" data-i18n="lang.toggle">EN</button>
         <a href="index.html" class="btn btn-outline btn-sm" target="_blank" rel="noopener" id="preview-site-btn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><path d="M2 12l7-7 7 7"/></svg>
           <span data-i18n="nav.viewSite">عرض الموقع</span>
@@ -114,7 +115,7 @@
                 <input type="file" id="site-logo-file" accept="image/*" class="file-input" aria-label="Upload logo" />
                 <button type="button" class="btn btn-outline btn-sm upload-btn" id="logo-upload-btn" data-i18n="branding.upload">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                  <span>Upload</span>
+                  <span data-i18n="branding.upload">Upload</span>
                 </button>
               </div>
               <div class="field-preview" id="logo-preview" aria-hidden="true"></div>
@@ -175,7 +176,7 @@
               <div class="form-field form-field-action">
                 <button id="add-social" class="btn btn-primary" data-i18n="branding.add">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                  <span>Add Link</span>
+                  <span data-i18n="branding.add">Add Link</span>
                 </button>
               </div>
             </div>
@@ -252,11 +253,11 @@
             <div class="card-actions">
               <button id="reset-theme" class="btn btn-outline" data-i18n="theme.resetDefault">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/></svg>
-                <span>Reset to Default Theme</span>
+                <span data-i18n="theme.resetDefault">Reset to Default Theme</span>
               </button>
               <button id="apply-theme" class="btn btn-primary" data-i18n="theme.applyPreview">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-                <span>Apply Preview</span>
+                <span data-i18n="theme.applyPreview">Apply Preview</span>
               </button>
             </div>
           </div>
@@ -363,7 +364,7 @@
                   <input type="file" id="body-bg-file" accept="image/*" class="file-input" aria-label="Upload body background" />
                   <button type="button" class="btn btn-outline btn-sm upload-btn" id="body-bg-upload-btn" data-i18n="branding.upload">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                    <span>Upload</span>
+                    <span data-i18n="branding.upload">Upload</span>
                   </button>
                 </div>
                 <div class="field-preview" id="body-bg-preview" aria-hidden="true"></div>
@@ -375,7 +376,7 @@
                   <input type="file" id="footer-bg-file" accept="image/*" class="file-input" aria-label="Upload footer background" />
                   <button type="button" class="btn btn-outline btn-sm upload-btn" id="footer-bg-upload-btn" data-i18n="branding.upload">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                    <span>Upload</span>
+                    <span data-i18n="branding.upload">Upload</span>
                   </button>
                 </div>
                 <div class="field-preview" id="footer-bg-preview" aria-hidden="true"></div>
@@ -386,19 +387,19 @@
               <div class="form-field">
                 <label for="body-bg-size" data-i18n="bg.size">Body Background Size</label>
                 <select id="body-bg-size">
-                  <option value="cover">Cover</option>
-                  <option value="contain">Contain</option>
-                  <option value="auto">Auto</option>
-                  <option value="100% 100%">Stretch (100% 100%)</option>
+                  <option value="cover" data-i18n="bg.size.cover">Cover</option>
+                  <option value="contain" data-i18n="bg.size.contain">Contain</option>
+                  <option value="auto" data-i18n="bg.size.auto">Auto</option>
+                  <option value="100% 100%" data-i18n="bg.size.stretch">Stretch (100% 100%)</option>
                 </select>
               </div>
               <div class="form-field">
                 <label for="footer-bg-size" data-i18n="bg.size">Footer Background Size</label>
                 <select id="footer-bg-size">
-                  <option value="cover">Cover</option>
-                  <option value="contain">Contain</option>
-                  <option value="auto">Auto</option>
-                  <option value="100% 100%">Stretch (100% 100%)</option>
+                  <option value="cover" data-i18n="bg.size.cover">Cover</option>
+                  <option value="contain" data-i18n="bg.size.contain">Contain</option>
+                  <option value="auto" data-i18n="bg.size.auto">Auto</option>
+                  <option value="100% 100%" data-i18n="bg.size.stretch">Stretch (100% 100%)</option>
                 </select>
               </div>
             </div>
@@ -435,7 +436,7 @@
             <h2 id="projects-title" class="card-title" data-i18n="projects.manager">Projects / Portfolio Manager</h2>
             <button id="add-project" class="btn btn-primary" data-i18n="projects.addNew">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-              <span>Add New Project</span>
+              <span data-i18n="projects.addNew">Add New Project</span>
             </button>
           </header>
           <div class="card-body">
@@ -504,7 +505,7 @@
                       <input type="file" id="project-cover-file" accept="image/*" class="file-input" aria-label="Upload cover image" />
                       <button type="button" class="btn btn-outline btn-sm upload-btn" id="project-cover-upload-btn" data-i18n="branding.upload">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                        <span>Upload</span>
+                        <span data-i18n="branding.upload">Upload</span>
                       </button>
                     </div>
                     <div class="field-preview" id="project-cover-preview" aria-hidden="true"></div>
@@ -517,7 +518,7 @@
                     <input type="file" id="project-gallery-files" accept="image/*" multiple class="file-input" aria-label="Upload gallery images" />
                     <button type="button" class="btn btn-outline btn-sm upload-btn" id="project-gallery-upload-btn" data-i18n="branding.upload">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                      <span>Upload Multiple</span>
+                      <span data-i18n="projects.uploadMultiple">Upload Multiple</span>
                     </button>
                   </div>
                   <div class="gallery-previews" id="project-gallery-previews" aria-hidden="true"></div>
@@ -554,9 +555,9 @@
 
               <div class="modal-footer">
                 <button type="button" class="btn btn-outline modal-cancel" data-i18n="common.cancel">Cancel</button>
-                <button type="submit" class="btn btn-primary" data-i18n="common.save">
+                <button type="submit" class="btn btn-primary" data-i18n="projects.saveProject">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-                  <span>Save Project</span>
+                  <span data-i18n="projects.saveProject">Save Project</span>
                 </button>
               </div>
             </form>

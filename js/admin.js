@@ -239,6 +239,10 @@
       "bg.bodyImage": "Body Background Image",
       "bg.footerImage": "Footer Background Image",
       "bg.size": "Size",
+      "bg.size.cover": "Cover",
+      "bg.size.contain": "Contain",
+      "bg.size.auto": "Auto",
+      "bg.size.stretch": "Stretch (100% 100%)",
 
       // Content
       "content.bilingualEditor": "Bilingual Content Editor (EN / AR)",
@@ -376,6 +380,8 @@
       "projects.demoURL": "Live Demo URL",
       "projects.repoURL": "GitHub / Repo URL",
       "projects.featured": "Featured Project",
+      "projects.saveProject": "Save Project",
+      "projects.uploadMultiple": "Upload Multiple",
 
       // Submissions
       "submissions.title": "Form Submissions",
@@ -485,6 +491,10 @@
       "bg.bodyImage": "صورة خلفية الجسم",
       "bg.footerImage": "صورة خلفية التذييل",
       "bg.size": "الحجم",
+      "bg.size.cover": "تغطية",
+      "bg.size.contain": "احتواء",
+      "bg.size.auto": "تلقائي",
+      "bg.size.stretch": "تمديد (100% 100%)",
 
       // Content
       "content.bilingualEditor": "محرر المحتوى ثنائي اللغة (EN / AR)",
@@ -622,6 +632,8 @@
       "projects.demoURL": "رابط العرض المباشر",
       "projects.repoURL": "رابط المستودع / جيت هب",
       "projects.featured": "مشروع مميز",
+      "projects.saveProject": "حفظ المشروع",
+      "projects.uploadMultiple": "رفع متعدد",
 
       // Submissions
       "submissions.title": "طلبات النموذج",
@@ -710,6 +722,23 @@
     // notify same window (custom event)
     window.dispatchEvent(new CustomEvent("alonso-lang-change", { detail: { lang: next } }));
   });
+
+  // ===== Dark Mode Toggle =====
+  const adminThemeToggle = document.getElementById("theme-toggle-admin");
+  if (adminThemeToggle) {
+    const savedAdminTheme = localStorage.getItem("alonso-admin-theme");
+    if (savedAdminTheme) {
+      document.documentElement.dataset.theme = savedAdminTheme;
+      adminThemeToggle.textContent = savedAdminTheme === "light" ? "☀️" : "🌙";
+    }
+
+    adminThemeToggle.addEventListener("click", () => {
+      const isLight = document.documentElement.dataset.theme === "light";
+      document.documentElement.dataset.theme = isLight ? "dark" : "light";
+      adminThemeToggle.textContent = isLight ? "🌙" : "☀️";
+      localStorage.setItem("alonso-admin-theme", isLight ? "dark" : "light");
+    });
+  }
 
   // Re-init reveal animations on language change (content may change)
   window.addEventListener("alonso-lang-change", initAdminRevealAnimations);
