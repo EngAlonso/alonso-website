@@ -9,6 +9,7 @@
   let saveTimeout = null;
   let hasUnsavedChanges = false;
   let isSaving = false;
+  let contentActiveSection = null;
 
   function showToast(message, type = "success", duration = 3000) {
     const container = document.getElementById("toast-container");
@@ -35,6 +36,38 @@
       toast.classList.remove("show");
       setTimeout(() => toast.remove(), 300);
     }, duration);
+  }
+
+  // ===== Helper Functions =====
+  function escapeHtml(text) {
+    if (text === null || text === undefined) return "";
+    const map = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    };
+    return String(text).replace(/[&<>"']/g, m => map[m]);
+  }
+
+  function escapeAttr(text) {
+    if (text === null || text === undefined) return "";
+    return String(text).replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+  }
+
+  function getBg() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_BG) || "{}"); } catch { return {}; }
+  }
+  function setBg(o) { localStorage.setItem(STORAGE_BG, JSON.stringify(o)); }
+
+  function updateStats() {
+    const data = getContent();
+    const totalKeys = Object.keys(data).length;
+    const enKeys = Object.keys(data).filter(k => k.endsWith("_en")).length;
+    const arKeys = Object.keys(data).filter(k => k.endsWith("_ar")).length;
+    const statEdits = document.querySelector(".admin-card-label:nth-of-type(3)");
+    if (statEdits) statEdits.textContent = `${enKeys} EN / ${arKeys} AR (${totalKeys} total)`;
   }
 
   function markUnsaved() {
@@ -116,7 +149,22 @@
       document.getElementById("view-" + b.dataset.view).classList.add("active");
       titleEl.textContent = b.textContent;
       if (b.dataset.view === "submissions") renderSubmissions();
-      if (b.dataset.view === "content") renderContent();
+      if (b.dataset.view === "content") {
+        // Set default active section if not already set
+        if (!contentActiveSection) {
+          contentActiveSection = "hero";
+          document.querySelectorAll(".content-tab-btn").forEach((btn) => {
+            btn.classList.remove("active");
+            btn.setAttribute("aria-selected", "false");
+          });
+          const heroTab = document.querySelector('.content-tab-btn[data-section="hero"]');
+          if (heroTab) {
+            heroTab.classList.add("active");
+            heroTab.setAttribute("aria-selected", "true");
+          }
+        }
+        renderContent();
+      }
       if (b.dataset.view === "projects") renderProjects();
       if (b.dataset.view === "backgrounds") renderSectionBackgrounds();
       if (b.dataset.view === "settings") renderStorageInfo();
@@ -672,6 +720,20 @@
     document.body.style.fontFamily = isAr ? '"Cairo", "Noto Sans Arabic", system-ui, sans-serif' : "";
     document.title = t.title;
 
+    // Translate all [data-i18n] elements comprehensively
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (t[key]) {
+        // Preserve inner HTML if the element contains an SVG/icon plus text span
+        const textSpan = el.querySelector("span:not([data-i18n])");
+        if (textSpan) {
+          textSpan.textContent = t[key];
+        } else {
+          el.textContent = t[key];
+        }
+      }
+    });
+
     // nav buttons
     document.querySelectorAll(".admin-nav-btn").forEach((b) => {
       const key = b.dataset.view;
@@ -679,7 +741,8 @@
     });
     // view title
     const activeBtn = document.querySelector(".admin-nav-btn.active");
-    if (activeBtn) document.getElementById("admin-title").textContent = activeBtn.textContent;
+    const titleEl = document.getElementById("admin-page-title");
+    if (activeBtn && titleEl) titleEl.textContent = activeBtn.textContent;
     // view site link
     const back = document.querySelector(".admin-back");
     if (back) back.textContent = t.viewSite;
@@ -835,6 +898,9 @@
     container.innerHTML = "";
 
     Object.entries(CONTENT_SECTIONS).forEach(([sectionId, section]) => {
+      // If a content tab is active, only render that section
+      if (contentActiveSection && contentActiveSection !== sectionId) return;
+
       const sectionLabel = section.label[isAr ? "ar" : "en"];
 
       // Section header
@@ -892,6 +958,20 @@
         });
 
         container.appendChild(item);
+      });
+    });
+
+    // Wire content tab buttons to filter sections
+    document.querySelectorAll(".content-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".content-tab-btn").forEach((b) => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        contentActiveSection = btn.dataset.section;
+        renderContent();
       });
     });
   }
@@ -1584,7 +1664,7 @@
   }
 
   document.getElementById("reset-branding").addEventListener("click", () => resetSection("branding", STORAGE_BRANDING, currentLang() === "ar" ? "العلامة التجارية" : "Branding"));
-  document.getElementById("reset-theme").addEventListener("click", () => resetSection("theme", STORAGE_THEME, currentLang() === "ar" ? "الثيم" : "Theme"));
+  document.getElementById("reset-theme-settings").addEventListener("click", () => resetSection("theme", STORAGE_THEME, currentLang() === "ar" ? "الثيم" : "Theme"));
   document.getElementById("reset-content").addEventListener("click", () => resetSection("content", STORAGE_CONTENT, currentLang() === "ar" ? "المحتوى" : "Content"));
   document.getElementById("reset-projects").addEventListener("click", () => resetSection("projects", STORAGE_PROJECTS, currentLang() === "ar" ? "المشاريع" : "Projects"));
   document.getElementById("reset-backgrounds").addEventListener("click", () => resetSection("backgrounds", STORAGE_BG, currentLang() === "ar" ? "الخلفيات" : "Backgrounds"));
