@@ -1376,6 +1376,64 @@
 }
 
 /* ==========================================================================
+   DEFAULT CONTENT & RESTORE BUTTONS
+   ========================================================================== */
+.form-field-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.field-hint-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.field-hint {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--admin-text-muted);
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.restore-default-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: auto;
+  height: auto;
+  padding: 4px 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 1px solid var(--admin-border);
+  background: var(--admin-card-bg);
+  color: var(--admin-text-muted);
+  cursor: pointer;
+  transition: all var(--admin-transition-fast);
+}
+
+.restore-default-btn:hover {
+  border-color: var(--admin-green);
+  color: var(--admin-green);
+  background: var(--admin-success-bg);
+}
+
+.restore-default-btn svg {
+  display: block;
+}
+
+.restore-default-btn:focus {
+  outline: none;
+  box-shadow: var(--admin-focus);
+}
+
+/* ==========================================================================
    MODAL SYSTEM
    ========================================================================== */
 .modal {
