@@ -12,67 +12,643 @@
 </head>
 <body>
   <div class="admin-shell">
-    <aside class="admin-sidebar">
+    <aside class="admin-sidebar" id="admin-sidebar">
       <div class="admin-brand">
         <img src="logo/image_c0bf5656.jpg" alt="ALONSO" class="nav-logo" />
         <span><span class="brand-1">ALO</span><span class="brand-2">NSO</span></span>
       </div>
-      <button id="admin-lang" class="lang-toggle" style="align-self:flex-start">AR</button>
-      <nav class="admin-nav">
-        <button class="admin-nav-btn active" data-view="overview">Overview</button>
-        <button class="admin-nav-btn" data-view="content">Content</button>
-        <button class="admin-nav-btn" data-view="theme">Colors & Theme</button>
-        <button class="admin-nav-btn" data-view="backgrounds">Backgrounds</button>
-        <button class="admin-nav-btn" data-view="submissions">Submissions</button>
+      <button id="admin-lang" class="lang-toggle" aria-label="Switch language">AR</button>
+      <nav class="admin-nav" role="navigation" aria-label="Admin navigation">
+        <button class="admin-nav-btn active" data-view="branding" aria-current="page">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span data-i18n="nav.generalBranding">General & Branding</span>
+        </button>
+        <button class="admin-nav-btn" data-view="theme">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span data-i18n="nav.themeColors">Theme & Colors</span>
+        </button>
+        <button class="admin-nav-btn" data-view="backgrounds">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2" ry="2"/><path d="M16 2v20"/><path d="M8 20H4"/><path d="M12 20h-8"/></svg>
+          <span data-i18n="nav.backgrounds">Backgrounds</span>
+        </button>
+        <button class="admin-nav-btn" data-view="content">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20"/><path d="M6.5 17v-6.5a2.5 2.5 0 0 1 5 0V17"/></svg>
+          <span data-i18n="nav.contentEditor">Content Editor</span>
+        </button>
+        <button class="admin-nav-btn" data-view="projects">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 13.5V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h7l3-3a2 2 0 0 1 2 0v3.5"/><path d="M15 9h5v5"/></svg>
+          <span data-i18n="nav.projectsManager">Projects Manager</span>
+        </button>
+        <button class="admin-nav-btn" data-view="submissions">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          <span data-i18n="nav.submissions">Submissions</span>
+        </button>
+        <button class="admin-nav-btn" data-view="settings">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span data-i18n="nav.backupImport">Backup & Import</span>
+        </button>
       </nav>
-      <a href="index.html" class="admin-back">← View Site</a>
+      <a href="index.html" class="admin-back" target="_blank" rel="noopener">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+        <span data-i18n="nav.viewSite">View Site</span>
+      </a>
     </aside>
 
-    <main class="admin-main">
+    <main class="admin-main" id="admin-main">
       <header class="admin-topbar">
-        <h1 id="admin-title">Overview</h1>
-        <button id="save-all" class="btn btn-primary btn-sm">Save Changes</button>
+        <h1 id="admin-title">General & Branding</h1>
+        <div class="admin-topbar-actions">
+          <button id="export-config" class="btn btn-outline btn-sm" title="Export Config" aria-label="Export configuration">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Export</span>
+          </button>
+          <button id="import-config" class="btn btn-outline btn-sm" title="Import Config" aria-label="Import configuration">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span>Import</span>
+          </button>
+          <input type="file" id="import-file" accept=".json" style="display:none" />
+          <button id="save-all" class="btn btn-primary btn-sm" aria-label="Save all changes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            <span data-i18n="common.save">Save Changes</span>
+          </button>
+        </div>
       </header>
 
-      <section id="view-overview" class="admin-view active">
-        <div class="admin-cards">
-          <div class="admin-card"><div class="admin-card-num" id="stat-submissions">0</div><div class="admin-card-label">Total Submissions</div></div>
-          <div class="admin-card"><div class="admin-card-num" id="stat-unread">0</div><div class="admin-card-label">Unread</div></div>
-          <div class="admin-card"><div class="admin-card-num" id="stat-edits">0</div><div class="admin-card-label">Saved Edits</div></div>
+      <!-- TOAST CONTAINER -->
+      <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+      <!-- BRANDING VIEW -->
+      <section id="view-branding" class="admin-view active" aria-labelledby="branding-title">
+        <div class="admin-card">
+          <header class="card-header">
+            <h2 id="branding-title" class="card-title" data-i18n="branding.siteIdentity">Site Identity</h2>
+          </header>
+          <div class="card-body">
+            <div class="form-grid form-grid-2">
+              <div class="form-field">
+                <label for="site-title" data-i18n="branding.siteTitle">Website Title</label>
+                <input type="text" id="site-title" placeholder="ALONSO | Web Design & Development" />
+              </div>
+              <div class="form-field">
+                <label for="site-favicon" data-i18n="branding.favicon">Favicon URL</label>
+                <div class="input-with-preview">
+                  <input type="text" id="site-favicon" placeholder="logo/image_c0bf5656.jpg" />
+                  <div class="field-preview" id="favicon-preview" aria-hidden="true"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-field form-field-full">
+              <label for="site-logo" data-i18n="branding.logo">Logo (URL or upload)</label>
+              <div class="file-upload-wrapper">
+                <input type="text" id="site-logo" placeholder="https://example.com/logo.svg or logo/image.jpg" />
+                <input type="file" id="site-logo-file" accept="image/*" class="file-input" aria-label="Upload logo" />
+                <button type="button" class="btn btn-outline btn-sm upload-btn" id="logo-upload-btn" data-i18n="branding.upload">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  <span>Upload</span>
+                </button>
+              </div>
+              <div class="field-preview" id="logo-preview" aria-hidden="true"></div>
+            </div>
+
+            <div class="form-field form-field-full">
+              <label for="footer-text" data-i18n="branding.footerText">Footer Text</label>
+              <textarea id="footer-text" rows="3" placeholder="Modern web design and development..."></textarea>
+            </div>
+          </div>
         </div>
-        <p class="admin-hint">Use the sidebar to manage site content, colors, backgrounds, and view form submissions.</p>
-      </section>
 
-      <section id="view-content" class="admin-view">
-        <p class="admin-hint">Edit text keys. Changes apply to the main site after Save.</p>
-        <div id="content-editor" class="admin-list"></div>
-        <div class="admin-add">
-          <input id="new-key" placeholder="key (e.g. hero.title)" />
-          <input id="new-val" placeholder="value" />
-          <button id="add-content" class="btn btn-outline btn-sm">Add</button>
+        <div class="admin-card">
+          <header class="card-header">
+            <h2 class="card-title" data-i18n="branding.socialLinks">Social Media &amp; Contact Links</h2>
+            <p class="card-subtitle" data-i18n="branding.socialHint">Add, edit, reorder, or toggle visibility of your social/contact links.</p>
+          </header>
+          <div class="card-body">
+            <div id="social-links-list" class="admin-list social-links-list" role="list"></div>
+            <div class="form-grid form-grid-social">
+              <div class="form-field">
+                <label for="social-type" data-i18n="branding.type">Type</label>
+                <select id="social-type">
+                  <option value="whatsapp" data-i18n="branding.social.whatsapp">WhatsApp</option>
+                  <option value="linkedin" data-i18n="branding.social.linkedin">LinkedIn</option>
+                  <option value="github" data-i18n="branding.social.github">GitHub</option>
+                  <option value="behance" data-i18n="branding.social.behance">Behance</option>
+                  <option value="email" data-i18n="branding.social.email">Email</option>
+                  <option value="phone" data-i18n="branding.social.phone">Phone</option>
+                  <option value="twitter" data-i18n="branding.social.twitter">Twitter/X</option>
+                  <option value="instagram" data-i18n="branding.social.instagram">Instagram</option>
+                  <option value="custom" data-i18n="branding.social.custom">Custom</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="social-label-en" data-i18n="branding.labelEN">Label (EN)</label>
+                <input type="text" id="social-label-en" placeholder="Contact me" />
+              </div>
+              <div class="form-field">
+                <label for="social-label-ar" data-i18n="branding.labelAR">العنوان (AR)</label>
+                <input type="text" id="social-label-ar" placeholder="تواصل معي" />
+              </div>
+              <div class="form-field">
+                <label for="social-url" data-i18n="branding.url">URL</label>
+                <input type="text" id="social-url" placeholder="https://... or tel:+966... or mailto:..." />
+              </div>
+              <div class="form-field">
+                <label for="social-icon" data-i18n="branding.icon">Icon</label>
+                <input type="text" id="social-icon" placeholder="Emoji or SVG" />
+              </div>
+              <div class="form-field form-field-toggle">
+                <label class="toggle-label">
+                  <input type="checkbox" id="social-visible" checked />
+                  <span class="toggle-slider"></span>
+                  <span data-i18n="branding.visible">Visible</span>
+                </label>
+              </div>
+              <div class="form-field form-field-action">
+                <button id="add-social" class="btn btn-primary" data-i18n="branding.add">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  <span>Add Link</span>
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section id="view-theme" class="admin-view">
-        <div class="admin-grid">
-          <label>Background <input type="color" data-var="--bg" /></label>
-          <label>Text <input type="color" data-var="--text" /></label>
-          <label>Muted Text <input type="color" data-var="--text-muted" /></label>
-          <label>Green Accent <input type="color" data-var="--green" /></label>
-          <label>Card BG <input type="color" data-var="--card-bg" /></label>
+      <!-- THEME VIEW -->
+      <section id="view-theme" class="admin-view" aria-labelledby="theme-title">
+        <div class="admin-card">
+          <header class="card-header">
+            <h2 id="theme-title" class="card-title" data-i18n="theme.colorPalette">Color Palette</h2>
+            <p class="card-subtitle" data-i18n="theme.colorHint">Live color pickers mapped to CSS variables. Changes preview instantly.</p>
+          </header>
+          <div class="card-body">
+            <div class="color-grid">
+              <div class="color-field">
+                <label>
+                  <span class="color-label" data-i18n="theme.primaryColor">Primary Color</span>
+                  <input type="color" data-var="--green" id="color-primary" />
+                  <span class="color-value" id="color-primary-val" aria-hidden="true"></span>
+                </label>
+              </div>
+              <div class="color-field">
+                <label>
+                  <span class="color-label" data-i18n="theme.primaryDark">Primary Dark</span>
+                  <input type="color" data-var="--green-dark" id="color-primary-dark" />
+                  <span class="color-value" id="color-primary-dark-val" aria-hidden="true"></span>
+                </label>
+              </div>
+              <div class="color-field">
+                <label>
+                  <span class="color-label" data-i18n="theme.background">Background</span>
+                  <input type="color" data-var="--bg" id="color-bg" />
+                  <span class="color-value" id="color-bg-val" aria-hidden="true"></span>
+                </label>
+              </div>
+              <div class="color-field">
+                <label>
+                  <span class="color-label" data-i18n="theme.surface">Surface / Card</span>
+                  <input type="color" data-var="--card-bg" id="color-card" />
+                  <span class="color-value" id="color-card-val" aria-hidden="true"></span>
+                </label>
+              </div>
+              <div class="color-field">
+                <label>
+                  <span class="color-label" data-i18n="theme.text">Text Color</span>
+                  <input type="color" data-var="--text" id="color-text" />
+                  <span class="color-value" id="color-text-val" aria-hidden="true"></span>
+                </label>
+              </div>
+              <div class="color-field">
+                <label>
+                  <span class="color-label" data-i18n="theme.textMuted">Muted Text</span>
+                  <input type="color" data-var="--text-muted" id="color-text-muted" />
+                  <span class="color-value" id="color-text-muted-val" aria-hidden="true"></span>
+                </label>
+              </div>
+              <div class="color-field">
+                <label>
+                  <span class="color-label" data-i18n="theme.border">Border</span>
+                  <input type="color" data-var="--border" id="color-border" />
+                  <span class="color-value" id="color-border-val" aria-hidden="true"></span>
+                </label>
+              </div>
+              <div class="color-field">
+                <label>
+                  <span class="color-label" data-i18n="theme.shadow">Shadow</span>
+                  <input type="color" data-var="--shadow-color" id="color-shadow" />
+                  <span class="color-value" id="color-shadow-val" aria-hidden="true"></span>
+                </label>
+              </div>
+            </div>
+            <div class="card-actions">
+              <button id="reset-theme" class="btn btn-outline" data-i18n="theme.resetDefault">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/></svg>
+                <span>Reset to Default Theme</span>
+              </button>
+              <button id="apply-theme" class="btn btn-primary" data-i18n="theme.applyPreview">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                <span>Apply Preview</span>
+              </button>
+            </div>
+          </div>
         </div>
-        <p class="admin-hint">Colors are saved to the site theme on Save.</p>
+
+        <div class="admin-card">
+          <header class="card-header">
+            <h2 class="card-title" data-i18n="theme.lightModeColors">Light Mode Overrides</h2>
+            <p class="card-subtitle" data-i18n="theme.lightHint">Optional: Customize light mode colors separately.</p>
+          </header>
+          <div class="card-body">
+            <div class="color-grid">
+              <div class="color-field">
+                <label>
+                  <span class="color-label" data-i18n="theme.lightBg">Light Background</span>
+                  <input type="color" data-var-light="--bg" id="color-light-bg" />
+                  <span class="color-value" id="color-light-bg-val" aria-hidden="true"></span>
+                </label>
+              </div>
+              <div class="color-field">
+                <label>
+                  <span class="color-label" data-i18n="theme.lightText">Light Text</span>
+                  <input type="color" data-var-light="--text" id="color-light-text" />
+                  <span class="color-value" id="color-light-text-val" aria-hidden="true"></span>
+                </label>
+              </div>
+              <div class="color-field">
+                <label>
+                  <span class="color-label" data-i18n="theme.lightTextMuted">Light Muted Text</span>
+                  <input type="color" data-var-light="--text-muted" id="color-light-text-muted" />
+                  <span class="color-value" id="color-light-text-muted-val" aria-hidden="true"></span>
+                </label>
+              </div>
+              <div class="color-field">
+                <label>
+                  <span class="color-label" data-i18n="theme.lightCard">Light Surface</span>
+                  <input type="color" data-var-light="--card-bg" id="color-light-card" />
+                  <span class="color-value" id="color-light-card-val" aria-hidden="true"></span>
+                </label>
+              </div>
+              <div class="color-field">
+                <label>
+                  <span class="color-label" data-i18n="theme.lightBorder">Light Border</span>
+                  <input type="color" data-var-light="--border" id="color-light-border" />
+                  <span class="color-value" id="color-light-border-val" aria-hidden="true"></span>
+                </label>
+              </div>
+              <div class="color-field">
+                <label>
+                  <span class="color-label" data-i18n="theme.lightShadow">Light Shadow</span>
+                  <input type="color" data-var-light="--shadow-color" id="color-light-shadow" />
+                  <span class="color-value" id="color-light-shadow-val" aria-hidden="true"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <header class="card-header">
+            <h2 class="card-title" data-i18n="theme.typography">Typography &amp; Spacing</h2>
+          </header>
+          <div class="card-body">
+            <div class="form-grid form-grid-3">
+              <div class="form-field">
+                <label for="font-family" data-i18n="theme.fontFamily">Font Family</label>
+                <input type="text" id="font-family" placeholder="Cairo, system-ui, sans-serif" />
+              </div>
+              <div class="form-field">
+                <label for="border-radius" data-i18n="theme.borderRadius">Border Radius (px)</label>
+                <input type="number" id="border-radius" min="0" max="50" step="1" />
+              </div>
+              <div class="form-field">
+                <label for="transition-speed" data-i18n="theme.transitionSpeed">Transition Speed (s)</label>
+                <input type="number" id="transition-speed" min="0.1" max="2" step="0.1" />
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <section id="view-backgrounds" class="admin-view">
-        <label>Footer background image URL <input id="footer-bg" type="text" placeholder="logo/image_2c76b1d0.jpg" /></label>
-        <label>Body background image URL (optional) <input id="body-bg" type="text" placeholder="" /></label>
-        <p class="admin-hint">Leave empty to use default.</p>
+      <!-- BACKGROUNDS VIEW -->
+      <section id="view-backgrounds" class="admin-view" aria-labelledby="bg-title">
+        <div class="admin-card">
+          <header class="card-header">
+            <h2 id="bg-title" class="card-title" data-i18n="bg.sectionManager">Section Backgrounds Manager</h2>
+            <p class="card-subtitle" data-i18n="bg.sectionHint">Configure background for each section: color, gradient, image, and overlay opacity.</p>
+          </header>
+          <div class="card-body">
+            <div id="section-bg-list" class="admin-list section-bg-list" role="list"></div>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <header class="card-header">
+            <h2 class="card-title" data-i18n="bg.globalBackgrounds">Global Backgrounds</h2>
+          </header>
+          <div class="card-body">
+            <div class="form-grid form-grid-2">
+              <div class="form-field form-field-full">
+                <label for="body-bg-image" data-i18n="bg.bodyImage">Body Background Image</label>
+                <div class="file-upload-wrapper">
+                  <input type="text" id="body-bg-image" placeholder="URL or leave empty" />
+                  <input type="file" id="body-bg-file" accept="image/*" class="file-input" aria-label="Upload body background" />
+                  <button type="button" class="btn btn-outline btn-sm upload-btn" id="body-bg-upload-btn" data-i18n="branding.upload">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    <span>Upload</span>
+                  </button>
+                </div>
+                <div class="field-preview" id="body-bg-preview" aria-hidden="true"></div>
+              </div>
+              <div class="form-field form-field-full">
+                <label for="footer-bg-image" data-i18n="bg.footerImage">Footer Background Image</label>
+                <div class="file-upload-wrapper">
+                  <input type="text" id="footer-bg-image" placeholder="URL or leave empty" />
+                  <input type="file" id="footer-bg-file" accept="image/*" class="file-input" aria-label="Upload footer background" />
+                  <button type="button" class="btn btn-outline btn-sm upload-btn" id="footer-bg-upload-btn" data-i18n="branding.upload">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    <span>Upload</span>
+                  </button>
+                </div>
+                <div class="field-preview" id="footer-bg-preview" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <div class="form-grid form-grid-2">
+              <div class="form-field">
+                <label for="body-bg-size" data-i18n="bg.size">Body Background Size</label>
+                <select id="body-bg-size">
+                  <option value="cover">Cover</option>
+                  <option value="contain">Contain</option>
+                  <option value="auto">Auto</option>
+                  <option value="100% 100%">Stretch (100% 100%)</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="footer-bg-size" data-i18n="bg.size">Footer Background Size</label>
+                <select id="footer-bg-size">
+                  <option value="cover">Cover</option>
+                  <option value="contain">Contain</option>
+                  <option value="auto">Auto</option>
+                  <option value="100% 100%">Stretch (100% 100%)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <section id="view-submissions" class="admin-view">
-        <div id="submissions-list" class="admin-list"></div>
-        <button id="clear-submissions" class="btn btn-outline btn-sm">Clear All</button>
+      <!-- CONTENT EDITOR VIEW -->
+      <section id="view-content" class="admin-view" aria-labelledby="content-title">
+        <div class="admin-card">
+          <header class="card-header">
+            <h2 id="content-title" class="card-title" data-i18n="content.bilingualEditor">Bilingual Content Editor (EN / AR)</h2>
+            <p class="card-subtitle" data-i18n="content.editorHint">Edit all text content side-by-side in English and Arabic. Toggle section visibility.</p>
+          </header>
+          <div class="card-body">
+            <div class="content-tabs" role="tablist" aria-label="Content sections">
+              <button class="content-tab-btn active" data-section="hero" role="tab" aria-selected="true" data-i18n="nav.home">Hero</button>
+              <button class="content-tab-btn" data-section="about" role="tab" aria-selected="false" data-i18n="nav.about">About</button>
+              <button class="content-tab-btn" data-section="services" role="tab" aria-selected="false" data-i18n="nav.services">Services</button>
+              <button class="content-tab-btn" data-section="projects" role="tab" aria-selected="false" data-i18n="nav.projects">Projects Section</button>
+              <button class="content-tab-btn" data-section="contact" role="tab" aria-selected="false" data-i18n="nav.contact">Contact</button>
+              <button class="content-tab-btn" data-section="footer" role="tab" aria-selected="false" data-i18n="footer.quickLinks">Footer</button>
+              <button class="content-tab-btn" data-section="nav" role="tab" aria-selected="false" data-i18n="branding.navLinks">Navigation</button>
+            </div>
+            <div id="content-editor-container" class="content-editor-container"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS MANAGER VIEW -->
+      <section id="view-projects" class="admin-view" aria-labelledby="projects-title">
+        <div class="admin-card">
+          <header class="card-header card-header-flex">
+            <h2 id="projects-title" class="card-title" data-i18n="projects.manager">Projects / Portfolio Manager</h2>
+            <button id="add-project" class="btn btn-primary" data-i18n="projects.addNew">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Add New Project</span>
+            </button>
+          </header>
+          <div class="card-body">
+            <p class="card-subtitle" data-i18n="projects.managerHint">Full CRUD: Add, edit, delete, reorder. Supports cover image, gallery images, demo/repo URLs, featured toggle.</p>
+            <div id="projects-list" class="admin-list projects-list" role="list"></div>
+          </div>
+        </div>
+
+        <!-- PROJECT MODAL -->
+        <div id="project-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+          <div class="modal-backdrop"></div>
+          <div class="modal-content">
+            <header class="modal-header">
+              <h3 id="modal-title" data-i18n="projects.addNew">Add New Project</h3>
+              <button class="modal-close" aria-label="Close modal">&times;</button>
+            </header>
+            <form id="project-form" class="modal-body">
+              <input type="hidden" id="project-id" />
+              <input type="hidden" id="project-order" />
+
+              <div class="form-grid form-grid-2">
+                <div class="form-field">
+                  <label for="project-title-en" data-i18n="projects.titleEN">Title (EN)</label>
+                  <input type="text" id="project-title-en" required />
+                </div>
+                <div class="form-field">
+                  <label for="project-title-ar" data-i18n="projects.titleAR">Title (AR)</label>
+                  <input type="text" id="project-title-ar" required />
+                </div>
+              </div>
+
+              <div class="form-grid form-grid-2">
+                <div class="form-field">
+                  <label for="project-category" data-i18n="projects.category">Category</label>
+                  <select id="project-category">
+                    <option value="design" data-i18n="projects.filter.design">Design</option>
+                    <option value="development" data-i18n="projects.filter.development">Development</option>
+                    <option value="branding" data-i18n="projects.filter.branding">Branding</option>
+                    <option value="custom" data-i18n="branding.social.custom">Custom</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="project-tags" data-i18n="projects.tags">Tags (comma separated)</label>
+                  <input type="text" id="project-tags" placeholder="UI, React, Dashboard" />
+                </div>
+              </div>
+
+              <div class="form-grid form-grid-2">
+                <div class="form-field form-field-full">
+                  <label for="project-desc-en" data-i18n="projects.descEN">Description (EN)</label>
+                  <textarea id="project-desc-en" rows="3" required></textarea>
+                </div>
+                <div class="form-field form-field-full">
+                  <label for="project-desc-ar" data-i18n="projects.descAR">Description (AR)</label>
+                  <textarea id="project-desc-ar" rows="3" required></textarea>
+                </div>
+              </div>
+
+              <div class="modal-section">
+                <h3 class="modal-subsection-title" data-i18n="projects.images">Images</h3>
+                <div class="form-grid form-grid-1">
+                  <div class="form-field form-field-full">
+                    <label for="project-cover" data-i18n="projects.coverImage">Cover Image (URL or upload)</label>
+                    <div class="file-upload-wrapper">
+                      <input type="text" id="project-cover" placeholder="https://example.com/cover.jpg" />
+                      <input type="file" id="project-cover-file" accept="image/*" class="file-input" aria-label="Upload cover image" />
+                      <button type="button" class="btn btn-outline btn-sm upload-btn" id="project-cover-upload-btn" data-i18n="branding.upload">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                        <span>Upload</span>
+                      </button>
+                    </div>
+                    <div class="field-preview" id="project-cover-preview" aria-hidden="true"></div>
+                  </div>
+                </div>
+                <div class="form-field form-field-full">
+                  <label for="project-gallery" data-i18n="projects.galleryImages">Gallery Images (multiple URLs or upload)</label>
+                  <div class="file-upload-wrapper">
+                    <textarea id="project-gallery" rows="3" placeholder="One URL per line: https://example.com/img1.jpg&#10;https://example.com/img2.jpg"></textarea>
+                    <input type="file" id="project-gallery-files" accept="image/*" multiple class="file-input" aria-label="Upload gallery images" />
+                    <button type="button" class="btn btn-outline btn-sm upload-btn" id="project-gallery-upload-btn" data-i18n="branding.upload">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                      <span>Upload Multiple</span>
+                    </button>
+                  </div>
+                  <div class="gallery-previews" id="project-gallery-previews" aria-hidden="true"></div>
+                </div>
+              </div>
+
+              <div class="form-grid form-grid-2">
+                <div class="form-field">
+                  <label for="project-demo-url" data-i18n="projects.demoURL">Live Demo URL</label>
+                  <input type="url" id="project-demo-url" placeholder="https://demo.example.com" />
+                </div>
+                <div class="form-field">
+                  <label for="project-repo-url" data-i18n="projects.repoURL">GitHub / Repo URL</label>
+                  <input type="url" id="project-repo-url" placeholder="https://github.com/user/repo" />
+                </div>
+              </div>
+
+              <div class="form-grid form-grid-2">
+                <div class="form-field form-field-toggle">
+                  <label class="toggle-label">
+                    <input type="checkbox" id="project-featured" />
+                    <span class="toggle-slider"></span>
+                    <span data-i18n="projects.featured">Featured Project</span>
+                  </label>
+                </div>
+                <div class="form-field form-field-toggle">
+                  <label class="toggle-label">
+                    <input type="checkbox" id="project-visible" checked />
+                    <span class="toggle-slider"></span>
+                    <span data-i18n="branding.visible">Visible</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="modal-footer">
+                <button type="button" class="btn btn-outline modal-cancel" data-i18n="common.cancel">Cancel</button>
+                <button type="submit" class="btn btn-primary" data-i18n="common.save">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                  <span>Save Project</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- SUBMISSIONS VIEW -->
+      <section id="view-submissions" class="admin-view" aria-labelledby="submissions-title">
+        <div class="admin-card">
+          <header class="card-header card-header-flex">
+            <h2 id="submissions-title" class="card-title" data-i18n="submissions.title">Form Submissions</h2>
+            <button id="clear-submissions" class="btn btn-outline danger-btn" data-i18n="submissions.clearAll">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              <span>Clear All</span>
+            </button>
+          </header>
+          <div class="card-body">
+            <div id="submissions-list" class="admin-list submissions-list" role="list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SETTINGS / BACKUP VIEW -->
+      <section id="view-settings" class="admin-view" aria-labelledby="settings-title">
+        <div class="admin-card">
+          <header class="card-header">
+            <h2 id="settings-title" class="card-title" data-i18n="settings.backupTitle">Backup &amp; Restore</h2>
+            <p class="card-subtitle" data-i18n="settings.backupHint">Export all site configuration as JSON, or import a previous backup to restore everything.</p>
+          </header>
+          <div class="card-body">
+            <div class="form-grid form-grid-2">
+              <div class="action-card">
+                <h3 data-i18n="settings.exportConfig">Export Configuration</h3>
+                <p data-i18n="settings.exportDesc">Download a complete JSON backup of all settings: branding, theme, backgrounds, content, projects, and social links.</p>
+                <button id="export-config-btn" class="btn btn-primary" data-i18n="settings.exportBtn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span>Export Config (JSON)</span>
+                </button>
+              </div>
+              <div class="action-card">
+                <h3 data-i18n="settings.importConfig">Import Configuration</h3>
+                <p data-i18n="settings.importDesc">Upload a previously exported JSON file to restore all settings. This will overwrite current configuration.</p>
+                <div class="file-upload-wrapper file-upload-full">
+                  <input type="file" id="import-config-file" accept=".json" class="file-input" aria-label="Import config file" />
+                  <button type="button" class="btn btn-primary upload-btn" id="import-config-btn" data-i18n="settings.importBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    <span>Import Config (JSON)</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-card danger-zone">
+          <header class="card-header">
+            <h2 class="card-title">
+              <svg class="danger-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <span data-i18n="settings.defaultsTitle">Reset to Defaults</span>
+            </h2>
+            <p class="card-subtitle" data-i18n="settings.defaultsHint">Danger zone: Reset specific sections or the entire site to factory defaults.</p>
+          </header>
+          <div class="card-body">
+            <div class="form-grid form-grid-3 reset-grid">
+              <button class="btn btn-outline danger-btn" id="reset-branding" data-i18n="settings.resetBranding">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                <span>Reset Branding</span>
+              </button>
+              <button class="btn btn-outline danger-btn" id="reset-theme" data-i18n="settings.resetTheme">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                <span>Reset Theme</span>
+              </button>
+              <button class="btn btn-outline danger-btn" id="reset-content" data-i18n="settings.resetContent">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                <span>Reset Content</span>
+              </button>
+              <button class="btn btn-outline danger-btn" id="reset-projects" data-i18n="settings.resetProjects">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                <span>Reset Projects</span>
+              </button>
+              <button class="btn btn-outline danger-btn" id="reset-backgrounds" data-i18n="settings.resetBackgrounds">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                <span>Reset Backgrounds</span>
+              </button>
+              <button class="btn btn-danger btn-lg" id="reset-all" data-i18n="settings.resetAll">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg>
+                <span>Reset Everything</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <header class="card-header">
+            <h2 class="card-title" data-i18n="settings.storageInfo">Storage Info</h2>
+          </header>
+          <div class="card-body">
+            <div id="storage-info" class="storage-grid"></div>
+          </div>
+        </div>
       </section>
     </main>
   </div>
