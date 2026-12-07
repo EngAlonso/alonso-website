@@ -331,22 +331,39 @@ header.hidden {
 
 .nav-links {
   display: flex;
-  gap: 32px;
+  gap: 16px;
 }
 
 .nav-links a {
   font-size: 0.95rem;
   font-weight: 600;
   color: var(--text-muted);
-  transition: color var(--transition);
+  padding: 8px 18px;
+  border-radius: 9999px;
+  transition: all 0.25s ease;
   position: relative;
 }
 
-.nav-links a:hover,
-.nav-links a.active {
-  color: var(--green);
+/* Exclude primary CTA button "تواصل معي" in nav-actions */
+.nav-actions .btn-primary {
+  /* Keep original green styling */
 }
 
+/* Dark Mode (default) - hover: white bg, black text */
+.nav-links a:hover,
+.nav-links a.active {
+  background: #FFFFFF;
+  color: #111417;
+}
+
+/* Light Mode - hover: dark bg, white text */
+:root[data-theme="light"] .nav-links a:hover,
+:root[data-theme="light"] .nav-links a.active {
+  background: #111417;
+  color: #FFFFFF;
+}
+
+/* Keep active underline for non-hover state */
 .nav-links a.active::after {
   content: "";
   position: absolute;
