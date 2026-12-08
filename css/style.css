@@ -257,6 +257,8 @@ button {
   align-items: baseline;
   gap: 0;
   line-height: 1;
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 .logo-text-alo {
@@ -265,10 +267,6 @@ button {
 
 .logo-text-nso {
   color: var(--text);
-}
-
-[data-theme="light"] .logo-text-nso {
-  color: var(--canvas);
 }
 
 .logo::after {
@@ -1373,6 +1371,20 @@ button {
   opacity: 0.3;
 }
 
+.footer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('logo/image_2c76b1d0.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  opacity: 0.04;
+  mix-blend-mode: lighten;
+  z-index: -1;
+}
+
 .footer-inner {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1405,23 +1417,9 @@ button {
   display: inline-block;
   width: 32px;
   height: 32px;
-  border-radius: 8px;
-  background: linear-gradient(135deg, var(--accent) 0%, #146348 100%);
+  border-radius: 6px;
+  object-fit: cover;
   flex-shrink: 0;
-  position: relative;
-}
-
-.footer-logo-mark::after {
-  content: 'A';
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-en);
-  font-weight: 800;
-  font-size: 1rem;
-  color: var(--canvas);
 }
 
 .footer-logo-text {
@@ -1429,6 +1427,8 @@ button {
   align-items: baseline;
   gap: 0;
   line-height: 1;
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 .footer-logo-text .logo-text-alo {
@@ -1437,10 +1437,6 @@ button {
 
 .footer-logo-text .logo-text-nso {
   color: var(--text);
-}
-
-[data-theme="light"] .footer-logo-text .logo-text-nso {
-  color: var(--canvas);
 }
 
 .footer-identity-text {
@@ -1565,6 +1561,21 @@ button {
   gap: var(--space-4);
   flex-wrap: wrap;
   opacity: 1;
+}
+
+.footer-bottom-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  direction: ltr;
+  width: 100%;
+}
+
+.footer-made-with {
+  width: 100%;
+  text-align: center;
 }
 
 .footer-copyright {
