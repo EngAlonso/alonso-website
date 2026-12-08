@@ -81,6 +81,25 @@
       'contact.submit': 'إرسال الرسالة',
       'footer.tagline': 'فريق تصميم وهندسة برمجيات نبني أنظمة مخصصة لأصحاب الأعمال.',
       'footer.copy': '© 2026 ALONSO. All rights reserved.',
+      'footer.identity.desc': 'فريق تصميم وهندسة برمجيات نبني أنظمة مخصصة، مواقع سريعة، ومتاجر إلكترونية لأصحاب الأعمال في مصر والخليج.',
+      'footer.social.github': 'GitHub',
+      'footer.social.linkedin': 'LinkedIn',
+      'footer.social.behance': 'Behance',
+      'footer.social.dribbble': 'Dribbble',
+      'footer.quickLinks.title': 'روابط سريعة',
+      'footer.services.title': 'الخدمات والأنظمة',
+      'footer.services.web': 'مواقع ومتاجر إلكترونية',
+      'footer.services.systems': 'أنظمة إدارة مخصصة',
+      'footer.services.hybrid': 'أنظمة سحابية وغير متصلة',
+      'footer.services.consultation': 'استشارة تقنية مجانية',
+      'footer.contact.title': 'اتصال مباشر',
+      'footer.contact.location': 'الموقع',
+      'footer.contact.locationValue': 'القاهرة، مصر',
+      'footer.contact.email': 'البريد الإلكتروني',
+      'footer.contact.phone': 'الهاتف',
+      'footer.contact.hours': 'ساعات العمل',
+      'footer.contact.hoursValue': 'السبت – الخميس، ٩ ص – ٥ م',
+      'footer.copyright': '© 2026 ALONSO. جميع الحقوق محفوظة.',
       'project.type': 'نظام مخصص',
       'project.visit': 'زيارة الموقع →',
       'form.sending': 'جاري الإرسال...',
@@ -153,6 +172,25 @@
       'contact.submit': 'Send message',
       'footer.tagline': 'A design and software engineering team building custom systems for business owners.',
       'footer.copy': '© 2026 ALONSO. All rights reserved.',
+      'footer.identity.desc': 'A design and software engineering team building custom systems, fast websites, and online stores for business owners in Egypt and the Gulf.',
+      'footer.social.github': 'GitHub',
+      'footer.social.linkedin': 'LinkedIn',
+      'footer.social.behance': 'Behance',
+      'footer.social.dribbble': 'Dribbble',
+      'footer.quickLinks.title': 'Quick Links',
+      'footer.services.title': 'Services & Systems',
+      'footer.services.web': 'Websites & Online Stores',
+      'footer.services.systems': 'Custom Management Systems',
+      'footer.services.hybrid': 'Online & Offline Systems',
+      'footer.services.consultation': 'Free Technical Consultation',
+      'footer.contact.title': 'Direct Contact',
+      'footer.contact.location': 'Location',
+      'footer.contact.locationValue': 'Cairo, Egypt',
+      'footer.contact.email': 'Email',
+      'footer.contact.phone': 'Phone',
+      'footer.contact.hours': 'Working Hours',
+      'footer.contact.hoursValue': 'Sat – Thu, 9 AM – 5 PM',
+      'footer.copyright': '© 2026 ALONSO. All rights reserved.',
       'project.type': 'Custom System',
       'project.visit': 'Visit site →',
       'form.sending': 'Sending...',
@@ -267,6 +305,17 @@
       const key = el.getAttribute('data-i18n-placeholder');
       const val = t[key];
       if (val !== undefined) el.placeholder = val;
+    });
+
+    // Translate ARIA attributes [data-i18n-aria="key.attr"]
+    $$('[data-i18n-aria]').forEach((el) => {
+      const raw = el.getAttribute('data-i18n-aria');
+      const [key, attr] = raw.split('.');
+      const val = t[key];
+      if (val !== undefined) {
+        if (attr === 'aria-label') el.setAttribute('aria-label', val);
+        if (attr === 'title') el.setAttribute('title', val);
+      }
     });
 
     // Lang toggle label
@@ -809,6 +858,25 @@
   }
 
   // ========================================================================
+  // Back to Top Button
+  // ========================================================================
+  function initBackToTop() {
+    const btn = $('#backToTop');
+    if (!btn) return;
+
+    const toggle = () => {
+      btn.classList.toggle('visible', window.scrollY > 300);
+    };
+
+    btn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    window.addEventListener('scroll', toggle, { passive: true });
+    toggle();
+  }
+
+  // ========================================================================
   // Initialize All
   // ========================================================================
   function init() {
@@ -833,6 +901,7 @@
     initMobileMenu();
     initContactForm();
     initHeaderScroll();
+    initBackToTop();
     initRevealAnimations();
     initHoverInteractions();
     initParallaxHero();

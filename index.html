@@ -22,7 +22,10 @@
   <!-- Header -->
   <header class="header" id="header">
     <div class="container header-inner">
-      <a href="#" class="logo" aria-label="ALONSO">ALONSO</a>
+      <a href="#" class="logo" aria-label="ALONSO">
+        <img src="assets/logo.svg" alt="ALONSO" class="logo-mark" width="28" height="28">
+        <span class="logo-text">ALONSO</span>
+      </a>
 
       <nav class="nav" id="nav">
         <ul class="nav-list">
@@ -59,6 +62,10 @@
     <section id="home" class="hero">
       <div class="hero-glow" id="heroGlow"></div>
       <canvas class="hero-grid" id="heroGrid"></canvas>
+      <!-- Hero watermark (logo image from logo/ folder) -->
+      <div class="hero-watermark" aria-hidden="true">
+        <img src="logo/image_2c76b1d0.jpg" alt="" class="hero-watermark-img">
+      </div>
       <div class="container hero-inner">
         <div class="hero-content">
           <div style="display:flex; align-items:center; gap:8px; margin-bottom:24px;">
@@ -251,14 +258,77 @@
   </main>
 
   <!-- Footer -->
-  <footer class="footer">
+  <footer class="footer" style="opacity: 1;">
     <div class="container footer-inner">
-      <div class="footer-brand reveal">
-        <a href="#" class="logo footer-logo" aria-label="ALONSO">ALONSO</a>
-        <p class="footer-tagline" data-i18n="footer.tagline">فريق تصميم وهندسة برمجيات نبني أنظمة مخصصة لأصحاب الأعمال.</p>
+      <!-- Column 1: Identity -->
+      <div class="footer-col footer-identity" style="opacity: 1;">
+        <a href="#" class="footer-logo" aria-label="ALONSO">
+          <img src="assets/logo.svg" alt="ALONSO" class="footer-logo-mark" width="32" height="32">
+          <span class="footer-logo-text">ALONSO</span>
+        </a>
+        <p class="footer-identity-text" data-i18n="footer.identity.desc">فريق تصميم وهندسة برمجيات نبني أنظمة مخصصة، مواقع سريعة، ومتاجر إلكترونية لأصحاب الأعمال في مصر والخليج.</p>
+        <div class="footer-social" style="opacity: 1;">
+          <a href="#" class="footer-social-link" aria-label="GitHub" data-i18n-aria="footer.social.github">GitHub</a>
+          <a href="#" class="footer-social-link" aria-label="LinkedIn" data-i18n-aria="footer.social.linkedin">LinkedIn</a>
+          <a href="#" class="footer-social-link" aria-label="Behance" data-i18n-aria="footer.social.behance">Behance</a>
+          <a href="#" class="footer-social-link" aria-label="Dribbble" data-i18n-aria="footer.social.dribbble">Dribbble</a>
+        </div>
       </div>
-      <div class="footer-copy reveal">
-        <p>© 2026 ALONSO. All rights reserved.</p>
+
+      <!-- Column 2: Quick Links -->
+      <div class="footer-col footer-quick-links" style="opacity: 1;">
+        <h3 class="footer-col-title" data-i18n="footer.quickLinks.title">روابط سريعة</h3>
+        <ul class="footer-links" style="opacity: 1;">
+          <li><a href="#home" class="footer-link" data-i18n="nav.home">الرئيسية</a></li>
+          <li><a href="#about" class="footer-link" data-i18n="nav.about">من نحن</a></li>
+          <li><a href="#services" class="footer-link" data-i18n="nav.services">الخدمات</a></li>
+          <li><a href="#projects" class="footer-link" data-i18n="nav.projects">الأعمال</a></li>
+          <li><a href="#how" class="footer-link" data-i18n="nav.how">كيف نبدأ</a></li>
+          <li><a href="#contact" class="footer-link" data-i18n="nav.contact">اتصل بنا</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Services & Systems -->
+      <div class="footer-col footer-services" style="opacity: 1;">
+        <h3 class="footer-col-title" data-i18n="footer.services.title">الخدمات والأنظمة</h3>
+        <ul class="footer-links" style="opacity: 1;">
+          <li><a href="#services" class="footer-link" data-i18n="footer.services.web">مواقع ومتاجر إلكترونية</a></li>
+          <li><a href="#services" class="footer-link" data-i18n="footer.services.systems">أنظمة إدارة مخصصة</a></li>
+          <li><a href="#services" class="footer-link" data-i18n="footer.services.hybrid">أنظمة سحابية وغير متصلة</a></li>
+          <li><a href="#contact" class="footer-link" data-i18n="footer.services.consultation">استشارة تقنية مجانية</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 4: Direct Contact -->
+      <div class="footer-col footer-contact" style="opacity: 1;">
+        <h3 class="footer-col-title" data-i18n="footer.contact.title">اتصال مباشر</h3>
+        <ul class="footer-contact-details" style="opacity: 1;">
+          <li class="footer-contact-item" style="opacity: 1;">
+            <span class="footer-contact-label" data-i18n="footer.contact.location">الموقع</span>
+            <span class="footer-contact-value" data-i18n="footer.contact.locationValue">القاهرة، مصر</span>
+          </li>
+          <li class="footer-contact-item" style="opacity: 1;">
+            <span class="footer-contact-label" data-i18n="footer.contact.email">البريد الإلكتروني</span>
+            <span class="footer-contact-value">hello@alonso.design</span>
+          </li>
+          <li class="footer-contact-item" style="opacity: 1;">
+            <span class="footer-contact-label" data-i18n="footer.contact.phone">الهاتف</span>
+            <span class="footer-contact-value">+20 100 000 0000</span>
+          </li>
+          <li class="footer-contact-item" style="opacity: 1;">
+            <span class="footer-contact-label" data-i18n="footer.contact.hours">ساعات العمل</span>
+            <span class="footer-contact-value" data-i18n="footer.contact.hoursValue">السبت – الخميس، ٩ ص – ٥ م</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="footer-bottom" style="opacity: 1;">
+        <p class="footer-copyright" data-i18n="footer.copyright">© 2026 ALONSO. جميع الحقوق محفوظة.</p>
+        <button type="button" class="btn btn-icon btn-back-to-top" id="backToTop" aria-label="العودة لأعلى" title="العودة لأعلى" style="opacity: 1;">
+          <span class="back-to-top-icon">↑</span>
+          <span class="sr-only">العودة لأعلى</span>
+        </button>
       </div>
     </div>
   </footer>
