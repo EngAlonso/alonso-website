@@ -689,6 +689,17 @@ button {
   to { transform: rotate(360deg); }
 }
 
+/* Hero quick entrance — visible immediately on load, no scroll-waiting */
+.hero-content,
+.hero-visual {
+  animation: hero-fade-up 0.7s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes hero-fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 /* ============ Section header ============ */
 .section-header {
   text-align: center;
