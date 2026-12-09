@@ -1343,6 +1343,7 @@ button {
   padding: 12px 0 8px 0;
   background: var(--surface);
   position: relative;
+  overflow: hidden;
   opacity: 1;
 }
 
@@ -1350,10 +1351,11 @@ button {
   content: '';
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(ellipse at 50% 0%, var(--accent-glow) 0%, transparent 50%);
+  background: url('../logo/image_2c76b1d0.jpg') center center / contain no-repeat;
   pointer-events: none;
-  opacity: 0.3;
+  opacity: 0.06;
+  mix-blend-mode: lighten;
+  z-index: -1;
 }
 
 .footer::after {
