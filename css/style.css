@@ -1351,7 +1351,7 @@ button {
   content: '';
   position: absolute;
   inset: 0;
-  background: url('../logo/image_2c76b1d0.jpg') center center / contain no-repeat;
+  background: url('../logo/image_2c76b1d0.jpg') center center / cover no-repeat;
   pointer-events: none;
   opacity: 0.06;
   mix-blend-mode: lighten;
