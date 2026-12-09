@@ -1351,25 +1351,29 @@ button {
   content: '';
   position: absolute;
   inset: 0;
-  background: url('../logo/image_2c76b1d0.jpg') center center / cover no-repeat;
+  background: radial-gradient(ellipse at 50% 0%, var(--accent-glow) 0%, transparent 50%);
   pointer-events: none;
-  opacity: 0.06;
-  mix-blend-mode: lighten;
+  opacity: 0.3;
   z-index: -1;
 }
 
-.footer::after {
-  content: '';
+.footer-watermark {
   position: absolute;
-  inset: 0;
-  background-image: url('logo/image_2c76b1d0.jpg');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60%;
+  max-width: 800px;
   pointer-events: none;
+  z-index: var(--z-bg);
   opacity: 0.04;
   mix-blend-mode: lighten;
-  z-index: -1;
+}
+
+.footer-watermark-img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .footer-inner {
