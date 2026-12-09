@@ -333,18 +333,25 @@
 
       <!-- Bottom bar -->
       <div class="footer-bottom" style="opacity: 1;">
+        <!-- Row 1: copyright (right) + developer credit (left) -->
         <div class="footer-bottom-row">
-          <span class="footer-credit-item" data-i18n="footer.credits.developer">Developed &amp; Designed by ALONSO</span>
-          <span class="footer-credit-item" data-i18n="footer.credits.copyright">© 2026 Alonso. جميع الحقوق محفوظة.</span>
+          <span data-i18n="footer.credits.copyright" style="font-size:0.8rem; color:var(--text-dim);">© 2026 Alonso. جميع الحقوق محفوظة.</span>
+          <div style="display:inline-flex; align-items:center; gap:6px; font-size:0.8rem; color:var(--text-dim);">
+            <span data-i18n="footer.credits.developer">Developed & Designed by </span>
+            <a href="#home" class="footer-brand-link">ALONSO</a>
+          </div>
         </div>
-        <p class="footer-made-with" data-i18n="footer.madeWith">صُنع بـ ❤️ في مصر</p>
-        <button type="button" class="btn btn-icon btn-back-to-top" id="backToTop" aria-label="العودة لأعلى" title="العودة لأعلى" style="opacity: 1;">
-          <span class="back-to-top-icon">↑</span>
-          <span class="sr-only">العودة لأعلى</span>
-        </button>
+        <!-- Row 2: made with (centered) -->
+        <p class="footer-made-with" data-i18n="footer.madeWith" style="font-size:0.8rem; color:var(--text-dim);">صُنع بـ ❤️ في مصر</p>
       </div>
     </div>
   </footer>
+
+  <!-- Back to top (floating button, moved out of the footer) -->
+  <button type="button" id="backToTop" aria-label="العودة لأعلى" title="العودة لأعلى">
+    <span class="back-to-top-icon">↑</span>
+    <span class="sr-only">العودة لأعلى</span>
+  </button>
 
   <!-- Initial projects data (editable from admin panel later) -->
   <script id="projects-data" type="application/json">
