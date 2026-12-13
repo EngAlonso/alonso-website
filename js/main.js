@@ -740,6 +740,43 @@
       }
     }
 
+    // Hero card 3D light: move emerald glow with mouse inside the card
+    const heroCardForLight = $('.hero-card');
+    const hero3dLight = heroCardForLight ? $('.hero-3d-light', heroCardForLight) : null;
+    if (heroCardForLight && hero3dLight && !prefersReducedMotion) {
+      let rafIdLight = null;
+      let targetLx = 0;
+      let targetLy = 0;
+      let currentLx = 0;
+      let currentLy = 0;
+
+      function animateLight() {
+        currentLx += (targetLx - currentLx) * 0.1;
+        currentLy += (targetLy - currentLy) * 0.1;
+        hero3dLight.style.transform = `translate(${currentLx}px, ${currentLy}px)`;
+        rafIdLight = requestAnimationFrame(animateLight);
+      }
+
+      heroCardForLight.addEventListener('pointermove', (e) => {
+        const rect = heroCardForLight.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+        targetLx = e.clientX - centerX;
+        targetLy = e.clientY - centerY;
+      });
+
+      heroCardForLight.addEventListener('pointerleave', () => {
+        targetLx = 0;
+        targetLy = 0;
+      });
+
+      animateLight();
+
+      window.addEventListener('beforeunload', () => {
+        if (rafIdLight) cancelAnimationFrame(rafIdLight);
+      });
+    }
+
     // Stat counters: animate on hover
     $$('.stat-value').forEach((stat) => {
       stat.addEventListener('mouseenter', () => {

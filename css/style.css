@@ -733,7 +733,8 @@ button {
 
 .stat {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
 }
 
 .stat-value {
@@ -815,6 +816,72 @@ button {
   background: radial-gradient(circle at 30% 30%, rgba(42, 182, 115, 0.18), transparent 70%);
   pointer-events: none;
   animation: card-glow-pulse 5s ease-in-out infinite;
+}
+
+/* 3D Hero Card Layer System - interactive tilt with emerald glow */
+.hero-card-3d {
+  position: absolute;
+  inset: 0;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.hero-3d-layer {
+  position: absolute;
+  inset: 20%;
+  background: linear-gradient(135deg, rgba(42, 182, 115, 0.12), rgba(31, 130, 84, 0.08));
+  border: 1px solid rgba(42, 182, 115, 0.25);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 0 30px rgba(42, 182, 115, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transform-style: preserve-3d;
+  transition: transform 150ms ease-out;
+}
+
+.hero-3d-back {
+  inset: 10%;
+  transform: translateZ(-40px);
+  opacity: 0.6;
+  background: radial-gradient(circle at 50% 50%, rgba(42, 182, 115, 0.10), transparent 60%);
+  border: none;
+}
+
+.hero-3d-mid {
+  inset: 15%;
+  transform: translateZ(-20px);
+  opacity: 0.8;
+  background: linear-gradient(135deg, rgba(42, 182, 115, 0.10), rgba(31, 130, 84, 0.06));
+  border: 1px solid rgba(42, 182, 115, 0.20);
+}
+
+.hero-3d-front {
+  inset: 25%;
+  transform: translateZ(20px);
+  opacity: 0.9;
+  border: 1px solid rgba(42, 182, 115, 0.30);
+}
+
+.hero-3d-light {
+  position: absolute;
+  top: 20%;
+  left: 20%;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle at 50% 50%, rgba(53, 245, 158, 0.45), transparent 50%);
+  filter: blur(24px);
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: hero-light-drift 6s ease-in-out infinite;
+}
+
+@keyframes hero-light-drift {
+  0%, 100% { transform: translate(0, 0); opacity: 0.5; }
+  33% { transform: translate(40px, -30px); opacity: 0.8; }
+  66% { transform: translate(-30px, 40px); opacity: 0.6; }
 }
 
 @keyframes card-glow-pulse {

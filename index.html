@@ -42,7 +42,7 @@
       <div class="header-actions">
         <div class="header-pill">
           <button type="button" class="btn btn-icon theme-toggle" id="themeToggle" aria-label="تبديل السمة" title="الوضع الفاتح / الداكن">
-            <span class="theme-icon">🌙</span>
+            <span class="theme-icon"><svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
             <span class="sr-only">تبديل السمة</span>
           </button>
           <button type="button" class="btn btn-icon lang-toggle" id="langToggle" aria-label="تبديل اللغة" title="العربية / الإنجليزية">
@@ -71,9 +71,12 @@
       </div>
       <div class="container hero-inner">
         <div class="hero-content">
-          <div style="display:flex; align-items:center; gap:8px; margin-bottom:24px;">
-            <span class="hero-badge" data-i18n="hero.badge">وكالة تصميم وهندسة برمجيات</span>
-            <span class="live-pulse" data-i18n="hero.badgeLive">مباشر</span>
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:24px; white-space: nowrap;">
+            <span class="hero-badge">
+              <span class="hero-badge-dot"></span>
+              <span data-i18n="hero.badgeLive">مباشر</span>
+              <span data-i18n="hero.badge" style="margin-inline-start: 8px;">وكالة تصميم وهندسة برمجيات</span>
+            </span>
           </div>
           <h1 class="hero-title" data-i18n="hero.title">ALONSO</h1>
           <p class="hero-lead" data-i18n="hero.subtitle">نحن في ALONSO — فريق تصميم وهندسة برمجيات نبني مواقع سريعة، متاجر إلكترونية، وأنظمة إدارة مخصصة لأصحاب الأعمال في مصر والخليج. لا قوالب جاهزة، ولا أكواد معقدة. فقط أنظمة تعمل.</p>
@@ -91,7 +94,12 @@
         <div class="hero-visual">
           <div class="hero-card">
             <div class="hero-card-inner">
-              <div class="hero-card-glow"></div>
+              <div class="hero-card-3d" aria-hidden="true">
+                <div class="hero-3d-layer hero-3d-back"></div>
+                <div class="hero-3d-layer hero-3d-mid"></div>
+                <div class="hero-3d-layer hero-3d-front"></div>
+                <div class="hero-3d-light"></div>
+              </div>
               <div class="hero-card-content">
                 <h3 data-i18n="visual.card.title">نظام مخصص في وقت قياسي</h3>
                 <p data-i18n="visual.card.text">لوحة تحكم سهلة + منطق أعمال دقيق + واجهة عصرية، جميعها تُسلم بسرعة وبدون تعقيد تقني.</p>
