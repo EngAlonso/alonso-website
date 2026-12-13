@@ -372,17 +372,11 @@
     const icon = $('#themeToggle .theme-icon');
     const t = I18N[state.lang];
     if (!icon) return;
-    const sun = icon.querySelector('.icon-sun');
-    const moon = icon.querySelector('.icon-moon');
     if (state.theme === 'dark') {
-      // Show sun (switch to light mode)
-      if (sun) sun.style.display = 'block';
-      if (moon) moon.style.display = 'none';
+      icon.textContent = '☀️';
       icon.title = t['theme.light'];
     } else {
-      // Show moon (switch to dark mode)
-      if (sun) sun.style.display = 'none';
-      if (moon) moon.style.display = 'block';
+      icon.textContent = '🌙';
       icon.title = t['theme.dark'];
     }
   }
