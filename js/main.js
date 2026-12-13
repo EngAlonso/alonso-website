@@ -32,8 +32,6 @@
       'hero.cta.secondary': 'شاهد أعمالنا',
       'stats.projects': '3',
       'stats.projectsLabel': 'نظام يعمل بالفعل',
-      'stats.regions': 'مصر + الخليج',
-      'stats.regionsLabel': 'أسواق مستهدفة',
       'visual.card.title': 'نظام مخصص في وقت قياسي',
       'visual.card.text': 'لوحة تحكم سهلة + منطق أعمال دقيق + واجهة عصرية، جميعها تُسلم بسرعة وبدون تعقيد تقني.',
       'why.title': 'لماذا ALONSO',
@@ -128,8 +126,6 @@
       'hero.cta.secondary': 'View our work',
       'stats.projects': '3',
       'stats.projectsLabel': 'systems live today',
-      'stats.regions': 'Egypt + Gulf',
-      'stats.regionsLabel': 'target markets',
       'visual.card.title': 'A custom system, delivered fast',
       'visual.card.text': 'Easy control panel + precise business logic + modern interface, delivered quickly without technical complexity.',
       'why.title': 'Why ALONSO',
@@ -347,8 +343,12 @@
     // Persist
     localStorage.setItem('alonso-lang', lang);
 
-    // Dispatch custom event for other tabs/components
-    window.dispatchEvent(new CustomEvent('alonso-lang-change', { detail: { lang } }));
+    // Dispatch custom event for other tabs/components (avoid re-entrancy)
+    if (!window.__alonsoLangApplying) {
+      window.__alonsoLangApplying = true;
+      window.dispatchEvent(new CustomEvent('alonso-lang-change', { detail: { lang } }));
+      window.__alonsoLangApplying = false;
+    }
   }
 
   function toggleLanguage() {
@@ -665,8 +665,9 @@
       });
     });
 
-    // Hero card glow pulse
+    // Hero card glow pulse + 3D tilt effect
     const heroGlow = $('.hero-card-glow');
+    const heroCard = $('.hero-card');
     if (heroGlow) {
       let pulse = true;
       const pulseGlow = () => {
@@ -679,10 +680,63 @@
       pulseGlow();
 
       // Stop on hover (let CSS handle hover state)
-      const heroCard = $('.hero-card');
       if (heroCard) {
         heroCard.addEventListener('mouseenter', () => { pulse = false; heroGlow.style.opacity = '1'; });
         heroCard.addEventListener('mouseleave', () => { pulse = true; pulseGlow(); });
+      }
+    }
+
+    // Hero card 3D tilt effect (subtle, lightweight)
+    if (heroCard) {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReducedMotion) {
+        let rafId = null;
+        let targetX = 0;
+        let targetY = 0;
+        let currentX = 0;
+        let currentY = 0;
+
+        function animateTilt() {
+          // Smooth lerp for 60fps feel
+          currentX += (targetX - currentX) * 0.15;
+          currentY += (targetY - currentY) * 0.15;
+
+          // Clamp to very subtle angles (max 3-4 degrees)
+          const tiltX = Math.max(-4, Math.min(4, currentY));
+          const tiltY = Math.max(-4, Math.min(4, currentX));
+
+          heroCard.style.transform = `perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateZ(0)`;
+
+          rafId = requestAnimationFrame(animateTilt);
+        }
+
+        heroCard.addEventListener('pointermove', (e) => {
+          const rect = heroCard.getBoundingClientRect();
+          const centerX = rect.left + rect.width / 2;
+          const centerY = rect.top + rect.height / 2;
+          // Map mouse position to -4..4 degree range
+          targetX = ((e.clientX - centerX) / (rect.width / 2)) * 4;
+          targetY = -((e.clientY - centerY) / (rect.height / 2)) * 4; // Invert Y
+        });
+
+        heroCard.addEventListener('pointerleave', () => {
+          targetX = 0;
+          targetY = 0;
+        });
+
+        // Initialize at center
+        currentX = 0;
+        currentY = 0;
+        targetX = 0;
+        targetY = 0;
+
+        // Start animation loop
+        animateTilt();
+
+        // Cleanup on page unload
+        window.addEventListener('beforeunload', () => {
+          if (rafId) cancelAnimationFrame(rafId);
+        });
       }
     }
 
