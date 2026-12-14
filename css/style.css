@@ -271,24 +271,21 @@ button {
 }
 
 .logo-text-alo {
-  color: var(--accent);
+  background: var(--grad-accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -1px;
 }
 
 .logo-text-nso {
   color: var(--text);
+  letter-spacing: -0.5px;
 }
 
-.logo::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: linear-gradient(90deg, var(--accent), transparent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--transition);
+.logo {
+  filter: drop-shadow(0 0 12px rgba(0, 242, 255, 0.35));
+  transition: filter var(--transition), transform var(--transition);
 }
 
 .logo:hover::after {
@@ -296,7 +293,9 @@ button {
 }
 
 .logo:hover {
-  opacity: 0.9;
+  opacity: 1;
+  filter: drop-shadow(0 0 20px rgba(0, 242, 255, 0.6));
+  transform: translateY(-1px);
 }
 
 /* Nav */
