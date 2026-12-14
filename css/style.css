@@ -270,22 +270,31 @@ button {
   unicode-bidi: isolate;
 }
 
-.logo-text-alo {
+/* Site name derived from logo colors: cyan -> violet -> pink */
+.logo-text-alo,
+.logo-text-nso {
   background: var(--grad-accent);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  background-size: 200% 100%;
+  background-position: left center;
   letter-spacing: -1px;
+  transition: background-position 600ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .logo-text-nso {
-  color: var(--text);
   letter-spacing: -0.5px;
 }
 
 .logo {
-  filter: drop-shadow(0 0 12px rgba(0, 242, 255, 0.35));
+  filter: drop-shadow(0 0 12px rgba(0, 242, 255, 0.35)) drop-shadow(0 0 24px rgba(112, 0, 255, 0.15));
   transition: filter var(--transition), transform var(--transition);
+}
+
+.logo:hover .logo-text-alo,
+.logo:hover .logo-text-nso {
+  background-position: right center;
 }
 
 .logo:hover::after {
@@ -294,7 +303,7 @@ button {
 
 .logo:hover {
   opacity: 1;
-  filter: drop-shadow(0 0 20px rgba(0, 242, 255, 0.6));
+  filter: drop-shadow(0 0 20px rgba(0, 242, 255, 0.6)) drop-shadow(0 0 36px rgba(255, 0, 110, 0.35));
   transform: translateY(-1px);
 }
 
@@ -312,17 +321,27 @@ button {
   padding: 8px 18px;
   border-radius: 9999px;
   position: relative;
+  overflow: hidden;
   transition: all 0.25s ease;
 }
 
-.nav-link:hover {
-  color: #111417;
-  background: #FFFFFF;
+/* Navigation effects derived from logo gradient (cyan -> violet -> pink) */
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: #FFFFFF;
+  background: var(--grad-accent);
+  background-size: 200% 100%;
+  background-position: left center;
+  box-shadow: 0 0 18px var(--accent-glow), 0 4px 14px rgba(0, 0, 0, 0.25);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
 }
 
-[data-theme="light"] .nav-link:hover {
+[data-theme="light"] .nav-link:hover,
+[data-theme="light"] .nav-link:focus-visible {
   color: #FFFFFF;
-  background: #111417;
+  background: var(--grad-accent);
+  box-shadow: 0 0 16px var(--accent-glow), 0 4px 14px rgba(0, 0, 0, 0.12);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
 }
 
 .nav-link::after {
@@ -332,8 +351,14 @@ button {
   left: 0;
   width: 0;
   height: 2px;
-  background: var(--accent);
+  background: var(--grad-accent);
+  background-size: 200% 100%;
   transition: width var(--transition);
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  width: 100%;
 }
 
 /* Header actions */
@@ -1938,12 +1963,12 @@ button {
   unicode-bidi: isolate;
 }
 
-.footer-logo-text .logo-text-alo {
-  color: var(--accent);
-}
-
+.footer-logo-text .logo-text-alo,
 .footer-logo-text .logo-text-nso {
-  color: var(--text);
+  background: var(--grad-accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .footer-identity-text {
