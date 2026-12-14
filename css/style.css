@@ -257,7 +257,16 @@ button {
   width: 32px;
   height: 32px;
   border-radius: 6px;
-  object-fit: cover;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.footer-logo-mark {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  object-fit: contain;
   flex-shrink: 0;
 }
 
@@ -288,7 +297,7 @@ button {
 }
 
 .logo {
-  filter: drop-shadow(0 0 12px rgba(0, 242, 255, 0.35)) drop-shadow(0 0 24px rgba(112, 0, 255, 0.15));
+  filter: drop-shadow(0 0 12px rgba(76, 175, 80, 0.35)) drop-shadow(0 0 24px rgba(46, 125, 50, 0.15));
   transition: filter var(--transition), transform var(--transition);
 }
 
@@ -303,7 +312,7 @@ button {
 
 .logo:hover {
   opacity: 1;
-  filter: drop-shadow(0 0 20px rgba(0, 242, 255, 0.6)) drop-shadow(0 0 36px rgba(255, 0, 110, 0.35));
+  filter: drop-shadow(0 0 20px rgba(76, 175, 80, 0.6)) drop-shadow(0 0 36px rgba(46, 125, 50, 0.35));
   transform: translateY(-1px);
 }
 
