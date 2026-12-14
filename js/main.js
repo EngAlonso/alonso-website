@@ -936,6 +936,58 @@
   }
 
   // ========================================================================
+  // Generic 3D Mouse Tilt for [data-tilt] elements
+  // ========================================================================
+  function initTiltCards() {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    $$('[data-tilt]').forEach((el) => {
+      const stage = el.querySelector('.hero-card-3d-stage, .why-item-3d-stage, .bento-card-3d-stage, .step-3d-stage');
+      if (!stage) return;
+
+      let rafId = null;
+      let targetX = 0;
+      let targetY = 0;
+      let currentX = 0;
+      let currentY = 0;
+      const maxTilt = 6;
+
+      function animate() {
+        currentX += (targetX - currentX) * 0.12;
+        currentY += (targetY - currentY) * 0.12;
+        const rotateX = currentY * -1;
+        const rotateY = currentX;
+        stage.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        rafId = requestAnimationFrame(animate);
+      }
+
+      el.addEventListener('pointermove', (e) => {
+        const rect = el.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+        targetX = ((e.clientX - centerX) / (rect.width / 2)) * maxTilt;
+        targetY = ((e.clientY - centerY) / (rect.height / 2)) * maxTilt;
+      });
+
+      el.addEventListener('pointerleave', () => {
+        targetX = 0;
+        targetY = 0;
+      });
+
+      currentX = 0;
+      currentY = 0;
+      targetX = 0;
+      targetY = 0;
+      animate();
+
+      window.addEventListener('beforeunload', () => {
+        if (rafId) cancelAnimationFrame(rafId);
+      });
+    });
+  }
+
+  // ========================================================================
   // Scroll Progress Bar
   // ========================================================================
   function initScrollProgress() {
@@ -1006,6 +1058,7 @@
     initParallaxHero();
     initHeroGlowTracking();
     initCardSpotlight();
+    initTiltCards();
     initScrollProgress();
 
     // Event listeners for toggles

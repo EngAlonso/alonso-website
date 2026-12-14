@@ -64,6 +64,9 @@
     <!-- Hero -->
     <section id="home" class="hero">
       <div class="hero-glow" id="heroGlow"></div>
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-orb hero-orb-2"></div>
+      <div class="hero-orb hero-orb-3"></div>
       <canvas class="hero-grid" id="heroGrid"></canvas>
       <!-- Hero watermark (logo image from logo/ folder) -->
       <div class="hero-watermark" aria-hidden="true">
@@ -89,21 +92,29 @@
               <span class="stat-value" data-i18n="stats.projects">3</span>
               <span class="stat-label" data-i18n="stats.projectsLabel">نظام يعمل بالفعل</span>
             </div>
+            <div class="stat">
+              <span class="stat-value" data-i18n="stats.clients">12+</span>
+              <span class="stat-label" data-i18n="stats.clientsLabel">عميل راضٍ</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value" data-i18n="stats.years">5</span>
+              <span class="stat-label" data-i18n="stats.yearsLabel">سنة خبرة</span>
+            </div>
           </div>
         </div>
         <div class="hero-visual">
           <div class="hero-card">
-            <div class="hero-card-inner">
-              <div class="hero-card-3d" aria-hidden="true">
+            <div class="hero-card-3d-wrapper" id="heroCard3d" aria-hidden="true">
+              <div class="hero-card-3d-stage">
                 <div class="hero-3d-layer hero-3d-back"></div>
                 <div class="hero-3d-layer hero-3d-mid"></div>
                 <div class="hero-3d-layer hero-3d-front"></div>
-                <div class="hero-3d-light"></div>
+                <div class="hero-3d-glow"></div>
               </div>
-              <div class="hero-card-content">
-                <h3 data-i18n="visual.card.title">نظام مخصص في وقت قياسي</h3>
-                <p data-i18n="visual.card.text">لوحة تحكم سهلة + منطق أعمال دقيق + واجهة عصرية، جميعها تُسلم بسرعة وبدون تعقيد تقني.</p>
-              </div>
+            </div>
+            <div class="hero-card-content">
+              <h3 data-i18n="visual.card.title">نظام مخصص في وقت قياسي</h3>
+              <p data-i18n="visual.card.text">لوحة تحكم سهلة + منطق أعمال دقيق + واجهة عصرية، جميعها تُسلم بسرعة وبدون تعقيد تقني.</p>
             </div>
           </div>
         </div>
@@ -118,20 +129,35 @@
           <p class="section-lead" data-i18n="why.subtitle">لا نبيع قوالب جاهزة مكررة. كل موقع أو نظام نبنيه مصمم حسب سير العمل الفعلي لعميلك.</p>
         </div>
         <div class="why-grid stagger-children">
-          <div class="why-item stagger-item">
+          <div class="why-item stagger-item" data-tilt>
+            <div class="why-item-3d-stage">
+              <div class="why-3d-layer why-3d-back"></div>
+              <div class="why-3d-layer why-3d-mid"></div>
+              <div class="why-3d-layer why-3d-front"></div>
+            </div>
             <div class="why-icon">⚡</div>
             <h3 data-i18n="why.item1.title">سرعة التسليم</h3>
             <p data-i18n="why.item1.text">نبني ما تحتاجه فعلاً — لا أكثر ولا أقل — في وقت قياسي وبدون تباطؤ بيروقراطي.</p>
           </div>
-          <div class="why-item stagger-item">
+          <div class="why-item stagger-item" data-tilt>
+            <div class="why-item-3d-stage">
+              <div class="why-3d-layer why-3d-back"></div>
+              <div class="why-3d-layer why-3d-mid"></div>
+              <div class="why-3d-layer why-3d-front"></div>
+            </div>
             <div class="why-icon">🎯</div>
             <h3 data-i18n="why.item2.title">أنظمة مخصصة 100%</h3>
             <p data-i18n="why.item2.text">لا قوالب جاهزة. كل نظام يُصمم خصيصاً لعملياتك: محاسبة، موظفين، مخزون، فواتير — سحابي أو غير متصل.</p>
           </div>
-          <div class="why-item stagger-item">
+          <div class="why-item stagger-item" data-tilt>
+            <div class="why-item-3d-stage">
+              <div class="why-3d-layer why-3d-back"></div>
+              <div class="why-3d-layer why-3d-mid"></div>
+              <div class="why-3d-layer why-3d-front"></div>
+            </div>
             <div class="why-icon">🛡️</div>
             <h3 data-i18n="why.item3.title">دعم وتطوير مستمر</h3>
-            <p data-i18n="why.item3.text">تملك النظام بعد الإطلاق، ونواصل modifiche وتطويره حسب متطلباتك المتغيرة.</p>
+            <p data-i18n="why.item3.text">تملك النظام بعد الإطلاق، ونواصل تطويره حسب متطلباتك المتغيرة.</p>
           </div>
         </div>
       </div>
@@ -145,8 +171,13 @@
           <p class="section-lead" data-i18n="services.subtitle">من المواقع التعريفية إلى الأنظمة الإدارية والمحاسبية المخصصة، نغطي احتياجات تحولك الرقمي بالكامل.</p>
         </div>
         <div class="bento-grid stagger-children">
-          <article class="bento-card bento-wide stagger-item" data-i18n-card="services.web">
+          <article class="bento-card bento-wide stagger-item" data-i18n-card="services.web" data-tilt>
             <div class="bento-card-inner">
+              <div class="bento-card-3d-stage">
+                <div class="bento-3d-layer bento-3d-back"></div>
+                <div class="bento-3d-layer bento-3d-mid"></div>
+                <div class="bento-3d-layer bento-3d-front"></div>
+              </div>
               <div class="bento-icon" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
               </div>
@@ -155,8 +186,13 @@
               <a href="#contact" class="bento-link" data-i18n="services.web.link">اطلب موقعك الآن <span class="arrow">→</span></a>
             </div>
           </article>
-          <article class="bento-card bento-square stagger-item" data-i18n-card="services.systems">
+          <article class="bento-card bento-square stagger-item" data-i18n-card="services.systems" data-tilt>
             <div class="bento-card-inner">
+              <div class="bento-card-3d-stage">
+                <div class="bento-3d-layer bento-3d-back"></div>
+                <div class="bento-3d-layer bento-3d-mid"></div>
+                <div class="bento-3d-layer bento-3d-front"></div>
+              </div>
               <div class="bento-icon" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-0.9a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1h-2a2 2 0 0 1-2-2 2 2 0 0 1 2-2h2a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33h2a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v0.9a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1h2a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-2a1.65 1.65 0 0 0-1.51 1z"></path></svg>
               </div>
@@ -165,8 +201,13 @@
               <a href="#contact" class="bento-link" data-i18n="services.systems.link">اطلب نظامك الآن <span class="arrow">→</span></a>
             </div>
           </article>
-          <article class="bento-card bento-wide stagger-item" data-i18n-card="services.hybrid">
+          <article class="bento-card bento-wide stagger-item" data-i18n-card="services.hybrid" data-tilt>
             <div class="bento-card-inner">
+              <div class="bento-card-3d-stage">
+                <div class="bento-3d-layer bento-3d-back"></div>
+                <div class="bento-3d-layer bento-3d-mid"></div>
+                <div class="bento-3d-layer bento-3d-front"></div>
+              </div>
               <div class="bento-icon" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 0 0 9 4c0-1.11-.24-2.16-.64-3.11l-1.26-.63A2 2 0 0 0 5 0c-1.11 0-2.09.4-2.82 1.12l-1.44 1.42A4 4 0 0 0 2 9.88l-.11.53a8 8 0 0 0 5.82 8.03l.43.21a4 4 0 0 0 2.78.84 9 9 0 0 0 6-1c1.02 0 1.94-.22 2.78-.64L21 17a2 2 0 0 0 2-2v-3a8 8 0 0 0-5-8z"></path></svg>
               </div>
@@ -201,25 +242,33 @@
           <p class="section-lead" data-i18n="how.subtitle">أربع خطوات فقط بينك وبين نظامك الرقمي الجديد.</p>
         </div>
         <div class="steps-grid stagger-children">
-          <div class="step stagger-item">
-            <span class="step-num">01</span>
-            <h3 class="step-title" data-i18n="how.step1.title">نحكي عن مشكلتك</h3>
-            <p class="step-text" data-i18n="how.step1.text">تحدثنا عن الفوضى التي تواجهها في مشروعك، وسنحدد الحل المناسب معًا.</p>
+          <div class="step stagger-item" data-tilt>
+            <div class="step-3d-stage">
+              <span class="step-num">01</span>
+              <h3 class="step-title" data-i18n="how.step1.title">نحكي عن مشكلتك</h3>
+              <p class="step-text" data-i18n="how.step1.text">تحدثنا عن الفوضى التي تواجهها في مشروعك، وسنحدد الحل المناسب معًا.</p>
+            </div>
           </div>
-          <div class="step stagger-item">
-            <span class="step-num">02</span>
-            <h3 class="step-title" data-i18n="how.step2.title">نقترح لك النظام</h3>
-            <p class="step-text" data-i18n="how.step2.text">نحدد نطاق العمل، المدة الزمنية، والتكلفة بدقة قبل بدء أي تطوير.</p>
+          <div class="step stagger-item" data-tilt>
+            <div class="step-3d-stage">
+              <span class="step-num">02</span>
+              <h3 class="step-title" data-i18n="how.step2.title">نقترح لك النظام</h3>
+              <p class="step-text" data-i18n="how.step2.text">نحدد نطاق العمل، المدة الزمنية، والتكلفة بدقة قبل بدء أي تطوير.</p>
+            </div>
           </div>
-          <div class="step stagger-item">
-            <span class="step-num">03</span>
-            <h3 class="step-title" data-i18n="how.step3.title">نبنيه ونطلقه معًا</h3>
-            <p class="step-text" data-i18n="how.step3.text">نطور النظام بواجهة عصرية ولوحة تحكم سهلة، ثم ننشره لك لتبدأ باستخدامه.</p>
+          <div class="step stagger-item" data-tilt>
+            <div class="step-3d-stage">
+              <span class="step-num">03</span>
+              <h3 class="step-title" data-i18n="how.step3.title">نبنيه ونطلقه معًا</h3>
+              <p class="step-text" data-i18n="how.step3.text">نطور النظام بواجهة عصرية ولوحة تحكم سهلة، ثم ننشره لك لتبدأ باستخدامه.</p>
+            </div>
           </div>
-          <div class="step stagger-item">
-            <span class="step-num">04</span>
-            <h3 class="step-title" data-i18n="how.step4.title">تملكه وندعمك</h3>
-            <p class="step-text" data-i18n="how.step4.text">النظام ملكك تمامًا، ونواصل تطويره ودعمه حسب متطلباتك المتغيرة.</p>
+          <div class="step stagger-item" data-tilt>
+            <div class="step-3d-stage">
+              <span class="step-num">04</span>
+              <h3 class="step-title" data-i18n="how.step4.title">تملكه وندعمك</h3>
+              <p class="step-text" data-i18n="how.step4.text">النظام ملكك تمامًا، ونواصل تطويره ودعمه حسب متطلباتك المتغيرة.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -229,6 +278,11 @@
     <section id="contact" class="contact">
       <div class="container">
         <div class="contact-wrapper">
+          <div class="contact-3d-stage">
+            <div class="contact-3d-layer"></div>
+            <div class="contact-3d-orb" style="top: -60px; left: -80px; animation-delay: 0s;"></div>
+            <div class="contact-3d-orb" style="bottom: -40px; right: -100px; animation-delay: -2s;"></div>
+          </div>
           <div class="contact-info">
             <h2 class="contact-title" data-i18n="contact.title">مستعد للبدء؟</h2>
             <p class="contact-lead" data-i18n="contact.subtitle">حدثني عن مشروعك وسأرد عليك في أقرب وقت.</p>
@@ -268,6 +322,9 @@
     <!-- Footer watermark (logo image from logo/ folder) — same as hero watermark -->
     <div class="footer-watermark" aria-hidden="true">
       <img src="logo/image_2c76b1d0.jpg" alt="" class="footer-watermark-img">
+    </div>
+    <div class="footer-3d-stage">
+      <div class="footer-3d-layer"></div>
     </div>
     <div class="container footer-inner">
       <!-- Column 1: Identity -->
