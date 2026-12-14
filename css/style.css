@@ -9,11 +9,11 @@
 
 :root {
   /* Colors — Vibrant cyber palette */
-  --canvas: #0A0D11;
+  --canvas: #07090C;
   --canvas-invert: #F2F2ED;
-  --surface: #131820;
-  --surface-hover: #1B202A;
-  --border: #242B36;
+  --surface: #0E1218;
+  --surface-hover: #141A21;
+  --border: #1A212B;
   --border-focus: #00F2FF;
   --accent: #00F2FF;
   --accent-hover: #00D9E8;
@@ -27,7 +27,7 @@
 
   /* Gradient accents */
   --grad-accent: linear-gradient(135deg, #00F2FF 0%, #7000FF 50%, #FF006E 100%);
-  --grad-surface: linear-gradient(180deg, #131820 0%, #0F131A 100%);
+  --grad-surface: linear-gradient(180deg, #0E1218 0%, #0B0F14 100%);
   --grad-text: linear-gradient(135deg, #F2F2ED 0%, #00F2FF 40%, #FF006E 100%);
 
   --text: #F2F2ED;
@@ -39,7 +39,7 @@
   --shadow-glow-2: 0 0 40px rgba(255, 0, 110, 0.12);
 
   /* Glassmorphism */
-  --glass-bg: rgba(19, 24, 32, 0.65);
+  --glass-bg: rgba(14, 18, 24, 0.65);
   --glass-border: rgba(0, 242, 255, 0.12);
   --glass-highlight: rgba(255, 255, 255, 0.04);
 
@@ -86,11 +86,11 @@
 
 /* Light mode overrides — vibrant */
 [data-theme="light"] {
-  --canvas: #F7F7F4;
+  --canvas: #EAEAE5;
   --canvas-invert: #0A0D11;
-  --surface: #FFFFFF;
-  --surface-hover: #F2F2ED;
-  --border: #E5E4DF;
+  --surface: #F3F3EE;
+  --surface-hover: #E2E2DB;
+  --border: #D8D8D0;
   --border-focus: #00F2FF;
   --accent: #00F2FF;
   --accent-hover: #00D9E8;
@@ -100,7 +100,7 @@
   --accent-2-hover: #E6005E;
   --accent-2-glow: rgba(255, 0, 110, 0.25);
   --grad-accent: linear-gradient(135deg, #00F2FF 0%, #7000FF 50%, #FF006E 100%);
-  --grad-surface: linear-gradient(180deg, #FFFFFF 0%, #F2F2ED 100%);
+  --grad-surface: linear-gradient(180deg, #F3F3EE 0%, #EAEAE5 100%);
   --grad-text: linear-gradient(135deg, #0A0D11 0%, #00F2FF 40%, #FF006E 100%);
   --text: #0A0D11;
   --text-muted: #5C5F64;
@@ -109,7 +109,7 @@
   --shadow-lg: 0 20px 40px rgba(0,0,0,0.15);
   --shadow-glow: 0 0 40px rgba(0, 242, 255, 0.12);
   --shadow-glow-2: 0 0 40px rgba(255, 0, 110, 0.1);
-  --glass-bg: rgba(255, 255, 255, 0.75);
+  --glass-bg: rgba(243, 243, 238, 0.75);
   --glass-border: rgba(0, 242, 255, 0.18);
   --glass-highlight: rgba(0, 0, 0, 0.03);
 }
@@ -226,7 +226,7 @@ button {
   background: var(--glass-bg);
   backdrop-filter: blur(16px) saturate(160%);
   -webkit-backdrop-filter: blur(16px) saturate(160%);
-  border-bottom: 1px solid var(--glass-border);
+  border-bottom: 1px solid transparent;
   transition: box-shadow var(--transition-slow), background var(--transition-slow), border-color var(--transition-slow);
 }
 
@@ -807,7 +807,7 @@ button {
   display: flex;
   gap: var(--space-5);
   padding-top: var(--space-3);
-  border-top: 1px solid var(--border);
+  border-top: 1px solid transparent;
 }
 
 .stat {
@@ -1086,7 +1086,7 @@ button {
 /* ============ Why ALONSO ============ */
 .why {
   padding: var(--space-8) 0;
-  background: var(--surface);
+  background: transparent;
   position: relative;
 }
 
@@ -1382,7 +1382,7 @@ button {
 /* ============ Projects ============ */
 .projects {
   padding: var(--space-8) 0;
-  background: var(--surface);
+  background: transparent;
   position: relative;
 }
 
@@ -1855,9 +1855,9 @@ button {
 
 /* ============ Utilities / animations ============ */
 .footer {
-  border-top: 1px solid var(--border);
+  border-top: 1px solid transparent;
   padding: 12px 0 8px 0;
-  background: var(--surface);
+  background: transparent;
   position: relative;
   overflow: hidden;
   opacity: 1;
@@ -2063,7 +2063,7 @@ button {
   width: 100%;
   margin-top: var(--space-2);
   padding-top: 8px;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid transparent;
   opacity: 1;
 }
 
@@ -2267,7 +2267,7 @@ button {
     left: 0;
     width: 100%;
     background: var(--canvas);
-    border-top: 1px solid var(--border);
+    border-top: 1px solid transparent;
     flex-direction: column;
     padding: var(--space-4);
     gap: 0;
@@ -2296,7 +2296,7 @@ button {
   .nav-link {
     display: block;
     padding: 14px 0;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid transparent;
     font-size: 1rem;
   }
 
