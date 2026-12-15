@@ -562,9 +562,6 @@
             const items = container.querySelectorAll('.stagger-item, .why-item, .bento-card, .project-card, .step');
 
             items.forEach((item, index) => {
-              const delay = Math.min(index * 0.04, 0.28);
-              item.style.transitionDelay = `${delay}s`;
-              item.offsetHeight; // force reflow
               item.classList.add('revealed');
             });
 
@@ -574,8 +571,8 @@
         });
       },
       {
-        threshold: 0.05,
-        rootMargin: '0px 0px -20px 0px',
+        threshold: 0.01,
+        rootMargin: '0px 0px 150px 0px',
       }
     );
 
@@ -591,8 +588,8 @@
         });
       },
       {
-        threshold: 0.05,
-        rootMargin: '0px 0px -20px 0px',
+        threshold: 0.01,
+        rootMargin: '0px 0px 150px 0px',
       }
     );
 
@@ -610,8 +607,15 @@
       }
     });
 
-    // Add initial hidden state via CSS classes (handled by CSS .reveal { opacity: 0; transform: translateY(20px); })
+    // Add initial hidden state via CSS classes (handled by CSS .reveal { opacity: 0.25; transform: translateY(8px); })
     // The .revealed class triggers the transition to opacity: 1, transform: none
+
+    // Safety fallback: never leave a section ghosted — reveal everything
+    // after 1.5s regardless of observer state (fast checked-out scrolling).
+    setTimeout(() => {
+      revealElements.forEach((el) => el.classList.add('revealed'));
+      $$('.stagger-children').forEach((el) => el.classList.add('revealed'));
+    }, 1500);
   }
 
   // ========================================================================
@@ -703,7 +707,11 @@
 
     const heroVisual = $('.hero-visual');
     const heroLogo = $('.hero-logo-3d');
-    if (!heroVisual || !heroLogo) return;
+    const heroSection = document.getElementById('home');
+    if (!heroVisual || !heroLogo || !heroSection) return;
+
+    // Cache hero height once (avoids layout read per scroll frame)
+    const heroHeight = heroSection.offsetHeight;
 
     let ticking = false;
     window.addEventListener('scroll', () => {
@@ -711,7 +719,6 @@
       ticking = true;
       requestAnimationFrame(() => {
         const sc = window.scrollY;
-        const heroHeight = document.getElementById('home')?.offsetHeight || 0;
         if (sc < heroHeight) {
           const progress = sc / heroHeight;
           // Subtle parallax: logo drifts slower than scroll (outer wrapper
