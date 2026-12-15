@@ -197,6 +197,13 @@ button {
   border: 0;
 }
 
+/* Guard against horizontal overflow from fixed/absolute decorations
+   (e.g. the off-canvas mobile nav translated 100% off-screen) */
+html,
+body {
+  overflow-x: clip;
+}
+
 /* ============ Container ============ */
 .container {
   max-width: var(--container-max);
@@ -2274,7 +2281,8 @@ button {
     padding: var(--space-4);
     gap: 0;
     transform: translateX(100%);
-    transition: transform 300ms ease;
+    visibility: hidden;
+    transition: transform 300ms ease, visibility 0s linear 300ms;
     z-index: 90;
   }
 
@@ -2288,6 +2296,8 @@ button {
 
   .nav.nav-open {
     transform: translateX(0);
+    visibility: visible;
+    transition: transform 300ms ease;
   }
 
   .nav-list {
