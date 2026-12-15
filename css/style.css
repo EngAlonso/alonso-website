@@ -272,13 +272,14 @@ body {
   direction: ltr;
 }
 
-/* Never let the Arabic RTL context flip the geometric A mark or the code slash */
+/* Never let the Arabic RTL context flip the geometric A mark or the code slash.
+   NOTE: .hero-logo-img is deliberately NOT guarded here — the hero mark is
+   supposed to spin continuously via the rotateY keyframes, and
+   `transform: none !important` would stop that animation in Arabic. */
 [dir="rtl"] .logo-mark,
 [dir="rtl"] .footer-logo-mark,
-[dir="rtl"] .hero-logo-img,
 [data-theme="dark"][dir="rtl"] .logo-mark,
-[data-theme="dark"][dir="rtl"] .footer-logo-mark,
-[data-theme="dark"][dir="rtl"] .hero-logo-img {
+[data-theme="dark"][dir="rtl"] .footer-logo-mark {
   transform: none !important;
   scale: 1 !important;
   direction: ltr !important;
@@ -291,7 +292,7 @@ body {
   max-width: 44px;
   object-fit: contain;
   flex-shrink: 0;
-  transform: none;
+  transform: none !important;
   scale: 1;
   direction: ltr;
 }
@@ -305,31 +306,34 @@ body {
   unicode-bidi: isolate;
 }
 
-/* Site name derived from logo colors: cyan -> violet -> pink */
+/* Two-tone brand wordmark: ALON in crisp white, SO in vibrant emerald.
+   Used in the header, the hero title, and the footer. */
 .logo-text-alo,
 .logo-text-nso {
-  background: var(--grad-accent);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  background-size: 200% 100%;
-  background-position: left center;
   letter-spacing: -1px;
-  transition: background-position 200ms ease-out;
+}
+
+.logo-text-alo {
+  color: #F4F6F5;
 }
 
 .logo-text-nso {
+  color: #2ECC8A;
   letter-spacing: -0.5px;
+}
+
+/* Light theme: keep the two-tone readable on the light canvas */
+[data-theme="light"] .logo-text-alo {
+  color: var(--text);
+}
+
+[data-theme="light"] .logo-text-nso {
+  color: #1E9E5A;
 }
 
 .logo {
   filter: drop-shadow(0 0 12px rgba(76, 175, 80, 0.35)) drop-shadow(0 0 24px rgba(46, 125, 50, 0.15));
   transition: filter var(--transition), transform var(--transition);
-}
-
-.logo:hover .logo-text-alo,
-.logo:hover .logo-text-nso {
-  background-position: right center;
 }
 
 .logo:hover::after {
@@ -466,6 +470,13 @@ body {
 }
 
 .mobile-menu {
+  display: none;
+}
+
+/* Desktop cleanup: .btn/.btn-icon also set display at equal specificity
+   (0,1,0) and come later in the file, so they would win over the rule
+   above. This higher-specificity rule actually hides the button. */
+.header-pill .mobile-menu {
   display: none;
 }
 
@@ -800,18 +811,13 @@ body {
   line-height: 1.05;
   letter-spacing: -2px;
   margin-bottom: var(--space-3);
-  background: var(--grad-text);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  background-size: 250% 250%;
-  animation: gradient-shift 8s ease-in-out infinite;
   filter: drop-shadow(0 2px 24px rgba(76, 175, 80, 0.2));
 }
 
-@keyframes gradient-shift {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
+/* Two-tone ALON/SO spans inside the hero title keep the heading's tracking */
+.hero-title .logo-text-alo,
+.hero-title .logo-text-nso {
+  letter-spacing: -2px;
 }
 
 /* Hero title accent line */
@@ -910,6 +916,8 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  perspective: 1000px;
+  transform-style: preserve-3d;
 }
 
 /* Soft emerald backlight behind the card (inherits the "glow" pulse) */
@@ -930,77 +938,26 @@ body {
   to { opacity: 1; }
 }
 
-/* Glassmorphic card — the JS writes transform: perspective(900px) rotateX/rotateY
-   on this element (lerped rAF); the wrapper owns the scroll-parallax translateY */
-.hero-logo-card {
-  position: relative;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 40px 28px;
-  border-radius: 24px;
-  background:
-    linear-gradient(150deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.03) 55%, rgba(46, 204, 138, 0.05) 100%);
-  border: 1px solid rgba(46, 204, 138, 0.38);
-  box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.45),
-    0 0 42px rgba(46, 204, 138, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  transform-style: preserve-3d;
-  will-change: transform;
-  overflow: hidden;
-}
-
-/* Tilt-tracking sheen (static gradient repositioned via CSS vars by JS) */
-.hero-logo-card-shine {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(320px circle at var(--hero-shine-x, 50%) var(--hero-shine-y, 35%), rgba(255, 255, 255, 0.12), transparent 65%);
-  pointer-events: none;
-}
-
-/* Original logo image — sharp, centered, undistorted (no crop) */
+/* Freestanding spinning hero mark — floats over the emerald ambient glow.
+   .hero-logo-3d (above) holds perspective: 1000px so rotateY reads in 3D space. */
 .hero-logo-img {
   max-width: 240px;
   width: 100%;
   height: auto;
   object-fit: contain;
   display: block;
-  filter: drop-shadow(0 12px 28px rgba(46, 204, 138, 0.35));
-  transform: translateZ(36px);
+  filter: drop-shadow(0 16px 32px rgba(46, 204, 138, 0.4));
+  backface-visibility: visible;
+  /* explicit width/height so the spin stays stable in both languages */
 }
 
-/* Ground shadow beneath the floating card */
-.hero-logo-shadow {
-  width: 70%;
-  height: 26px;
-  margin-top: 22px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(46, 204, 138, 0.14) 0%, rgba(0, 0, 0, 0.45) 55%, transparent 75%);
-  filter: blur(6px);
-  pointer-events: none;
+.hero-logo-spin {
+  animation: hero-logo-spin 10s linear infinite;
 }
 
-@keyframes hero-logo-shadow-pulse {
-  from { opacity: 0.7; }
-  to { opacity: 1; }
-}
-
-.hero-logo-caption {
-  margin-top: 10px;
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  font-family: var(--font-en);
-  font-weight: 700;
-  letter-spacing: 6px;
-  font-size: 0.95rem;
-  color: var(--accent);
-  text-transform: uppercase;
-  direction: ltr;
+@keyframes hero-logo-spin {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
 }
 
 /* Hero entrance animations - refined */
@@ -1024,10 +981,8 @@ body {
   .hero-badge::before,
   .live-pulse::before,
   .hero-title,
-  .hero-logo-3d-cube,
   .hero-logo-glow,
-  .hero-logo-reflection,
-  .hero-logo-shadow,
+  .hero-logo-spin,
   .hero-content,
   .hero-visual {
     animation: none !important;
@@ -1914,7 +1869,7 @@ body {
   max-width: 44px;
   object-fit: contain;
   flex-shrink: 0;
-  transform: none;
+  transform: none !important;
   scale: 1;
   direction: ltr;
 }
@@ -1926,14 +1881,6 @@ body {
   line-height: 1;
   direction: ltr;
   unicode-bidi: isolate;
-}
-
-.footer-logo-text .logo-text-alo,
-.footer-logo-text .logo-text-nso {
-  background: var(--grad-accent);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
 }
 
 .footer-identity-text {
@@ -2191,7 +2138,7 @@ body {
   .hero-badge::before,
   .live-pulse::before,
   .hero-logo-glow,
-  .hero-logo-shadow {
+  .hero-logo-spin {
     animation: none !important;
     transition: none !important;
   }
@@ -2218,10 +2165,6 @@ body {
 
   .hero-logo-3d {
     width: min(100%, 300px);
-  }
-
-  .hero-logo-card {
-    padding: 32px 20px;
   }
 
   .hero-logo-img {
@@ -2303,8 +2246,54 @@ body {
     color: var(--text);
   }
 
-  .mobile-menu {
+  /* Mobile menu toggle: visible button (beats the pill's border:none rule) */
+  .header-pill .mobile-menu {
     display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    background: var(--surface-hover);
+    color: var(--text);
+  }
+
+  /* Visible hamburger icon: three clean bars */
+  .hamburger {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    margin: 0 auto;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+    transition: background 200ms ease;
+  }
+  .hamburger::before,
+  .hamburger::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+    transition: transform 200ms ease, opacity 200ms ease;
+  }
+  .hamburger::before { top: -6px; }
+  .hamburger::after { top: 6px; }
+
+  /* Open state: morph to an X (aria-expanded is on #mobileMenu, the button that
+     contains .hamburger — NOT on #nav, so .nav.nav-open never matches it) */
+  #mobileMenu[aria-expanded="true"] .hamburger {
+    background: transparent;
+  }
+  #mobileMenu[aria-expanded="true"] .hamburger::before {
+    transform: rotate(45deg) translate(4px, 4px);
+  }
+  #mobileMenu[aria-expanded="true"] .hamburger::after {
+    transform: rotate(-45deg) translate(4px, -4px);
   }
 
   .projects-grid {

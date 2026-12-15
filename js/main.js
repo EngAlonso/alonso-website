@@ -32,7 +32,6 @@
       'hero.cta.secondary': 'شاهد أعمالنا',
       'stats.projects': '3',
       'stats.projectsLabel': 'نظام يعمل بالفعل',
-      'hero.logo.caption': 'ALONSO </>',
       'why.title': 'لماذا ALONSO',
       'why.subtitle': 'لا نبيع قوالب جاهزة مكررة. كل موقع أو نظام نبنيه مصمم حسب سير العمل الفعلي لعميلك.',
       'why.item1.title': 'سرعة التسليم',
@@ -125,7 +124,6 @@
       'hero.cta.secondary': 'View our work',
       'stats.projects': '3',
       'stats.projectsLabel': 'systems live today',
-      'hero.logo.caption': 'ALONSO </>',
       'why.title': 'Why ALONSO',
       'why.subtitle': 'We do not sell cookie-cutter templates. Every site and system we build is designed around your actual workflow.',
       'why.item1.title': 'Fast delivery',
@@ -730,77 +728,6 @@
     }, { passive: true });
   }
 
-  // ========================================================================
-  // Hero Logo Card Tilt (GPU transform, lerped rAF; targets the inner card
-  // because the outer wrapper owns the scroll-parallax translateY)
-  // ========================================================================
-  function initHeroCardTilt() {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
-
-    const card = $('#heroLogoCard');
-    const heroVisual = $('.hero-visual');
-    if (!card || !heroVisual) return;
-
-    const MAX_TILT = 10;
-    let rafId = null;
-    let targetX = 0, targetY = 0;   // rotateX / rotateY targets
-    let currentX = 0, currentY = 0; // lerped values
-    let shineX = 50, shineY = 35;   // --hero-shine-x / -y (%)
-
-    function apply() {
-      card.style.transform = `perspective(900px) rotateX(${currentX.toFixed(3)}deg) rotateY(${currentY.toFixed(3)}deg)`;
-      card.style.setProperty('--hero-shine-x', `${shineX.toFixed(2)}%`);
-      card.style.setProperty('--hero-shine-y', `${shineY.toFixed(2)}%`);
-    }
-
-    function loop() {
-      currentX += (targetX - currentX) * 0.12;
-      currentY += (targetY - currentY) * 0.12;
-      const settled =
-        Math.abs(targetX - currentX) < 0.01 && Math.abs(targetY - currentY) < 0.01;
-      if (settled) {
-        currentX = targetX;
-        currentY = targetY;
-        apply();
-        rafId = null;
-        return;
-      }
-      apply();
-      rafId = requestAnimationFrame(loop);
-    }
-
-    function kick() {
-      if (rafId === null) rafId = requestAnimationFrame(loop);
-    }
-
-    heroVisual.addEventListener('pointermove', (event) => {
-      const rect = card.getBoundingClientRect();
-      if (rect.width === 0 || rect.height === 0) return;
-      const px = (event.clientX - rect.left) / rect.width;  // 0..1
-      const py = (event.clientY - rect.top) / rect.height;  // 0..1
-      targetY = (px - 0.5) * 2 * MAX_TILT;
-      targetX = -(py - 0.5) * 2 * MAX_TILT;
-      shineX = px * 100;
-      shineY = py * 100;
-      kick();
-    }, { passive: true });
-
-    heroVisual.addEventListener('pointerleave', () => {
-      targetX = 0;
-      targetY = 0;
-      shineX = 50;
-      shineY = 35;
-      kick();
-    }, { passive: true });
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden && rafId !== null) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
-      }
-    });
-  }
 
   // ========================================================================
   // Hero Glow Mouse Tracking
@@ -1087,7 +1014,6 @@
     initRevealAnimations();
     initHoverInteractions();
     initParallaxHero();
-    initHeroCardTilt();
     initHeroGlowTracking();
     initCardSpotlight();
     initTiltCards();
