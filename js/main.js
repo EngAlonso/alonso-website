@@ -32,8 +32,7 @@
       'hero.cta.secondary': 'شاهد أعمالنا',
       'stats.projects': '3',
       'stats.projectsLabel': 'نظام يعمل بالفعل',
-      'visual.card.title': 'نظام مخصص في وقت قياسي',
-      'visual.card.text': 'لوحة تحكم سهلة + منطق أعمال دقيق + واجهة عصرية، جميعها تُسلم بسرعة وبدون تعقيد تقني.',
+      'hero.logo.caption': 'ALONSO </>',
       'why.title': 'لماذا ALONSO',
       'why.subtitle': 'لا نبيع قوالب جاهزة مكررة. كل موقع أو نظام نبنيه مصمم حسب سير العمل الفعلي لعميلك.',
       'why.item1.title': 'سرعة التسليم',
@@ -126,8 +125,7 @@
       'hero.cta.secondary': 'View our work',
       'stats.projects': '3',
       'stats.projectsLabel': 'systems live today',
-      'visual.card.title': 'A custom system, delivered fast',
-      'visual.card.text': 'Easy control panel + precise business logic + modern interface, delivered quickly without technical complexity.',
+      'hero.logo.caption': 'ALONSO </>',
       'why.title': 'Why ALONSO',
       'why.subtitle': 'We do not sell cookie-cutter templates. Every site and system we build is designed around your actual workflow.',
       'why.item1.title': 'Fast delivery',
@@ -665,118 +663,6 @@
       });
     });
 
-    // Hero card glow pulse + 3D tilt effect
-    const heroGlow = $('.hero-card-glow');
-    const heroCard = $('.hero-card');
-    if (heroGlow) {
-      let pulse = true;
-      const pulseGlow = () => {
-        if (!pulse) return;
-        heroGlow.style.opacity = heroGlow.style.opacity === '0.5' ? '1' : '0.5';
-        requestAnimationFrame(pulseGlow);
-      };
-      // Start subtle pulse
-      heroGlow.style.transition = 'opacity 3s ease-in-out';
-      pulseGlow();
-
-      // Stop on hover (let CSS handle hover state)
-      if (heroCard) {
-        heroCard.addEventListener('mouseenter', () => { pulse = false; heroGlow.style.opacity = '1'; });
-        heroCard.addEventListener('mouseleave', () => { pulse = true; pulseGlow(); });
-      }
-    }
-
-    // Hero card 3D tilt effect (subtle, lightweight)
-    if (heroCard) {
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!prefersReducedMotion) {
-        let rafId = null;
-        let targetX = 0;
-        let targetY = 0;
-        let currentX = 0;
-        let currentY = 0;
-
-        function animateTilt() {
-          // Smooth lerp for 60fps feel
-          currentX += (targetX - currentX) * 0.15;
-          currentY += (targetY - currentY) * 0.15;
-
-          // Clamp to very subtle angles (max 3-4 degrees)
-          const tiltX = Math.max(-4, Math.min(4, currentY));
-          const tiltY = Math.max(-4, Math.min(4, currentX));
-
-          heroCard.style.transform = `perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateZ(0)`;
-
-          rafId = requestAnimationFrame(animateTilt);
-        }
-
-        heroCard.addEventListener('pointermove', (e) => {
-          const rect = heroCard.getBoundingClientRect();
-          const centerX = rect.left + rect.width / 2;
-          const centerY = rect.top + rect.height / 2;
-          // Map mouse position to -4..4 degree range
-          targetX = ((e.clientX - centerX) / (rect.width / 2)) * 4;
-          targetY = -((e.clientY - centerY) / (rect.height / 2)) * 4; // Invert Y
-        });
-
-        heroCard.addEventListener('pointerleave', () => {
-          targetX = 0;
-          targetY = 0;
-        });
-
-        // Initialize at center
-        currentX = 0;
-        currentY = 0;
-        targetX = 0;
-        targetY = 0;
-
-        // Start animation loop
-        animateTilt();
-
-        // Cleanup on page unload
-        window.addEventListener('beforeunload', () => {
-          if (rafId) cancelAnimationFrame(rafId);
-        });
-      }
-    }
-
-    // Hero card 3D light: move emerald glow with mouse inside the card
-    const heroCardForLight = $('.hero-card');
-    const hero3dLight = heroCardForLight ? $('.hero-3d-light', heroCardForLight) : null;
-    if (heroCardForLight && hero3dLight && !prefersReducedMotion) {
-      let rafIdLight = null;
-      let targetLx = 0;
-      let targetLy = 0;
-      let currentLx = 0;
-      let currentLy = 0;
-
-      function animateLight() {
-        currentLx += (targetLx - currentLx) * 0.1;
-        currentLy += (targetLy - currentLy) * 0.1;
-        hero3dLight.style.transform = `translate(${currentLx}px, ${currentLy}px)`;
-        rafIdLight = requestAnimationFrame(animateLight);
-      }
-
-      heroCardForLight.addEventListener('pointermove', (e) => {
-        const rect = heroCardForLight.getBoundingClientRect();
-        const centerX = rect.left + rect.width / 2;
-        const centerY = rect.top + rect.height / 2;
-        targetLx = e.clientX - centerX;
-        targetLy = e.clientY - centerY;
-      });
-
-      heroCardForLight.addEventListener('pointerleave', () => {
-        targetLx = 0;
-        targetLy = 0;
-      });
-
-      animateLight();
-
-      window.addEventListener('beforeunload', () => {
-        if (rafIdLight) cancelAnimationFrame(rafIdLight);
-      });
-    }
-
     // Stat counters: animate on hover
     $$('.stat-value').forEach((stat) => {
       stat.addEventListener('mouseenter', () => {
@@ -809,8 +695,8 @@
     if (prefersReducedMotion) return;
 
     const heroVisual = $('.hero-visual');
-    const heroCard = $('.hero-card');
-    if (!heroVisual || !heroCard) return;
+    const heroLogo = $('.hero-logo-3d');
+    if (!heroVisual || !heroLogo) return;
 
     let ticking = false;
     window.addEventListener('scroll', () => {
@@ -821,13 +707,9 @@
         const heroHeight = document.getElementById('home')?.offsetHeight || 0;
         if (sc < heroHeight) {
           const progress = sc / heroHeight;
-          // Subtle parallax: card moves slower than scroll
-          heroCard.style.transform = `translateY(${progress * 30}px)`;
-          // Glow moves opposite direction
-          const glow = $('.hero-card-glow');
-          if (glow) {
-            glow.style.transform = `translate(${progress * -20}px, ${progress * 15}px)`;
-          }
+          // Subtle parallax: logo drifts slower than scroll (outer wrapper
+          // only — the continuous rotateY spin lives on the inner cube)
+          heroLogo.style.transform = `translateY(${progress * 30}px)`;
         }
         ticking = false;
       });
@@ -943,7 +825,7 @@
     if (prefersReducedMotion) return;
 
     $$('[data-tilt]').forEach((el) => {
-      const stage = el.querySelector('.hero-card-3d-stage, .why-item-3d-stage, .bento-card-3d-stage, .step-3d-stage');
+      const stage = el.querySelector('.why-item-3d-stage, .bento-card-3d-stage, .step-3d-stage');
       if (!stage) return;
 
       let rafId = null;

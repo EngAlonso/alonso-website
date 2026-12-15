@@ -103,19 +103,112 @@
           </div>
         </div>
         <div class="hero-visual">
-          <div class="hero-card">
-            <div class="hero-card-3d-wrapper" id="heroCard3d" aria-hidden="true">
-              <div class="hero-card-3d-stage">
-                <div class="hero-3d-layer hero-3d-back"></div>
-                <div class="hero-3d-layer hero-3d-mid"></div>
-                <div class="hero-3d-layer hero-3d-front"></div>
-                <div class="hero-3d-glow"></div>
-              </div>
+          <div class="hero-logo-3d">
+            <div class="hero-logo-glow" aria-hidden="true"></div>
+            <div class="hero-logo-3d-cube" aria-hidden="true">
+              <svg class="hero-logo-face hero-logo-face-back" viewBox="0 0 320 320" focusable="false">
+                <g fill="#0b5f4d">
+                  <polygon points="160,28 236,196 204,196 188,156 150,156 134,196 84,196" />
+                  <polygon points="108,218 236,166 236,196 154,238 84,238" />
+                </g>
+                <g fill="#d9fff2" stroke="#d9fff2" stroke-width="9" stroke-linecap="square" stroke-linejoin="miter">
+                  <polyline points="128,258 112,274 128,290" fill="none" />
+                  <line x1="168" y1="250" x2="152" y2="298" />
+                  <polyline points="192,258 208,274 192,290" fill="none" />
+                </g>
+              </svg>
+              <svg class="hero-logo-face hero-logo-face-mid" viewBox="0 0 320 320" focusable="false">
+                <g fill="#177a63">
+                  <polygon points="160,28 236,196 204,196 188,156 150,156 134,196 84,196" />
+                  <polygon points="108,218 236,166 236,196 154,238 84,238" />
+                </g>
+                <g fill="#effef7" stroke="#effef7" stroke-width="9" stroke-linecap="square" stroke-linejoin="miter">
+                  <polyline points="128,258 112,274 128,290" fill="none" />
+                  <line x1="168" y1="250" x2="152" y2="298" />
+                  <polyline points="192,258 208,274 192,290" fill="none" />
+                </g>
+              </svg>
+              <svg class="hero-logo-face hero-logo-face-front" viewBox="0 0 320 320" focusable="false">
+                <defs>
+                  <linearGradient id="heroLogoGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#00e5ff" />
+                    <stop offset="42%" stop-color="#22c58b" />
+                    <stop offset="100%" stop-color="#7c4dff" />
+                  </linearGradient>
+                  <linearGradient id="heroLogoSheen" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55" />
+                    <stop offset="45%" stop-color="#ffffff" stop-opacity="0.05" />
+                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0.25" />
+                  </linearGradient>
+                </defs>
+                <g fill="url(#heroLogoGrad)">
+                  <polygon points="160,28 236,196 204,196 188,156 150,156 134,196 84,196" />
+                  <polygon points="108,218 236,166 236,196 154,238 84,238" />
+                </g>
+                <g fill="url(#heroLogoSheen)">
+                  <polygon points="160,28 190,94 156,150 134,196 84,196" />
+                  <polygon points="204,196 236,196 236,166 188,156" opacity="0.65" />
+                </g>
+                <g fill="#f4fff9" stroke="#f4fff9" stroke-width="9" stroke-linecap="square" stroke-linejoin="miter">
+                  <polyline points="128,258 112,274 128,290" fill="none" />
+                  <line x1="168" y1="250" x2="152" y2="298" />
+                  <polyline points="192,258 208,274 192,290" fill="none" />
+                </g>
+              </svg>
+              <svg class="hero-logo-face hero-logo-face-back-r" viewBox="0 0 320 320" focusable="false">
+                <g fill="#0b5f4d">
+                  <polygon points="160,28 236,196 204,196 188,156 150,156 134,196 84,196" />
+                  <polygon points="108,218 236,166 236,196 154,238 84,238" />
+                </g>
+                <g fill="#d9fff2" stroke="#d9fff2" stroke-width="9" stroke-linecap="square" stroke-linejoin="miter">
+                  <polyline points="128,258 112,274 128,290" fill="none" />
+                  <line x1="168" y1="250" x2="152" y2="298" />
+                  <polyline points="192,258 208,274 192,290" fill="none" />
+                </g>
+              </svg>
+              <svg class="hero-logo-face hero-logo-face-mid-r" viewBox="0 0 320 320" focusable="false">
+                <g fill="#177a63">
+                  <polygon points="160,28 236,196 204,196 188,156 150,156 134,196 84,196" />
+                  <polygon points="108,218 236,166 236,196 154,238 84,238" />
+                </g>
+                <g fill="#effef7" stroke="#effef7" stroke-width="9" stroke-linecap="square" stroke-linejoin="miter">
+                  <polyline points="128,258 112,274 128,290" fill="none" />
+                  <line x1="168" y1="250" x2="152" y2="298" />
+                  <polyline points="192,258 208,274 192,290" fill="none" />
+                </g>
+              </svg>
+              <svg class="hero-logo-face hero-logo-face-front-r" viewBox="0 0 320 320" focusable="false">
+                <defs>
+                  <linearGradient id="heroLogoGradR" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#00e5ff" />
+                    <stop offset="42%" stop-color="#22c58b" />
+                    <stop offset="100%" stop-color="#7c4dff" />
+                  </linearGradient>
+                  <linearGradient id="heroLogoSheenR" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55" />
+                    <stop offset="45%" stop-color="#ffffff" stop-opacity="0.05" />
+                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0.25" />
+                  </linearGradient>
+                </defs>
+                <g fill="url(#heroLogoGradR)">
+                  <polygon points="160,28 236,196 204,196 188,156 150,156 134,196 84,196" />
+                  <polygon points="108,218 236,166 236,196 154,238 84,238" />
+                </g>
+                <g fill="url(#heroLogoSheenR)">
+                  <polygon points="160,28 190,94 156,150 134,196 84,196" />
+                  <polygon points="204,196 236,196 236,166 188,156" opacity="0.65" />
+                </g>
+                <g fill="#f4fff9" stroke="#f4fff9" stroke-width="9" stroke-linecap="square" stroke-linejoin="miter">
+                  <polyline points="128,258 112,274 128,290" fill="none" />
+                  <line x1="168" y1="250" x2="152" y2="298" />
+                  <polyline points="192,258 208,274 192,290" fill="none" />
+                </g>
+              </svg>
+              <div class="hero-logo-reflection"></div>
+              <div class="hero-logo-reflection hero-logo-reflection-r"></div>
             </div>
-            <div class="hero-card-content">
-              <h3 data-i18n="visual.card.title">نظام مخصص في وقت قياسي</h3>
-              <p data-i18n="visual.card.text">لوحة تحكم سهلة + منطق أعمال دقيق + واجهة عصرية، جميعها تُسلم بسرعة وبدون تعقيد تقني.</p>
-            </div>
+            <div class="hero-logo-shadow" aria-hidden="true"></div>
+            <p class="hero-logo-caption" data-i18n="hero.logo.caption"><span>ALONSO</span><span dir="ltr">&lt;/&gt;</span></p>
           </div>
         </div>
       </div>
