@@ -555,7 +555,7 @@
             const items = container.querySelectorAll('.stagger-item, .why-item, .bento-card, .project-card, .step');
 
             items.forEach((item, index) => {
-              const delay = Math.min(index * 0.08, 0.6);
+              const delay = Math.min(index * 0.04, 0.28);
               item.style.transitionDelay = `${delay}s`;
               item.offsetHeight; // force reflow
               item.classList.add('revealed');
@@ -567,8 +567,8 @@
         });
       },
       {
-        threshold: 0.1,
-        rootMargin: '0px 0px -60px 0px',
+        threshold: 0.05,
+        rootMargin: '0px 0px -20px 0px',
       }
     );
 
@@ -584,8 +584,8 @@
         });
       },
       {
-        threshold: 0.12,
-        rootMargin: '0px 0px -80px 0px',
+        threshold: 0.05,
+        rootMargin: '0px 0px -20px 0px',
       }
     );
 
@@ -646,7 +646,7 @@
     // But we can add a subtle color transition enhancement
     $$('.nav-link').forEach((link) => {
       link.addEventListener('mouseenter', () => {
-        link.style.transition = 'color 200ms cubic-bezier(0.2, 0, 0, 1)';
+        link.style.transition = 'color 180ms ease-out';
       });
     });
 
@@ -656,7 +656,7 @@
       if (!icon) return;
       btn.addEventListener('mouseenter', () => {
         icon.style.transform = 'rotate(15deg) scale(1.1)';
-        icon.style.transition = 'transform 200ms cubic-bezier(0.2, 0, 0, 1)';
+        icon.style.transition = 'transform 180ms ease-out';
       });
       btn.addEventListener('mouseleave', () => {
         icon.style.transform = '';
@@ -667,7 +667,7 @@
     $$('.stat-value').forEach((stat) => {
       stat.addEventListener('mouseenter', () => {
         stat.style.transform = 'scale(1.05)';
-        stat.style.transition = 'transform 200ms cubic-bezier(0.2, 0, 0, 1)';
+        stat.style.transition = 'transform 180ms ease-out';
       });
       stat.addEventListener('mouseleave', () => {
         stat.style.transform = '';
