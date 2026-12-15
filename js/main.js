@@ -515,15 +515,22 @@
     if (!header) return;
 
     let lastScroll = 0;
-    window.addEventListener('scroll', () => {
-      const sc = window.scrollY;
-      if (sc > 40) {
-        header.classList.add('scrolled');
-      } else {
-        header.classList.remove('scrolled');
-      }
-      lastScroll = sc;
-    }, { passive: true });
+    let rafScheduled = false;
+    const onScroll = () => {
+      if (rafScheduled) return;
+      rafScheduled = true;
+      requestAnimationFrame(() => {
+        const sc = window.scrollY;
+        if (sc > 40) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+        lastScroll = sc;
+        rafScheduled = false;
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
   }
 
   // ========================================================================
@@ -734,29 +741,45 @@
     let currentX = 0;
     let currentY = 0;
 
-    // Smooth interpolation animation loop
+    // Smooth interpolation animation loop — on-demand: only runs while the
+    // glow is actually moving, self-stops when converged (no continuous rAF).
+    let rafScheduled = false;
     function animateGlow() {
-      // Lerp towards target position for smooth following
       currentX += (targetX - currentX) * 0.1;
       currentY += (targetY - currentY) * 0.1;
 
       heroGlow.style.transform = `translate(${currentX}px, ${currentY}px) translate(-50%, -50%)`;
 
+      const dx = Math.abs(targetX - currentX);
+      const dy = Math.abs(targetY - currentY);
+      rafScheduled = false;
+      if (dx < 0.2 && dy < 0.2) {
+        rafId = null;
+        return; // idle — stop the loop
+      }
+      rafId = requestAnimationFrame(animateGlow);
+    }
+    function startGlowLoop() {
+      if (rafId || rafScheduled) return;
+      rafScheduled = true;
       rafId = requestAnimationFrame(animateGlow);
     }
 
     // Track mouse on hero section
     heroSection.addEventListener('pointermove', (e) => {
+      if (document.visibilityState !== 'visible') return;
       const rect = heroSection.getBoundingClientRect();
       targetX = e.clientX - rect.left;
       targetY = e.clientY - rect.top;
-    });
+      startGlowLoop();
+    }, { passive: true });
 
     // Reset when mouse leaves
     heroSection.addEventListener('pointerleave', () => {
       targetX = heroSection.offsetWidth / 2;
       targetY = heroSection.offsetHeight / 2;
-    });
+      startGlowLoop();
+    }, { passive: true });
 
     // Initialize at center
     targetX = heroSection.offsetWidth / 2;
@@ -764,17 +787,26 @@
     currentX = targetX;
     currentY = targetY;
 
-    // Start animation loop
-    animateGlow();
-
     // Also track on the grid canvas if present
     if (heroGrid) {
       heroGrid.addEventListener('pointermove', (e) => {
         const rect = heroSection.getBoundingClientRect();
         targetX = e.clientX - rect.left;
         targetY = e.clientY - rect.top;
-      });
+        startGlowLoop();
+      }, { passive: true });
     }
+
+    // Pause when the tab is hidden, resume when visible
+    window.addEventListener('visibilitychange', () => {
+      if (document.visibilityState !== 'visible' && rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+        rafScheduled = false;
+      } else if (document.visibilityState === 'visible') {
+        startGlowLoop();
+      }
+    });
 
     // Cleanup on page unload
     window.addEventListener('beforeunload', () => {
@@ -793,27 +825,25 @@
     const cards = $$('.bento-card, .project-card, .step, .why-item');
 
     cards.forEach((card) => {
-      let rafId = null;
-
-      card.addEventListener('pointermove', (e) => {
+      const updateSpotlight = (e) => {
         const rect = card.getBoundingClientRect();
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
 
-        // Set CSS custom properties for the spotlight effect
         card.style.setProperty('--mouse-x', `${x}px`);
         card.style.setProperty('--mouse-y', `${y}px`);
-      });
+      };
 
-      card.addEventListener('pointerleave', () => {
-        // Reset to center when mouse leaves for smooth return
+      const resetSpotlight = () => {
         card.style.setProperty('--mouse-x', `${card.offsetWidth / 2}px`);
         card.style.setProperty('--mouse-y', `${card.offsetHeight / 2}px`);
-      });
+      };
+
+      card.addEventListener('pointermove', updateSpotlight, { passive: true });
+      card.addEventListener('pointerleave', resetSpotlight, { passive: true });
 
       // Initialize at center
-      card.style.setProperty('--mouse-x', `${card.offsetWidth / 2}px`);
-      card.style.setProperty('--mouse-y', `${card.offsetHeight / 2}px`);
+      resetSpotlight();
     });
   }
 
@@ -829,6 +859,7 @@
       if (!stage) return;
 
       let rafId = null;
+      let rafScheduled = false;
       let targetX = 0;
       let targetY = 0;
       let currentX = 0;
@@ -841,27 +872,53 @@
         const rotateX = currentY * -1;
         const rotateY = currentX;
         stage.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+
+        const dx = Math.abs(targetX - currentX);
+        const dy = Math.abs(targetY - currentY);
+        rafScheduled = false;
+        if (dx < 0.05 && dy < 0.05) {
+          rafId = null;
+          return; // converged — stop looping
+        }
+        rafId = requestAnimationFrame(animate);
+      }
+      function startTiltLoop() {
+        if (rafId || rafScheduled) return;
+        rafScheduled = true;
         rafId = requestAnimationFrame(animate);
       }
 
       el.addEventListener('pointermove', (e) => {
+        if (document.visibilityState !== 'visible') return;
         const rect = el.getBoundingClientRect();
         const centerX = rect.left + rect.width / 2;
         const centerY = rect.top + rect.height / 2;
         targetX = ((e.clientX - centerX) / (rect.width / 2)) * maxTilt;
         targetY = ((e.clientY - centerY) / (rect.height / 2)) * maxTilt;
-      });
+        startTiltLoop();
+      }, { passive: true });
 
       el.addEventListener('pointerleave', () => {
         targetX = 0;
         targetY = 0;
-      });
+        startTiltLoop();
+      }, { passive: true });
 
       currentX = 0;
       currentY = 0;
       targetX = 0;
       targetY = 0;
-      animate();
+
+      // Pause/resume with tab visibility
+      window.addEventListener('visibilitychange', () => {
+        if (document.visibilityState !== 'visible' && rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+          rafScheduled = false;
+        } else if (document.visibilityState === 'visible') {
+          startTiltLoop();
+        }
+      });
 
       window.addEventListener('beforeunload', () => {
         if (rafId) cancelAnimationFrame(rafId);
@@ -876,11 +933,18 @@
     const progressBar = $('.scroll-progress');
     if (!progressBar) return;
 
+    // rAF-throttled: at most one update per frame, never on every scroll event
+    let rafScheduled = false;
     const updateProgress = () => {
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = docHeight > 0 ? scrollTop / docHeight : 0;
-      progressBar.style.transform = `scaleX(${progress})`;
+      if (rafScheduled) return;
+      rafScheduled = true;
+      requestAnimationFrame(() => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? scrollTop / docHeight : 0;
+        progressBar.style.transform = `scaleX(${progress})`;
+        rafScheduled = false;
+      });
     };
 
     // Use passive listener for performance
@@ -897,8 +961,14 @@
     const btn = $('#backToTop');
     if (!btn) return;
 
+    let rafScheduled = false;
     const toggle = () => {
-      btn.classList.toggle('visible', window.scrollY > 300);
+      if (rafScheduled) return;
+      rafScheduled = true;
+      requestAnimationFrame(() => {
+        btn.classList.toggle('visible', window.scrollY > 300);
+        rafScheduled = false;
+      });
     };
 
     btn.addEventListener('click', () => {
