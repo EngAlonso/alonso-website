@@ -25,7 +25,7 @@
       'nav.projects': 'الأعمال',
       'nav.how': 'كيف نبدأ',
       'nav.contact': 'اتصل بنا',
-      'hero.badge': 'وكالة تصميم وهندسة برمجيات',
+      'hero.badge': '— وكالة تصميم وهندسة برمجيات',
       'hero.title': 'ALONSO',
       'hero.subtitle': 'نحن في ALONSO — فريق تصميم وهندسة برمجيات نبني مواقع سريعة، متاجر إلكترونية، وأنظمة إدارة مخصصة لأصحاب الأعمال في مصر والخليج. لا قوالب جاهزة، ولا أكواد معقدة. فقط أنظمة تعمل.',
       'hero.cta.primary': 'ابدأ مشروعك',
@@ -118,7 +118,7 @@
       'nav.projects': 'Projects',
       'nav.how': 'How it works',
       'nav.contact': 'Contact',
-      'hero.badge': 'Design & Engineering Agency',
+      'hero.badge': '— Design & Engineering Agency',
       'hero.title': 'ALONSO',
       'hero.subtitle': 'We are ALONSO — a design and software engineering team building fast websites, online stores, and custom management systems for business owners in Egypt and the Gulf. No ready-made templates. No bloated code. Just systems that work.',
       'hero.cta.primary': 'Start your project',
@@ -722,12 +722,84 @@
         if (sc < heroHeight) {
           const progress = sc / heroHeight;
           // Subtle parallax: logo drifts slower than scroll (outer wrapper
-          // only — the continuous rotateY spin lives on the inner cube)
+          // only — the mouse tilt lives on the inner card)
           heroLogo.style.transform = `translateY(${progress * 30}px)`;
         }
         ticking = false;
       });
     }, { passive: true });
+  }
+
+  // ========================================================================
+  // Hero Logo Card Tilt (GPU transform, lerped rAF; targets the inner card
+  // because the outer wrapper owns the scroll-parallax translateY)
+  // ========================================================================
+  function initHeroCardTilt() {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    const card = $('#heroLogoCard');
+    const heroVisual = $('.hero-visual');
+    if (!card || !heroVisual) return;
+
+    const MAX_TILT = 10;
+    let rafId = null;
+    let targetX = 0, targetY = 0;   // rotateX / rotateY targets
+    let currentX = 0, currentY = 0; // lerped values
+    let shineX = 50, shineY = 35;   // --hero-shine-x / -y (%)
+
+    function apply() {
+      card.style.transform = `perspective(900px) rotateX(${currentX.toFixed(3)}deg) rotateY(${currentY.toFixed(3)}deg)`;
+      card.style.setProperty('--hero-shine-x', `${shineX.toFixed(2)}%`);
+      card.style.setProperty('--hero-shine-y', `${shineY.toFixed(2)}%`);
+    }
+
+    function loop() {
+      currentX += (targetX - currentX) * 0.12;
+      currentY += (targetY - currentY) * 0.12;
+      const settled =
+        Math.abs(targetX - currentX) < 0.01 && Math.abs(targetY - currentY) < 0.01;
+      if (settled) {
+        currentX = targetX;
+        currentY = targetY;
+        apply();
+        rafId = null;
+        return;
+      }
+      apply();
+      rafId = requestAnimationFrame(loop);
+    }
+
+    function kick() {
+      if (rafId === null) rafId = requestAnimationFrame(loop);
+    }
+
+    heroVisual.addEventListener('pointermove', (event) => {
+      const rect = card.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      const px = (event.clientX - rect.left) / rect.width;  // 0..1
+      const py = (event.clientY - rect.top) / rect.height;  // 0..1
+      targetY = (px - 0.5) * 2 * MAX_TILT;
+      targetX = -(py - 0.5) * 2 * MAX_TILT;
+      shineX = px * 100;
+      shineY = py * 100;
+      kick();
+    }, { passive: true });
+
+    heroVisual.addEventListener('pointerleave', () => {
+      targetX = 0;
+      targetY = 0;
+      shineX = 50;
+      shineY = 35;
+      kick();
+    }, { passive: true });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    });
   }
 
   // ========================================================================
@@ -1015,6 +1087,7 @@
     initRevealAnimations();
     initHoverInteractions();
     initParallaxHero();
+    initHeroCardTilt();
     initHeroGlowTracking();
     initCardSpotlight();
     initTiltCards();

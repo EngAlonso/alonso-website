@@ -262,9 +262,9 @@ body {
 
 .logo-mark {
   display: inline-block;
-  width: 32px;
   height: 32px;
-  border-radius: 6px;
+  width: auto;
+  max-width: 44px;
   object-fit: contain;
   flex-shrink: 0;
   transform: none;
@@ -275,8 +275,10 @@ body {
 /* Never let the Arabic RTL context flip the geometric A mark or the code slash */
 [dir="rtl"] .logo-mark,
 [dir="rtl"] .footer-logo-mark,
+[dir="rtl"] .hero-logo-img,
 [data-theme="dark"][dir="rtl"] .logo-mark,
-[data-theme="dark"][dir="rtl"] .footer-logo-mark {
+[data-theme="dark"][dir="rtl"] .footer-logo-mark,
+[data-theme="dark"][dir="rtl"] .hero-logo-img {
   transform: none !important;
   scale: 1 !important;
   direction: ltr !important;
@@ -284,9 +286,9 @@ body {
 
 .footer-logo-mark {
   display: inline-block;
-  width: 32px;
   height: 32px;
-  border-radius: 6px;
+  width: auto;
+  max-width: 44px;
   object-fit: contain;
   flex-shrink: 0;
   transform: none;
@@ -752,7 +754,7 @@ body {
   height: 6px;
   background: var(--accent);
   border-radius: 50%;
-  left: var(--space-1);
+  inset-inline-start: var(--space-1);
   animation: pulse-badge 2.5s ease-in-out infinite;
   box-shadow: 0 0 12px var(--accent-glow-strong);
 }
@@ -894,7 +896,7 @@ body {
   margin-top: 4px;
 }
 
-/* Hero visual: rotating 3D ALONSO triangle logo (extruded SVG layers) */
+/* Hero visual: glassmorphic floating card with the original logo image */
 .hero-visual {
   position: relative;
   display: flex;
@@ -904,25 +906,21 @@ body {
 .hero-logo-3d {
   position: relative;
   width: min(100%, 380px);
-  aspect-ratio: 1 / 1.08;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  transform-style: preserve-3d;
 }
 
-/* Soft cyan / green / violet ambient glow behind the mark */
+/* Soft emerald backlight behind the card (inherits the "glow" pulse) */
 .hero-logo-glow {
   position: absolute;
-  inset: -4% -6%;
+  inset: -8% -12%;
   z-index: -1;
   border-radius: 50%;
   background:
-    radial-gradient(circle at 35% 35%, rgba(0, 229, 255, 0.18) 0%, transparent 52%),
-    radial-gradient(circle at 65% 70%, rgba(124, 77, 255, 0.15) 0%, transparent 52%),
-    radial-gradient(circle at 50% 50%, rgba(34, 197, 139, 0.15) 0%, transparent 62%);
-  filter: blur(6px);
+    radial-gradient(circle at 50% 45%, rgba(46, 204, 138, 0.34) 0%, rgba(34, 197, 139, 0.12) 45%, transparent 68%);
+  filter: blur(8px);
   animation: hero-logo-glow-pulse 5s ease-in-out infinite alternate;
   pointer-events: none;
 }
@@ -932,82 +930,56 @@ body {
   to { opacity: 1; }
 }
 
-/* One rotating cube: smooth 360deg Y spin + gentle float on the same element
-   (combined into a single keyframe so the two motions never fight) */
-.hero-logo-3d-cube {
+/* Glassmorphic card — the JS writes transform: perspective(900px) rotateX/rotateY
+   on this element (lerped rAF); the wrapper owns the scroll-parallax translateY */
+.hero-logo-card {
   position: relative;
-  width: min(72%, 280px);
-  aspect-ratio: 1 / 1;
-  transform-style: preserve-3d;
-  animation: hero-logo-spin-float 14s linear infinite;
-}
-
-@keyframes hero-logo-spin-float {
-  0% { transform: perspective(800px) rotateY(0deg) translateY(0); }
-  25% { transform: perspective(800px) rotateY(90deg) translateY(-10px); }
-  50% { transform: perspective(800px) rotateY(180deg) translateY(0); }
-  75% { transform: perspective(800px) rotateY(270deg) translateY(-10px); }
-  100% { transform: perspective(800px) rotateY(360deg) translateY(0); }
-}
-
-/* Extruded depth: identical A-marks stacked along Z (dark -> light) */
-.hero-logo-face {
-  position: absolute;
-  inset: 0;
   width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: contain;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 28px;
+  border-radius: 24px;
+  background:
+    linear-gradient(150deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.03) 55%, rgba(46, 204, 138, 0.05) 100%);
+  border: 1px solid rgba(46, 204, 138, 0.38);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.45),
+    0 0 42px rgba(46, 204, 138, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   transform-style: preserve-3d;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
+  will-change: transform;
+  overflow: hidden;
 }
 
-.hero-logo-face-back { transform: translateZ(-28px); }
-.hero-logo-face-mid { transform: translateZ(-14px); }
-.hero-logo-face-front { transform: translateZ(0); }
-
-/* Mirrored copies on the far side so the mark stays visible through the
-   whole 360deg spin (rotateY(180deg) turns each copy to face the viewer
-   exactly when the cube's original front faces point away) */
-.hero-logo-face-back-r { transform: rotateY(180deg) translateZ(28px); }
-.hero-logo-face-mid-r { transform: rotateY(180deg) translateZ(14px); }
-.hero-logo-face-front-r { transform: rotateY(180deg) translateZ(0); }
-
-/* Glass / metallic sheen sweeping across the front face */
-.hero-logo-reflection {
+/* Tilt-tracking sheen (static gradient repositioned via CSS vars by JS) */
+.hero-logo-card-shine {
   position: absolute;
   inset: 0;
-  transform: translateZ(2px);
-  transform-style: preserve-3d;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  background: linear-gradient(
-    115deg,
-    transparent 35%,
-    rgba(255, 255, 255, 0.28) 48%,
-    rgba(0, 229, 255, 0.14) 54%,
-    transparent 68%
-  );
-  background-size: 250% 250%;
-  background-position: 120% 50%;
+  background: radial-gradient(320px circle at var(--hero-shine-x, 50%) var(--hero-shine-y, 35%), rgba(255, 255, 255, 0.12), transparent 65%);
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(160deg, #000 30%, transparent 78%);
-  mask-image: linear-gradient(160deg, #000 30%, transparent 78%);
 }
 
-/* Counter-side sheen, mirrored so it sweeps the visible face on the back half of the rotation */
-.hero-logo-reflection-r {
-  transform: rotateY(180deg) translateZ(2px);
+/* Original logo image — sharp, centered, undistorted (no crop) */
+.hero-logo-img {
+  max-width: 240px;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 12px 28px rgba(46, 204, 138, 0.35));
+  transform: translateZ(36px);
 }
 
-/* Ground shadow that breathes with the floating motion */
+/* Ground shadow beneath the floating card */
 .hero-logo-shadow {
-  width: 62%;
+  width: 70%;
   height: 26px;
-  margin-top: 18px;
+  margin-top: 22px;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(0, 229, 255, 0.22) 0%, rgba(0, 0, 0, 0.45) 55%, transparent 75%);
+  background: radial-gradient(ellipse at center, rgba(46, 204, 138, 0.14) 0%, rgba(0, 0, 0, 0.45) 55%, transparent 75%);
   filter: blur(6px);
   pointer-events: none;
 }
@@ -1937,9 +1909,9 @@ body {
 
 .footer-logo-mark {
   display: inline-block;
-  width: 32px;
   height: 32px;
-  border-radius: 6px;
+  width: auto;
+  max-width: 44px;
   object-fit: contain;
   flex-shrink: 0;
   transform: none;
@@ -2218,9 +2190,7 @@ body {
   .hero-title,
   .hero-badge::before,
   .live-pulse::before,
-  .hero-logo-3d-cube,
   .hero-logo-glow,
-  .hero-logo-reflection,
   .hero-logo-shadow {
     animation: none !important;
     transition: none !important;
@@ -2250,8 +2220,12 @@ body {
     width: min(100%, 300px);
   }
 
-  .hero-logo-3d-cube {
-    width: min(70%, 220px);
+  .hero-logo-card {
+    padding: 32px 20px;
+  }
+
+  .hero-logo-img {
+    max-width: 200px;
   }
 
   .bento-grid {
