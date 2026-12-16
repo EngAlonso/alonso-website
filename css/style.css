@@ -1192,7 +1192,18 @@ body {
 .services {
   padding: var(--space-8) 0;
   position: relative;
-  background: #080E0C;
+  background: linear-gradient(180deg, #09130F 0%, #0D1C16 50%, #09130F 100%);
+  border-top: 1px solid rgba(46, 204, 138, 0.16);
+  border-bottom: 1px solid rgba(46, 204, 138, 0.16);
+}
+
+.services::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(46, 204, 138, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
 }
 
 .bento-grid {
@@ -1312,7 +1323,14 @@ body {
 
 /* Light theme: clean light canvas for Services */
 [data-theme="light"] .services {
-  background: #F7FAF8;
+  background: linear-gradient(180deg, #F3F7F5 0%, #EAF2EE 50%, #F3F7F5 100%);
+  border-top: 1px solid rgba(25, 130, 90, 0.12);
+  border-bottom: 1px solid rgba(25, 130, 90, 0.12);
+}
+
+[data-theme="light"] .services::before {
+  background-image: radial-gradient(rgba(25, 130, 90, 0.1) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 [data-theme="light"] .bento-card {
