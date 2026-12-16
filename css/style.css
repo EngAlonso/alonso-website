@@ -1187,25 +1187,28 @@ body {
 .services {
   padding: var(--space-8) 0;
   position: relative;
+  background: #080E0C;
 }
 
 .bento-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  grid-auto-rows: 300px;
+  grid-auto-rows: auto;
   gap: var(--space-3);
 }
 
 .bento-card {
   position: relative;
   border-radius: var(--radius-lg);
-  border: 1px solid var(--border);
-  background: var(--glass-bg);
-  backdrop-filter: blur(6px);
+  border: 1px solid rgba(46, 204, 138, 0.2);
+  background: linear-gradient(145deg, rgba(14, 28, 22, 0.9) 0%, rgba(10, 18, 15, 0.95) 100%);
   overflow: hidden;
   /* Perf: name animatable props instead of `all` */
   transition: transform var(--transition-slow), border-color var(--transition-slow), box-shadow var(--transition-slow);
   display: flex;
+  flex-direction: column;
+  text-align: start;
+  isolation: isolate;
 }
 
 .bento-card-inner {
@@ -1213,43 +1216,8 @@ body {
   display: flex;
   flex-direction: column;
   height: 100%;
-  justify-content: flex-end;
   position: relative;
   z-index: 2;
-}
-
-.bento-wide {
-  grid-column: span 2;
-}
-
-.bento-square {
-  grid-column: span 1;
-}
-
-.bento-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--accent-glow) 0%, transparent 60%),
-    linear-gradient(135deg, var(--glass-highlight) 0%, transparent 50%);
-  opacity: 0;
-  transition: opacity 200ms ease-out;
-  pointer-events: none;
-}
-
-.bento-card:hover {
-  border-color: var(--accent);
-  transform: translateY(-8px);
-  box-shadow: var(--shadow-lg), var(--shadow-glow);
-}
-
-.bento-card:hover::before {
-  opacity: 1;
-}
-
-.bento-card:focus-within::before {
-  opacity: 1;
 }
 
 .bento-title {
@@ -1287,75 +1255,77 @@ body {
   transform: translateX(8px);
 }
 
-/* Bento card - 3D stage layers */
-.bento-card-3d-stage {
+/* Cursor-following emerald spotlight */
+.bento-card::after {
+  content: '';
   position: absolute;
-  inset: 0;
-  perspective: 1000px;
-  transform-style: preserve-3d;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(600px 600px at var(--mouse-x) var(--mouse-y), rgba(46, 204, 138, 0.06), transparent 40%);
+  opacity: 0;
+  transition: opacity var(--transition);
   pointer-events: none;
 }
 
-.bento-3d-layer {
-  position: absolute;
-  inset: 15%;
-  background: linear-gradient(135deg, rgba(76, 175, 80, 0.10), rgba(46, 125, 50, 0.06));
-  border: 1px solid rgba(76, 175, 80, 0.22);
-  border-radius: var(--radius-lg);
-  backdrop-filter: blur(6px);
-  box-shadow: 0 0 30px rgba(76, 175, 80, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  transform-style: preserve-3d;
-  transition: transform 150ms ease-out;
+.bento-card:hover {
+  border-color: #2ECC8A;
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(46, 204, 138, 0.1);
 }
 
-.bento-3d-back {
-  inset: 8%;
-  transform: translateZ(-30px);
-  opacity: 0.55;
-  border: none;
-  background: radial-gradient(circle at 50% 50%, rgba(76, 175, 80, 0.08), transparent 60%);
+.bento-card:hover::after {
+  opacity: 1;
 }
 
-.bento-3d-mid {
-  inset: 12%;
-  transform: translateZ(-15px);
-  opacity: 0.75;
+.bento-card:hover .bento-icon {
+  border-color: rgba(46, 204, 138, 0.45);
+  transform: scale(1.05);
 }
 
-.bento-3d-front {
-  inset: 20%;
-  transform: translateZ(18px);
-  opacity: 0.9;
-  border-color: rgba(76, 175, 80, 0.30);
-}
-
-/* Tech icons for bento cards */
+/* Tech icons for bento cards — crisp 48px emerald badges */
 .bento-icon {
   width: 48px;
   height: 48px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: var(--canvas);
-  border: 1px solid var(--border);
+  background: rgba(46, 204, 138, 0.10);
+  border: 1px solid rgba(46, 204, 138, 0.25);
   border-radius: var(--radius-md);
   margin-bottom: var(--space-2);
-  color: var(--accent);
+  color: #2ECC8A;
   /* Perf: name animatable props instead of `all` */
-  transition: color var(--transition), border-color var(--transition), background-color var(--transition), transform var(--transition), box-shadow var(--transition);
-}
-
-.bento-card:hover .bento-icon {
-  border-color: var(--accent);
-  background: var(--surface);
-  transform: scale(1.05);
-  box-shadow: 0 0 20px var(--accent-glow);
+  transition: transform var(--transition-bounce), border-color var(--transition), background-color var(--transition);
 }
 
 .bento-icon svg {
   width: 24px;
   height: 24px;
 }
+
+/* Light theme: clean light canvas for Services */
+[data-theme="light"] .services {
+  background: #F7FAF8;
+}
+
+[data-theme="light"] .bento-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(25, 130, 90, 0.18);
+  box-shadow: 0 8px 24px rgba(17, 94, 66, 0.06);
+  color: #0F1714;
+}
+
+[data-theme="light"] .bento-card:hover {
+  border-color: #2ECC8A;
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(17, 94, 66, 0.1), 0 0 20px rgba(46, 204, 138, 0.08);
+}
+
+[data-theme="light"] .bento-title { color: #0F1714; }
+[data-theme="light"] .bento-text { color: #0F1714; }
+[data-theme="light"] .bento-link { color: #1E9E5A; }
 
 /* ============ Projects ============ */
 .projects {
@@ -2215,14 +2185,6 @@ body {
   .bento-grid {
     grid-template-columns: 1fr;
     grid-auto-rows: auto;
-  }
-
-  .bento-wide {
-    grid-column: span 1;
-  }
-
-  .bento-square {
-    grid-column: span 1;
   }
 
   .projects-grid {
