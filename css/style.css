@@ -229,12 +229,12 @@ body {
   position: sticky;
   top: 0;
   z-index: var(--z-sticky);
-  background: color-mix(in srgb, var(--glass-bg) 92%, transparent);
+  background: linear-gradient(90deg, rgba(10, 22, 17, 0.88) 0%, rgba(15, 32, 25, 0.92) 50%, rgba(10, 22, 17, 0.88) 100%);
   /* Perf: saturate() + large-radius blur on the sticky header is the classic
      scroll-jitter source on desktop GPUs — keep only a light blur */
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border-bottom: 1px solid transparent;
+  border-bottom: 1px solid rgba(46, 204, 138, 0.22);
   transition: box-shadow var(--transition-slow), background var(--transition-slow), border-color var(--transition-slow);
 }
 
