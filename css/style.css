@@ -1035,6 +1035,7 @@ body {
   background:
     radial-gradient(ellipse at 20% 20%, var(--accent-glow) 0%, transparent 50%),
     radial-gradient(ellipse at 80% 80%, var(--accent-glow) 0%, transparent 50%);
+  opacity: 0.15;
   pointer-events: none;
 }
 
@@ -1048,10 +1049,9 @@ body {
 
 .why-item {
   padding: var(--space-4);
-  border: 1px solid var(--border);
+  border: 1px solid #1A212B;
   border-radius: var(--radius-lg);
-  background: var(--glass-bg);
-  backdrop-filter: blur(6px);
+  background: #0E1218;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
@@ -1061,76 +1061,44 @@ body {
   overflow: hidden;
 }
 
-.why-item::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, var(--glass-highlight) 0%, transparent 50%);
-  opacity: 0;
-  transition: opacity var(--transition);
-}
-
 .why-item:hover {
   border-color: var(--accent);
   transform: translateY(-8px);
   box-shadow: var(--shadow-lg), var(--shadow-glow);
 }
 
-.why-item:hover::before {
-  opacity: 1;
+.why-index {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
 }
 
 .why-icon {
-  font-size: 2.5rem;
-  margin-bottom: var(--space-1);
-  display: inline-block;
-  transition: transform var(--transition-bounce);
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(46, 204, 138, 0.10);
+  border: 1px solid rgba(46, 204, 138, 0.25);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-2);
+  transition: transform var(--transition-bounce), border-color var(--transition);
 }
 
 .why-item:hover .why-icon {
-  transform: scale(1.15) rotate(5deg);
+  transform: scale(1.05);
+  border-color: rgba(46, 204, 138, 0.45);
 }
 
-/* Why item - 3D stage layers */
-.why-item-3d-stage {
-  position: absolute;
-  inset: 0;
-  perspective: 1000px;
-  transform-style: preserve-3d;
-  pointer-events: none;
-}
-
-.why-3d-layer {
-  position: absolute;
-  inset: 12%;
-  background: linear-gradient(135deg, rgba(76, 175, 80, 0.10), rgba(46, 125, 50, 0.06));
-  border: 1px solid rgba(76, 175, 80, 0.22);
-  border-radius: var(--radius-lg);
-  backdrop-filter: blur(6px);
-  box-shadow: 0 0 30px rgba(76, 175, 80, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  transform-style: preserve-3d;
-  transition: transform 150ms ease-out;
-}
-
-.why-3d-back {
-  inset: 6%;
-  transform: translateZ(-30px);
-  opacity: 0.55;
-  border: none;
-  background: radial-gradient(circle at 50% 50%, rgba(76, 175, 80, 0.08), transparent 60%);
-}
-
-.why-3d-mid {
-  inset: 10%;
-  transform: translateZ(-15px);
-  opacity: 0.75;
-}
-
-.why-3d-front {
-  inset: 18%;
-  transform: translateZ(18px);
-  opacity: 0.9;
-  border-color: rgba(76, 175, 80, 0.30);
+.why-icon svg {
+  width: 24px;
+  height: 24px;
+  display: block;
 }
 
 .why-item h3 {
@@ -1138,6 +1106,7 @@ body {
   font-size: 1.1rem;
   font-weight: 700;
   margin-bottom: var(--space-1);
+  color: var(--text);
 }
 
 .why-item p {
