@@ -1098,6 +1098,7 @@ body {
   z-index: 0;
 }
 
+.stagger-children.revealed .why-item:hover,
 .why-item:hover {
   border-color: #2ECC8A;
   transform: translateY(-8px);
@@ -1116,6 +1117,7 @@ body {
   color: #0F1714;
 }
 
+[data-theme="light"] .stagger-children.revealed .why-item:hover,
 [data-theme="light"] .why-item:hover {
   border-color: #2ECC8A;
   transform: translateY(-8px);
@@ -1271,6 +1273,7 @@ body {
   z-index: 0;
 }
 
+.stagger-children.revealed .bento-card:hover,
 .bento-card:hover {
   border-color: #2ECC8A;
   transform: translateY(-8px);
@@ -1319,6 +1322,7 @@ body {
   color: #0F1714;
 }
 
+[data-theme="light"] .stagger-children.revealed .bento-card:hover,
 [data-theme="light"] .bento-card:hover {
   border-color: #2ECC8A;
   transform: translateY(-8px);
@@ -1531,6 +1535,7 @@ body {
   z-index: 0;
 }
 
+.stagger-children.revealed .step:hover,
 .step:hover {
   border-color: #2ECC8A;
   transform: translateY(-8px);
