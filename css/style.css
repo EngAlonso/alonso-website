@@ -618,29 +618,30 @@ body {
   66% { transform: translate(1.5%, -1%) rotate(-0.6deg); }
 }
 
-/* Floating ambient orbs for depth */
+/* Floating ambient orbs for depth — softened radial gradients so they blend
+   as ambient lighting rather than distinct blobs (green blobs tuned down) */
 .hero-orb {
   position: absolute;
   border-radius: 50%;
-  /* Perf: reduced from blur(60px) — large-radius blur repaints every frame on scroll */
-  filter: blur(30px);
-  opacity: 0.35;
+  /* Softened: reduced blur and opacity so orbs feel like subtle glow, not patches */
+  filter: blur(40px);
+  opacity: 0.18;
   z-index: var(--z-bg);
   pointer-events: none;
 }
 .hero-orb-1 {
-  width: 500px; height: 500px;
-  background: var(--accent);
+  width: 600px; height: 600px;
+  background: radial-gradient(circle at center, rgba(76, 175, 80, 0.30) 0%, transparent 55%);
   top: 10%; left: 10%;
 }
 .hero-orb-2 {
-  width: 400px; height: 400px;
-  background: var(--accent-2);
+  width: 500px; height: 500px;
+  background: radial-gradient(circle at center, rgba(46, 125, 50, 0.22) 0%, transparent 55%);
   bottom: 15%; right: 10%;
 }
 .hero-orb-3 {
-  width: 300px; height: 300px;
-  background: #7000FF;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle at center, rgba(112, 0, 255, 0.16) 0%, transparent 55%);
   top: 40%; right: 20%;
 }
 
@@ -948,7 +949,6 @@ body {
   height: auto;
   object-fit: contain;
   display: block;
-  filter: drop-shadow(0 16px 32px rgba(46, 204, 138, 0.4));
   backface-visibility: visible;
   /* explicit width/height so the spin stays stable in both languages */
 }
