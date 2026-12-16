@@ -52,7 +52,7 @@
       'services.hybrid.text': 'سيستم يشتغل معاك من أي مكان على السحابة، أو يشتغل جوه المحل والمخزن حتى لو النت فصل من غير ما شغلك يقف.',
       'services.hybrid.link': 'احجز استشارة مجانية ←',
       'projects.title': 'أعمالنا الحقيقية',
-      'projects.subtitle': 'ثلاثة أنظمة تعمل بالفعل، منشورة ومتاحة للإطلاع. كل نظام بُني خصيصاً لاحتياجات عميله.',
+      'projects.subtitle': 'نماذج من أنظمة ومواقع شغالة فعلاً على أرض الواقع — كل مشروع اتبنى على مقاس صاحبه.',
       'projects.note': 'يمكنك إضافة وتعديل المشاريع لاحقاً من لوحة التحكم — البيانات معدة للإدارة الديناميكية.',
       'how.title': 'كيف نبدأ',
       'how.subtitle': 'أربع خطوات فقط بينك وبين نظامك الرقمي الجديد.',
@@ -441,24 +441,40 @@
     const lang = state.lang;
     const t = I18N[lang];
 
-    grid.innerHTML = data.map((p) => `
+    grid.innerHTML = data.map((p) => {
+      const title = lang === 'ar' ? p.titleAR : p.titleEN;
+      const desc = lang === 'ar' ? p.descAR : p.descEN;
+      const category = lang === 'ar' ? (p.categoryAR || t['project.type']) : (p.categoryEN || t['project.type']);
+      const preview = p.preview || `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1280' height='800'%3E%3Crect width='100%25' height='100%25' fill='%23161b20'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%234b5563' font-family='sans-serif' font-size='24'%3ENo preview available%3C/text%3E%3C/svg%3E`;
+      const coverUrl = p.cover || preview;
+      return `
       <article class="project-card">
         <div class="project-card-inner">
+          <div class="project-browser-frame">
+            <div class="project-browser-bar">
+              <span class="browser-dot"></span>
+              <span class="browser-dot"></span>
+              <span class="browser-dot"></span>
+              <span class="browser-url" aria-hidden="true">${new URL(p.url).hostname}</span>
+            </div>
+            <a href="${p.url}" target="_blank" rel="noopener" class="project-preview-link">
+              <img class="project-preview-img" src="${coverUrl}" alt="${title}" loading="lazy" decoding="async" />
+              <span class="project-preview-overlay"></span>
+            </a>
+          </div>
           <div class="project-meta">
-            <span class="project-tag" data-i18n="project.type">${t['project.type']}</span>
+            <span class="project-tag" data-i18n="project.type">${category}</span>
             <a href="${p.url}" target="_blank" rel="noopener" class="project-link-btn" data-i18n="project.visit">${t['project.visit']}</a>
           </div>
-          <h3 class="project-title">${lang === 'ar' ? p.titleAR : p.titleEN}</h3>
-          <p class="project-desc">${lang === 'ar' ? p.descAR : p.descEN}</p>
+          <h3 class="project-title">${title}</h3>
+          <p class="project-desc">${desc}</p>
           <div class="project-tags">
-            ${p.tags.map((tag) => `<span class="project-tag">${tag}</span>`).join('')}
+            ${p.tags.map((tag) => `<span class="project-tag-small">${tag}</span>`).join('')}
           </div>
-          <a href="${p.url}" target="_blank" rel="noopener" class="project-cover">
-            <span class="project-cover-overlay"></span>
-          </a>
         </div>
       </article>
-    `).join('');
+    `;
+    }).join('');
   }
 
   // ========================================================================

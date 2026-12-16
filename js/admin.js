@@ -1610,6 +1610,7 @@
       desc_en: document.getElementById("project-desc-en").value,
       desc_ar: document.getElementById("project-desc-ar").value,
       cover: document.getElementById("project-cover").value,
+      preview: document.getElementById("project-cover").value,
       gallery,
       demo_url: document.getElementById("project-demo-url").value,
       repo_url: document.getElementById("project-repo-url").value,
@@ -1643,12 +1644,10 @@
     coverInput.addEventListener("change", (e) => {
       const file = e.target.files[0];
       if (file) {
-        const reader = new FileReader();
-        reader.onload = (evt) => {
-          coverUrlInput.value = evt.target.result;
-          coverPreview.innerHTML = `<img src="${evt.target.result}" alt="Cover preview" style="max-width:100px;max-height:100px;border-radius:4px;" />`;
-        };
-        reader.readAsDataURL(file);
+        compressImage(file, 900, 560, 0.75).then(dataUrl => {
+          coverUrlInput.value = dataUrl;
+          coverPreview.innerHTML = `<img src="${dataUrl}" alt="Cover preview" style="max-width:100px;max-height:100px;border-radius:4px;" />`;
+        });
       }
     });
     coverUrlInput.addEventListener("input", () => {
@@ -1659,6 +1658,35 @@
       }
     });
 
+    /**
+     * Compress/resize an image file to a data URL to keep localStorage payloads small.
+     * @param {File} file
+     * @param {number} maxWidth
+     * @param {number} maxHeight
+     * @param {number} quality 0-1
+     */
+    function compressImage(file, maxWidth, maxHeight, quality) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          let width = img.width;
+          let height = img.height;
+          if (width > maxWidth) { height = Math.round(height * maxWidth / width); width = maxWidth; }
+          if (height > maxHeight) { width = Math.round(width * maxHeight / height); height = maxHeight; }
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, width, height);
+          URL.revokeObjectURL(url);
+          try { resolve(canvas.toDataURL("image/jpeg", quality)); } catch (e) { reject(e); }
+        };
+        img.onerror = reject;
+        img.src = url;
+      });
+    }
+
     const galleryInput = document.getElementById("project-gallery-files");
     const galleryTextarea = document.getElementById("project-gallery");
     const galleryPreview = document.getElementById("project-gallery-previews");
@@ -1666,14 +1694,11 @@
 
     galleryUploadBtn.addEventListener("click", () => galleryInput.click());
     galleryInput.addEventListener("change", (e) => {
-      Array.from(e.target.files).forEach(file => {
-        const reader = new FileReader();
-        reader.onload = (evt) => {
-          const current = galleryTextarea.value;
-          galleryTextarea.value = (current ? current + "\n" : "") + evt.target.result;
-          updateProjectPreviews(document.getElementById("project-cover").value, galleryTextarea.value.split("\n").filter(Boolean));
-        };
-        reader.readAsDataURL(file);
+      Array.from(e.target.files).forEach(async file => {
+        const dataUrl = await compressImage(file, 900, 560, 0.75);
+        const current = galleryTextarea.value;
+        galleryTextarea.value = (current ? current + "\n" : "") + dataUrl;
+        updateProjectPreviews(document.getElementById("project-cover").value, galleryTextarea.value.split("\n").filter(Boolean));
       });
     });
     galleryTextarea.addEventListener("input", () => {
