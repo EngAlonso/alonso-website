@@ -242,6 +242,19 @@ body {
   box-shadow: var(--shadow-lg);
 }
 
+/* Light theme: soft mint-emerald tinted glass header */
+[data-theme="light"] .header {
+  background: linear-gradient(90deg, rgba(232, 245, 239, 0.88) 0%, rgba(242, 249, 245, 0.92) 50%, rgba(226, 243, 235, 0.88) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(46, 204, 138, 0.25);
+}
+
+/* Light theme: dark charcoal navigation links for crisp readability */
+[data-theme="light"] .nav-link {
+  color: #0F1714;
+}
+
 .header-inner {
   height: var(--header-height);
   display: flex;
