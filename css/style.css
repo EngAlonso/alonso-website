@@ -1024,9 +1024,9 @@ body {
 /* ============ Why ALONSO ============ */
 .why {
   padding: var(--space-8) 0;
-  background-color: #0B0F13;
-  border-top: 1px solid rgba(255, 255, 255, 0.04);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  background: linear-gradient(180deg, #09130F 0%, #0D1C16 50%, #09130F 100%);
+  border-top: 1px solid rgba(46, 204, 138, 0.16);
+  border-bottom: 1px solid rgba(46, 204, 138, 0.16);
   position: relative;
 }
 
@@ -1034,9 +1034,20 @@ body {
   content: '';
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(46, 204, 138, 0.08) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(46, 204, 138, 0.12) 1px, transparent 1px);
   background-size: 24px 24px;
   pointer-events: none;
+}
+
+/* Light theme: bright emerald-tinted surface for the Why section */
+[data-theme="light"] .why {
+  background: linear-gradient(180deg, #F3F7F5 0%, #EAF2EE 50%, #F3F7F5 100%);
+  border-top: 1px solid rgba(25, 130, 90, 0.12);
+  border-bottom: 1px solid rgba(25, 130, 90, 0.12);
+}
+
+[data-theme="light"] .why::before {
+  background-image: radial-gradient(rgba(25, 130, 90, 0.1) 1px, transparent 1px);
 }
 
 .why-grid {
@@ -1049,9 +1060,9 @@ body {
 
 .why-item {
   padding: var(--space-4);
-  border: 1px solid rgba(46, 204, 138, 0.14);
+  border: 1px solid rgba(46, 204, 138, 0.22);
   border-radius: var(--radius-lg);
-  background: linear-gradient(145deg, #131920 0%, #0D1116 100%);
+  background: rgba(14, 28, 22, 0.85);
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
@@ -1076,9 +1087,35 @@ body {
 }
 
 .why-item:hover {
-  border-color: rgba(46, 204, 138, 0.45);
+  border-color: #2ECC8A;
   transform: translateY(-5px);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(46, 204, 138, 0.1);
+}
+
+/* Light theme: crisp white cards for the Why section */
+[data-theme="light"] .why-item {
+  background: #FFFFFF;
+  border: 1px solid rgba(25, 130, 90, 0.18);
+  box-shadow: 0 8px 24px rgba(17, 94, 66, 0.06);
+  color: #0F1714;
+}
+
+[data-theme="light"] .why-item:hover {
+  border-color: #2ECC8A;
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(17, 94, 66, 0.1), 0 0 20px rgba(46, 204, 138, 0.08);
+}
+
+[data-theme="light"] .why-item h3 {
+  color: #0F1714;
+}
+
+[data-theme="light"] .why-item p {
+  color: #0F1714;
+}
+
+[data-theme="light"] .why-index {
+  color: #1E9E5A;
 }
 
 .why-item:hover::after {
