@@ -1735,11 +1735,6 @@ body {
   opacity: 0.5;
 }
 
-.footer-social-link:hover {
-  background: rgba(76, 175, 80, 0.12);
-  box-shadow: 0 0 15px rgba(76, 175, 80, 0.25);
-}
-
 .footer-bottom {
   position: relative;
   z-index: var(--z-content);
@@ -1855,12 +1850,12 @@ body {
   justify-content: center;
   width: 36px;
   height: 36px;
-  border: 1px solid var(--border);
+  border: 1px solid rgba(46, 204, 138, 0.22);
   border-radius: var(--radius);
   color: var(--text-muted);
   background: var(--canvas);
   /* Perf: name animatable props instead of `all` */
-  transition: color var(--transition), border-color var(--transition), background-color var(--transition), transform var(--transition);
+  transition: color var(--transition), border-color var(--transition), background-color var(--transition), transform var(--transition), box-shadow var(--transition);
   text-decoration: none;
 }
 
@@ -1874,13 +1869,28 @@ body {
 .footer-social-link:hover {
   border-color: var(--accent);
   color: var(--accent);
-  background: rgba(76, 175, 80, 0.1);
+  background: rgba(46, 204, 138, 0.08);
+  box-shadow: 0 0 15px rgba(46, 204, 138, 0.25);
   transform: translateY(-2px);
 }
 
 .footer-social-link:hover .social-icon {
   color: var(--accent);
   transform: scale(1.1);
+}
+
+/* Light theme: crisp light-mode styling for footer social icons */
+[data-theme="light"] .footer-social-link {
+  border-color: rgba(46, 204, 138, 0.18);
+  color: #0F1714;
+  background: #F8FAF7;
+}
+
+[data-theme="light"] .footer-social-link:hover {
+  border-color: #1E9E5A;
+  color: #1E9E5A;
+  background: rgba(46, 204, 138, 0.10);
+  box-shadow: 0 0 15px rgba(46, 204, 138, 0.15);
 }
 
 .footer-col-title {
