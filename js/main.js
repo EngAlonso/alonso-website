@@ -327,7 +327,7 @@
       link.className = 'footer-social-link';
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
-      link.aria-label = platform;
+      link.setAttribute('aria-label', platform);
       link.innerHTML = '<span class="social-icon" aria-hidden="true">' + (SOCIAL_ICONS[platform] || '') + '</span>';
       container.appendChild(link);
     });

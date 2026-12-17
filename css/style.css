@@ -2528,32 +2528,30 @@ a:focus-visible {
 }
 
 /* Mobile header controls (max-width: 768px only): theme toggle, EN language
-   button, and hamburger side-by-side in a compact flex row. Strictly scoped to
-   mobile — desktop is completely untouched. Nothing overlaps the buttons. */
+   button, and hamburger side-by-side in one single horizontal row inside the
+   pill. Strictly scoped to mobile — desktop is completely untouched. Nothing
+   overlaps the buttons. */
 @media (max-width: 768px) {
-  .header-actions,
   .header-pill {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
+    padding: 4px;
     position: relative;
     z-index: 1005;
     pointer-events: auto;
   }
-  /* Remove any pill/glass overlay that could stretch over the buttons. */
-  .header-pill {
-    background: none !important;
-    border: none !important;
-    box-shadow: none !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    padding: 0 !important;
-    gap: 8px !important;
-  }
-  /* Compact button size for the three side-by-side controls. */
+  /* All three buttons sit cleanly side-by-side inside the pill (not fixed). */
   .header-pill .btn-icon {
-    width: 36px;
-    height: 36px;
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 0;
+  }
+  #mobileMenu {
+    position: static;
+    pointer-events: auto;
+    z-index: 1005;
   }
   /* No pseudo-element or glow paints over the button faces on mobile. */
   .header-pill .btn-icon::before,
@@ -2563,9 +2561,20 @@ a:focus-visible {
     content: none !important;
     opacity: 0 !important;
   }
-  /* Keep the hamburger above the full-screen nav overlay (z-index 1001). */
-  #mobileMenu {
-    z-index: 1005;
-    pointer-events: auto;
+  /* Full-width dropdown below .header when opened. */
+  .nav.nav-open {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    inset: 0;
+    top: var(--header-height);
+    left: 0;
+    width: 100%;
+    background: var(--canvas);
+    border-top: 1px solid transparent;
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform 200ms ease;
+    z-index: 1001;
   }
 }
