@@ -503,8 +503,10 @@ body {
   opacity: 1;
 }
 
-.mobile-menu {
-  display: none;
+/* Hamburger is mobile-only: hidden on desktop (ID specificity beats .btn's
+   inline-flex), then shown inside the pill by the mobile media query below. */
+#mobileMenu {
+  display: none !important;
 }
 
 /* ============ Buttons ============ */
@@ -2411,7 +2413,8 @@ body {
     color: #0F1714;
   }
 
-  /* Mobile hamburger toggle: fixed and above the full-screen nav overlay */
+  /* Mobile hamburger toggle: stays inside .header-pill flow (positioned static
+     by the dedicated mobile pill block below) so it never overlaps the EN button. */
   #mobileMenu {
     display: inline-flex;
     align-items: center;
@@ -2419,12 +2422,8 @@ body {
     border: 1px solid var(--border);
     background: var(--surface-hover);
     color: var(--text);
-    position: fixed;
-    top: var(--space-3);
-    inset-inline-end: var(--space-3);
     width: 44px;
     height: 44px;
-    z-index: 1003;
     pointer-events: auto;
   }
 
@@ -2440,6 +2439,7 @@ body {
     height: 2px;
     background: currentColor;
     border-radius: 2px;
+    pointer-events: none;
     transition: background 200ms ease;
   }
   .hamburger::before,
@@ -2549,6 +2549,7 @@ a:focus-visible {
     padding: 0;
   }
   #mobileMenu {
+    display: inline-flex !important;
     position: static;
     pointer-events: auto;
     z-index: 1005;
