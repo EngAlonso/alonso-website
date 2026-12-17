@@ -337,6 +337,9 @@
     });
     localStorage.setItem(STORAGE_THEME, JSON.stringify(themeOverrides));
 
+    // social media URLs
+    saveSocialUrls();
+
     // Notify main site of changes
     window.dispatchEvent(new CustomEvent("alonso-content-change"));
     window.dispatchEvent(new StorageEvent("storage", { key: STORAGE_THEME, newValue: JSON.stringify(themeOverrides) }));
@@ -457,6 +460,18 @@
       "branding.social.twitter": "Twitter/X",
       "branding.social.instagram": "Instagram",
       "branding.social.custom": "Custom",
+      "branding.socialUrlsTitle": "Social Media &amp; Contact URLs",
+      "branding.socialUrlsHint": "Enter your profile links. Leave a field empty to hide that icon in the footer.",
+      "branding.social.instagramUrl": "Instagram",
+      "branding.social.whatsappUrl": "WhatsApp",
+      "branding.social.linkedinUrl": "LinkedIn",
+      "branding.social.githubUrl": "GitHub",
+      "branding.social.facebookUrl": "Facebook",
+      "branding.social.twitterUrl": "X (Twitter)",
+      "branding.social.tiktokUrl": "TikTok",
+      "branding.social.youtubeUrl": "YouTube",
+      "branding.social.behanceUrl": "Behance",
+      "branding.social.telegramUrl": "Telegram",
       "branding.labelEN": "Label (EN)",
       "branding.labelAR": "Label (AR)",
       "branding.url": "URL",
@@ -709,6 +724,18 @@
       "branding.social.twitter": "تويتر/إكس",
       "branding.social.instagram": "انستغرام",
       "branding.social.custom": "مخصص",
+      "branding.socialUrlsTitle": "روابط وسائل التواصل وجهات الاتصال",
+      "branding.socialUrlsHint": "أدخل روابط ملفاتك الشخصية. اترك الحقل فارغاً لإخفاء该项 من التذييل.",
+      "branding.social.instagramUrl": "انستغرام",
+      "branding.social.whatsappUrl": "واتساب",
+      "branding.social.linkedinUrl": "لينكد إن",
+      "branding.social.githubUrl": "جيت هب",
+      "branding.social.facebookUrl": "فيسبوك",
+      "branding.social.twitterUrl": "إكس (تويتر)",
+      "branding.social.tiktokUrl": "تيك توك",
+      "branding.social.youtubeUrl": "يوتيوب",
+      "branding.social.behanceUrl": "بيهانس",
+      "branding.social.telegramUrl": "تيليغرام",
       "branding.labelEN": "العنوان (EN)",
       "branding.labelAR": "العنوان (AR)",
       "branding.url": "الرابط",
@@ -1229,6 +1256,14 @@
   function getSocial() { try { return JSON.parse(localStorage.getItem(STORAGE_SOCIAL) || "[]"); } catch { return []; } }
   function setSocial(o) { localStorage.setItem(STORAGE_SOCIAL, JSON.stringify(o)); }
 
+  // ===== Per-platform Social URLs =====
+  const STORAGE_SOCIAL_URLS = "alonso-social-urls";
+  const SOCIAL_PLATFORMS = ["instagram", "whatsapp", "linkedin", "github", "facebook", "twitter", "tiktok", "youtube", "behance", "telegram"];
+  function getSocialUrls() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_SOCIAL_URLS) || "{}"); } catch { return {}; }
+  }
+  function setSocialUrls(o) { localStorage.setItem(STORAGE_SOCIAL_URLS, JSON.stringify(o)); }
+
   function renderSocialLinks() {
     const list = getSocial();
     const container = document.getElementById("social-links-list");
@@ -1742,6 +1777,23 @@
     updateBrandingPreviews();
   }
 
+  function loadSocialUrls() {
+    const urls = getSocialUrls();
+    SOCIAL_PLATFORMS.forEach((platform) => {
+      const inp = document.getElementById("social-" + platform);
+      if (inp) inp.value = urls[platform] || "";
+    });
+  }
+
+  function saveSocialUrls() {
+    const urls = {};
+    SOCIAL_PLATFORMS.forEach((platform) => {
+      const inp = document.getElementById("social-" + platform);
+      if (inp) urls[platform] = inp.value.trim();
+    });
+    setSocialUrls(urls);
+  }
+
   function updateBrandingPreviews() {
     const faviconPreview = document.getElementById("favicon-preview");
     const logoPreview = document.getElementById("logo-preview");
@@ -1759,6 +1811,16 @@
       updateBrandingPreviews();
       debouncedSave();
     });
+  });
+
+  // Social media URL fields
+  SOCIAL_PLATFORMS.forEach((platform) => {
+    const inp = document.getElementById("social-" + platform);
+    if (inp) {
+      inp.addEventListener("input", () => {
+        debouncedSave();
+      });
+    }
   });
 
   // Logo upload
@@ -1889,6 +1951,7 @@
       content: getContent(),
       projects: getProjects(),
       social: getSocial(),
+      socialUrls: getSocialUrls(),
       submissions: getSubmissions()
     };
     const blob = new Blob([JSON.stringify(config, null, 2)], { type: "application/json" });
@@ -1918,6 +1981,7 @@
         if (config.content) setContent(config.content);
         if (config.projects) setProjects(config.projects);
         if (config.social) setSocial(config.social);
+        if (config.socialUrls) setSocialUrls(config.socialUrls);
         if (config.submissions) localStorage.setItem(STORAGE_SUBMISSIONS, JSON.stringify(config.submissions));
         showToast(currentLang() === "ar" ? "تم استيراد الإعدادات بنجاح" : "Configuration imported successfully", "success");
         setTimeout(() => location.reload(), 500);
@@ -1943,7 +2007,7 @@
   document.getElementById("reset-backgrounds").addEventListener("click", () => resetSection("backgrounds", STORAGE_BG, currentLang() === "ar" ? "الخلفيات" : "Backgrounds"));
   document.getElementById("reset-all").addEventListener("click", () => {
     if (confirm(currentLang() === "ar" ? "تحذير: سيؤدي هذا إلى إعادة تعيين كل شيء. هل أنت متأكد؟" : "Warning: This will reset EVERYTHING. Are you sure?")) {
-      [STORAGE_BRANDING, STORAGE_THEME, STORAGE_CONTENT, STORAGE_BG, STORAGE_SECTION_BG, STORAGE_PROJECTS, STORAGE_SOCIAL, STORAGE_SUBMISSIONS].forEach(k => localStorage.removeItem(k));
+      [STORAGE_BRANDING, STORAGE_THEME, STORAGE_CONTENT, STORAGE_BG, STORAGE_SECTION_BG, STORAGE_PROJECTS, STORAGE_SOCIAL, STORAGE_SUBMISSIONS, STORAGE_SOCIAL_URLS].forEach(k => localStorage.removeItem(k));
       location.reload();
     }
   });
@@ -2135,6 +2199,7 @@
     if (bg.footer) document.getElementById("footer-bg-image").value = bg.footer;
     if (bg.body) document.getElementById("body-bg-image").value = bg.body;
     loadBranding();
+    loadSocialUrls();
     renderSocialLinks();
     renderSectionBackgrounds();
     renderProjects();

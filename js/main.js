@@ -276,6 +276,82 @@
       const hero = $('#home');
       if (hero) hero.style.backgroundImage = `url('${bg.hero}')`;
     }
+
+    renderFooterSocials();
+    bindContactInfo();
+  }
+
+  // ===== Per-platform Social URLs =====
+  const STORAGE_SOCIAL_URLS = "alonso-social-urls";
+  function getSocialUrls() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_SOCIAL_URLS) || '{}'); } catch { return {}; }
+  }
+
+  const SOCIAL_PLATFORMS = ["instagram", "whatsapp", "linkedin", "github", "facebook", "twitter", "tiktok", "youtube", "behance", "telegram"];
+
+  // Official 20x20 SVG icons (fill=currentColor so they inherit link color)
+  const SOCIAL_ICONS = {
+    instagram: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="12.5" x2="17.51" y2="12.5"/></svg>`,
+    whatsapp: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.05 4.754c-6.657-2.96-13.709-.335-17.21 5.336C.048 13.335 4.08 22.33 9.106 23.45c4.613 1.01 9.635-2.418 10.944-7.77 1.292-5.238-3.076-11.268-10-10.926zm-2.41 11.09c-1.617 2.946-4.807 4.424-8.03 4.424-1.794 0-3.27-.46-4.172-1.293-.993-.92-1.6-2.167-1.886-3.42-.19-.876-.07-1.795.4-2.604.493-.85 1.195-1.58 2.124-2.017l-.001-.001c.24-.114.492-.212.748-.293a6 6 0 0 1 .806-.215c.567-.118 1.158-.172 1.77-.164.487.007.994.056 1.507.17.674.15 1.275.372 1.747.702.618.432.99 1.012 1.098 1.65.155.913.09 1.849-.215 2.746z"/></svg>`,
+    linkedin: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>`,
+    github: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-4.75 0-2.08-1.06-4-3-5.48-.91-.36-1.82-.88-2.02-1.76-.2-.91-1.04-1.62-2.12-1.62-1.28 0-2.67.67-3.64 1.48-.15-.42-.49-.76-.89-.89-1.48-.82-3.59-.74-5.62 0-.41.13-.75.47-.89.89-.98.81-2.36 1.48-3.64 1.48-1.08 0-1.93-.71-2.12-1.62A2 2 0 0 1 3 11.75c0-1.65 3.3-4.4 6.44-4.75a3.37 3.37 0 0 0-.94 2.61v3.87m-9.89 5.14c-.01-.16-.02-.31-.02-.47 0-.88.42-1.58 1.08-2.12.12-.13.25-.26.39-.38.07-.02.15-.05.22-.07.26-.09.52-.16.79-.21.58-.1 1.16-.17 1.73-.2 1.02-.05 2.05-.07 3.08-.05 1.03-.02 2.07.02 3.09.05.57.03 1.15.11 1.73.2.27.05.52.12.79.21.07.02.15.05.22.07.14.13.27.26.39.38.67.54 1.08 1.24 1.08 2.12 0 .16-.01.31-.02.47"/></svg>`,
+    facebook: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>`,
+    twitter: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>`,
+    tiktok: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2" ry="2"/><path d="M16 24a4 4 0 0 0 4-4V8a4 4 0 0 0-4-4H4a4 4 0 0 0-4 4v12a4 4 0 0 0 4 4z"/></svg>`,
+    youtube: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 0 4.5A2.78 2.78 0 0 0 3.4 19.5a22.6 22.6 0 0 0 8.6 0 2.78 2.78 0 0 0 1.94 2 29 29 0 0 0 4.6 0c1.88 0 3.75-.28 5.45-.75a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 0-4.5 29 29 0 0 0 0-4.5z"/><polygon points="10 15 16 12 10 9 10 15"/></svg>`,
+    behance: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2h-6c-2 0-3.2.6-3.9 1.5-.9 1.1-1.1 2.7-.7 4.2l.2.8c.4 1.4 1.1 2.8 2.3 3.8 1.1.9 2.6 1.1 4.1.8 1.5-.2 2.8-1 3.7-2.2l.4-.6c.5-.9.5-1.9.1-2.9-.6-1.4-1.7-2.2-3.2-2.6M17 14h-6c-2 0-3.2.6-3.9 1.5-.9 1.1-1.1 2.7-.7 4.2l.2.8c.4 1.4 1.1 2.8 2.3 3.8 1.1 .9 2.6 1.1 4.1.8 1.5-.2 2.8-1 3.7-2.2l.4-.6c.5-.9.5-1.9.1-2.9-.6-1.4-1.7-2.2-3.2-2.6"/></svg>`,
+    telegram: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.29 16.544l3.38-.572a1 1 0 0 1 1.48.516l1.78 3.162a.5.5 0 0 0 .93.0l3.99-4.873a1 1 0 0 1 1.5-.046l4.68 2.288a1 1 0 0 1 .5 1.84l-3.38 5.84a1 1 0 0 1-1.49-.542l-1.28-2.22a.5.5 0 0 0-.93 0l-2.01 2.45a1 1 0 0 1-1.5.046l-4.68-2.288a1 1 0 0 1-.5-1.84z"/></svg>",
+  };
+
+  function normalizeWhatsAppUrl(url) {
+    const trimmed = (url || '').trim();
+    if (!trimmed) return '';
+    if (/^https?:\/\//i.test(trimmed)) return trimmed;
+    // bare number -> wa.me link
+    const digits = trimmed.replace(/\D/g, '');
+    return digits ? 'https://wa.me/' + digits : trimmed;
+  }
+
+  function renderFooterSocials() {
+    const urls = getSocialUrls();
+    const container = $('#footer-social-dynamic');
+    if (!container) return;
+    container.innerHTML = '';
+    SOCIAL_PLATFORMS.forEach((platform) => {
+      const url = (urls[platform] || '').trim();
+      if (!url) return;
+      const link = document.createElement('a');
+      const href = platform === 'whatsapp' ? normalizeWhatsAppUrl(url) : url;
+      if (!href) return;
+      link.href = href;
+      link.className = 'footer-social-link';
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.aria-label = platform;
+      link.innerHTML = '<span class="social-icon" aria-hidden="true">' + (SOCIAL_ICONS[platform] || '') + '</span>';
+      container.appendChild(link);
+    });
+  }
+
+  function bindContactInfo() {
+    const content = getContentOverrides();
+    const lang = (state && state.lang) || 'ar';
+    const suffix = '_' + lang;
+    const setIf = (id, key, fallback) => {
+      const el = $(id);
+      if (!el) return;
+      const val = content[key + suffix] || content[key] || fallback || '';
+      if (val) el.textContent = val;
+    };
+    setIf('#footer-location-value', 'contact.locationVal');
+    setIf('#footer-email-value', 'contact.email');
+    setIf('#footer-phone-value', 'contact.phone');
+    setIf('#footer-hours-value', 'contact.hours');
+
+    // Contact section WhatsApp button
+    const whatsappUrl = normalizeWhatsAppUrl(getSocialUrls().whatsapp);
+    const btn = $('#contact-whatsapp-btn');
+    if (btn && whatsappUrl) btn.href = whatsappUrl;
   }
 
   // ========================================================================
@@ -1054,7 +1130,7 @@
       if (e.key === 'alonso-theme' && e.newValue) {
         applyTheme(e.newValue);
       }
-      if (e.key === 'alonso-content-overrides' || e.key === 'alonso-theme-overrides' || e.key === 'alonso-bg-overrides' || e.key === 'alonso-projects') {
+      if (e.key === 'alonso-content-overrides' || e.key === 'alonso-theme-overrides' || e.key === 'alonso-bg-overrides' || e.key === 'alonso-projects' || e.key === 'alonso-social-urls') {
         applyOverrides();
         if (e.key === 'alonso-projects' || e.key === 'alonso-content-overrides') {
           renderProjects();
