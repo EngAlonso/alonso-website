@@ -507,13 +507,6 @@ body {
   display: none;
 }
 
-/* Desktop cleanup: .btn/.btn-icon also set display at equal specificity
-   (0,1,0) and come later in the file, so they would win over the rule
-   above. This higher-specificity rule actually hides the button. */
-.header-pill .mobile-menu {
-  display: none;
-}
-
 /* ============ Buttons ============ */
 .btn {
   display: inline-flex;
@@ -2365,7 +2358,7 @@ body {
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .nav {
     position: fixed;
     inset: 0;
@@ -2380,7 +2373,7 @@ body {
     transform: translateX(100%);
     visibility: hidden;
     transition: transform 200ms ease, visibility 0s linear 200ms;
-    z-index: 90;
+    z-index: 1001;
   }
 
   [dir="rtl"] .nav {
@@ -2410,14 +2403,29 @@ body {
     color: var(--text);
   }
 
-  /* Mobile menu toggle: visible button (beats the pill's border:none rule) */
-  .header-pill .mobile-menu {
+  [dir="rtl"] .nav .nav-link {
+    text-align: right;
+  }
+
+  [data-theme="light"] .nav-link {
+    color: #0F1714;
+  }
+
+  /* Mobile hamburger toggle: fixed and above the full-screen nav overlay */
+  #mobileMenu {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     border: 1px solid var(--border);
     background: var(--surface-hover);
     color: var(--text);
+    position: fixed;
+    top: var(--space-3);
+    inset-inline-end: var(--space-3);
+    width: 44px;
+    height: 44px;
+    z-index: 1003;
+    pointer-events: auto;
   }
 
   /* Visible hamburger icon: three clean bars */

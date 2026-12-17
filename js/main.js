@@ -479,6 +479,14 @@
       });
     });
 
+    // Close when tapping outside the menu
+    document.addEventListener('click', (e) => {
+      if (!nav.classList.contains('nav-open')) return;
+      if (btn.contains(e.target) || nav.contains(e.target)) return;
+      btn.setAttribute('aria-expanded', 'false');
+      nav.classList.remove('nav-open');
+    });
+
     // Close on Escape key
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && nav.classList.contains('nav-open')) {
