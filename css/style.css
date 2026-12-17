@@ -2527,15 +2527,10 @@ a:focus-visible {
   background: var(--accent);
 }
 
-/* Mobile header controls (max-width: 768px): theme, language and hamburger
-   side-by-side in a compact flex row, unblocked and above the sticky header so
-   none of them can be covered by a stretched pill or overlay. */
+/* Mobile header controls (max-width: 768px only): theme toggle, EN language
+   button, and hamburger side-by-side in a compact flex row. Strictly scoped to
+   mobile — desktop is completely untouched. Nothing overlaps the buttons. */
 @media (max-width: 768px) {
-  /* Raise the header above the full-screen nav overlay (z-index 1001) so the
-     action buttons stay reachable — including the hamburger that closes it. */
-  .header {
-    z-index: 1006;
-  }
   .header-actions,
   .header-pill {
     display: flex;
@@ -2545,10 +2540,9 @@ a:focus-visible {
     z-index: 1005;
     pointer-events: auto;
   }
-  /* Remove the stretched dark pill/glass overlay on mobile so the three
-     buttons sit cleanly side-by-side with nothing covering them. */
+  /* Remove any pill/glass overlay that could stretch over the buttons. */
   .header-pill {
-    background: transparent !important;
+    background: none !important;
     border: none !important;
     box-shadow: none !important;
     backdrop-filter: none !important;
@@ -2556,13 +2550,22 @@ a:focus-visible {
     padding: 0 !important;
     gap: 8px !important;
   }
+  /* Compact button size for the three side-by-side controls. */
   .header-pill .btn-icon {
     width: 36px;
     height: 36px;
   }
-  /* Kill the glow pseudo-element so nothing paints over the button faces. */
-  .btn-icon::before,
-  .btn-icon:hover::before {
+  /* No pseudo-element or glow paints over the button faces on mobile. */
+  .header-pill .btn-icon::before,
+  .header-pill .btn-icon::after,
+  .header-pill .btn-icon:hover::before,
+  .header-pill .btn-icon:hover::after {
+    content: none !important;
     opacity: 0 !important;
+  }
+  /* Keep the hamburger above the full-screen nav overlay (z-index 1001). */
+  #mobileMenu {
+    z-index: 1005;
+    pointer-events: auto;
   }
 }
