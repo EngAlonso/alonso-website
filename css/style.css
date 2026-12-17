@@ -2526,3 +2526,43 @@ a:focus-visible {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--accent);
 }
+
+/* Mobile header controls (max-width: 768px): theme, language and hamburger
+   side-by-side in a compact flex row, unblocked and above the sticky header so
+   none of them can be covered by a stretched pill or overlay. */
+@media (max-width: 768px) {
+  /* Raise the header above the full-screen nav overlay (z-index 1001) so the
+     action buttons stay reachable — including the hamburger that closes it. */
+  .header {
+    z-index: 1006;
+  }
+  .header-actions,
+  .header-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    z-index: 1005;
+    pointer-events: auto;
+  }
+  /* Remove the stretched dark pill/glass overlay on mobile so the three
+     buttons sit cleanly side-by-side with nothing covering them. */
+  .header-pill {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding: 0 !important;
+    gap: 8px !important;
+  }
+  .header-pill .btn-icon {
+    width: 36px;
+    height: 36px;
+  }
+  /* Kill the glow pseudo-element so nothing paints over the button faces. */
+  .btn-icon::before,
+  .btn-icon:hover::before {
+    opacity: 0 !important;
+  }
+}
