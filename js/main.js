@@ -217,6 +217,16 @@
       'system.stage3.text': 'Protection against hacking, specific permissions for each employee, and backups that keep your company and customer data completely secure.',
       'system.stage4.title': 'Full control panel, 100% yours',
       'system.stage4.text': 'You control every detail yourself easily, online or offline, and the system is assembled before you ready to launch.',
+      'arch.eyebrow': 'System architecture from the inside',
+      'arch.heading': 'Not just an interface.. a complete system',
+      'arch.s1.title': 'Client-winning design & interface',
+      'arch.s1.desc': 'A fast, comfortable interface on mobile and desktop that makes your visitors trust your work from the first second.',
+      'arch.s2.title': 'Clean code architecture and rocket speed',
+      'arch.s2.desc': 'Professional code written from scratch with no heavy templates — opens in fractions of a second and removes any workload pressure.',
+      'arch.s3.title': 'Full protection and encryption for your data',
+      'arch.s3.desc': 'Protection against hacking, specific permissions for each employee, and backups that keep your company and customer data completely secure.',
+      'arch.s4.title': 'Full control panel, 100% yours',
+      'arch.s4.desc': 'You control every detail yourself easily, online or offline, and the system is assembled before you ready to launch.',
     },
   };
 
@@ -1343,6 +1353,7 @@
     initTiltCards();
     initScrollDrivenSystem();
     initScrollProgress();
+    initArchShowcase();
 
     // Event listeners for toggles
     const langBtn = $('#langToggle');
@@ -1383,6 +1394,50 @@
 
     // Re-init reveal animations on language change (content may change)
     window.addEventListener('alonso-lang-change', initRevealAnimations);
+  }
+
+  // ========================================================================
+  // Arch Scrollytelling Showcase
+  // ========================================================================
+  function initArchShowcase() {
+    const section = document.getElementById('system');
+    const stack = document.getElementById('archStack');
+    if (!section || !stack) return;
+    const layers = Array.from(stack.querySelectorAll('.arch-layer'));
+    const cards = Array.from(section.querySelectorAll('.arch-card'));
+    const counter = document.getElementById('archCounter');
+    const barFill = document.getElementById('archBarFill');
+    let active = false, ticking = false;
+
+    const update = () => {
+      ticking = false;
+      const rect = section.getBoundingClientRect();
+      const scrollable = section.offsetHeight - window.innerHeight;
+      if (scrollable <= 0) return;
+      const progress = Math.min(1, Math.max(0, -rect.top / scrollable));
+      const spread = Math.sin(progress * Math.PI) * 58;
+      const rotZ = -26 + progress * 18;
+      stack.style.transform = `rotateX(50deg) rotateZ(${rotZ.toFixed(1)}deg)`;
+      const stage = Math.min(3, Math.floor(progress * 3.99));
+      layers.forEach((layer, idx) => {
+        const zOffset = (3 - idx) * (10 + spread);
+        layer.style.transform = `translate3d(0, 0, ${zOffset.toFixed(1)}px)`;
+        layer.classList.toggle('is-highlighted', idx === stage);
+      });
+      cards.forEach((card, idx) => card.classList.toggle('is-active', idx === stage));
+      if (counter) counter.textContent = `0${stage + 1} / 04`;
+      if (barFill) barFill.style.width = `${(stage + 1) * 25}%`;
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    update();
   }
 
   // ========================================================================
