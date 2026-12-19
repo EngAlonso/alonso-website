@@ -227,6 +227,16 @@
       'arch.s3.desc': 'Protection against hacking, specific permissions for each employee, and backups that keep your company and customer data completely secure.',
       'arch.s4.title': 'Full control panel, 100% yours',
       'arch.s4.desc': 'You control every detail yourself easily, online or offline, and the system is assembled before you ready to launch.',
+      'dive.eyebrow': 'From interface to code, from code to system',
+      'dive.heading': 'See your work from the inside — True X-Ray',
+      'dive.s1.title': 'The final interface your client receives',
+      'dive.s1.desc': 'That\'s the final shape your client receives — a premium, easy interface that finishes their work in seconds.',
+      'dive.s2.title': 'Getting into the code',
+      'dive.s2.desc': 'When we dive into the code.. there are no ready templates; every line is written specifically to serve your workflow cycle.',
+      'dive.s3.title': 'Protection and encryption for your data and accounts',
+      'dive.s3.desc': 'Full protection and encryption for your data and accounts — specific permissions for each employee and automatic backups.',
+      'dive.s4.title': 'Your system, online and offline',
+      'dive.s4.desc': 'Your system 100% — work online and offline and connected with each other from the first invoice to the last report.',
     },
   };
 
@@ -1353,7 +1363,7 @@
     initTiltCards();
     initScrollDrivenSystem();
     initScrollProgress();
-    initArchShowcase();
+    initDiveShowcase();
 
     // Event listeners for toggles
     const langBtn = $('#langToggle');
@@ -1437,6 +1447,89 @@
     };
 
     window.addEventListener('scroll', onScroll, { passive: true });
+    update();
+  }
+
+  // ========================================================================
+  // X-Ray Scrollytelling Showcase (System-to-Code Dive)
+  // ========================================================================
+  function initDiveShowcase() {
+    const section = document.getElementById('system');
+    const sticky = section ? section.querySelector('.dive-sticky') : null;
+    const stack = document.getElementById('diveStack');
+    const cards = Array.from(section.querySelectorAll('.dive-card'));
+    const counter = document.getElementById('diveCounter');
+    const barFill = document.getElementById('diveBarFill');
+    const layers = Array.from(stack.querySelectorAll('.dive-layer'));
+    if (!section || !stack) return;
+
+    // Phase boundaries as fractions of the sticky container's scrollable range:
+    // P1: 0–25%, P2: 25–55%, P3: 55–80%, P4: 80–100%
+    const PHASES = [0.25, 0.55, 0.80, 1.00];
+
+    let ticking = false;
+
+    function update() {
+      ticking = false;
+      const rect = section.getBoundingClientRect();
+      const stickyTop = rect.top - parseFloat(getComputedStyle(section).paddingTop || '0') - rect.top; // 0 when section at top
+      // Scroll progress through the sticky container: section top leaves viewport
+      const sectionTopRelative = rect.top - window.innerHeight + (rect.bottom - rect.top) * 0; // placeholder
+      // Sticky container begins sticking when section.top === headerHeight.
+      // We measure progress as the sticky container's internal scroll ratio.
+      const headerHeight = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height') || '80');
+      // The sticky container is fixed at top=headerHeight; section enters view at top.
+      // Progress = how far the sticky container has scrolled through its own height.
+      // scrollY at which sticky starts: section.getBoundingClientRect().top + scrollY - headerHeight
+      const scrollY = window.scrollY;
+      const sectionTopAbs = rect.top + scrollY;
+      const stickyStart = sectionTopAbs - headerHeight;
+      const stickyScrollHeight = stack.offsetHeight - window.innerHeight; // tall container scroll range
+      const progress = stickyScrollHeight > 0
+        ? Math.min(1, Math.max(0, (scrollY - stickyStart) / stickyScrollHeight))
+        : 0;
+
+      // Determine active stage
+      const stage = PHASES.findIndex((b, i) => progress <= b && (i === 0 || progress > PHASES[i - 1]));
+      const stageIdx = Math.max(0, Math.min(3, stage));
+      const stageProgress = stageIdx === 0
+        ? progress / PHASES[0]
+        : (progress - PHASES[stageIdx - 1]) / (PHASES[stageIdx] - PHASES[stageIdx - 1]);
+
+      // UI updates
+      cards.forEach((card, idx) => card.classList.toggle('is-active', idx === stageIdx));
+      layers.forEach((layer, idx) => {
+        layer.classList.toggle('is-highlighted', idx === stageIdx);
+        // GPU-composited scale: X-Ray zoom on phase 2 (index 1)
+        const scale = stageIdx === 1 ? 1 + 0.18 * stageProgress : 1;
+        layer.style.transform = `translate3d(0, 0, 0) scale(${scale.toFixed(3)})`;
+      });
+      const percent = Math.round(progress * 100);
+      if (counter) counter.textContent = `0${stageIdx + 1} / 04`;
+      if (barFill) barFill.style.width = `${percent}%`;
+    }
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    };
+
+    // IntersectionObserver-gated: only run the rAF loop when the section is visible
+    const observer = new IntersectionObserver((entries) => {
+      const [entry] = entries;
+      if (!entry) return;
+      const visible = entry.isIntersecting;
+      if (visible) {
+        window.addEventListener('scroll', onScroll, { passive: true });
+        update();
+      } else {
+        window.removeEventListener('scroll', onScroll);
+      }
+    }, { threshold: 0 });
+
+    observer.observe(section);
     update();
   }
 

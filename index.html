@@ -9,6 +9,50 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <style id="dive-showcase-styles">
+.dive-showcase { position: relative; height: 340vh; }
+@media (max-width: 768px) {
+  .dive-showcase { height: 280vh; }
+}
+.dive-sticky { position: sticky; top: var(--header-height); height: calc(100vh - var(--header-height)); overflow: hidden; position: relative; }
+.dive-layout { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 40px; width: 100%; height: 100%; }
+@media (max-width: 768px) {
+  .dive-layout { grid-template-columns: 1fr; gap: 24px; text-align: center; }
+}
+.dive-eyebrow { display: inline-block; font-size: 0.85rem; font-weight: 700; color: #4CAF50; margin-bottom: 8px; direction: ltr; }
+.dive-heading { font-size: clamp(1.6rem, 2.8vw, 2.4rem); font-weight: 800; margin-bottom: 24px; color: var(--text); }
+.dive-cards { position: relative; min-height: 180px; }
+.dive-card { position: absolute; inset: 0; background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 18px; padding: 24px; opacity: 0; transform: translate3d(0, 14px, 0); pointer-events: none; transition: opacity 240ms ease-out, transform 240ms ease-out; }
+[data-theme="light"] .dive-card { background: rgba(243, 243, 238, 0.85); border-color: var(--border); box-shadow: 0 12px 30px rgba(0,0,0,0.08); }
+.dive-card.is-active { opacity: 1; transform: translate3d(0, 0, 0); pointer-events: auto; }
+.dive-card-badge { font-family: 'Space Grotesk', monospace; font-size: 0.78rem; font-weight: 700; color: #4CAF50; margin-bottom: 8px; direction: ltr; display: inline-block; }
+.dive-card h3 { font-size: 1.25rem; margin-bottom: 8px; color: var(--text); }
+.dive-card p { font-size: 0.98rem; line-height: 1.65; color: var(--text-muted); }
+.dive-progress { display: flex; align-items: center; gap: 14px; position: absolute; bottom: 32px; left: 50%; transform: translate3d(-50%, 0, 0); z-index: 10; }
+@media (max-width: 768px) {
+  .dive-progress { bottom: 20px; flex-direction: column; gap: 10px; }
+}
+.dive-counter { font-family: 'Space Grotesk', monospace; font-size: 0.85rem; font-weight: 700; color: #4CAF50; direction: ltr; }
+.dive-bar { flex: 1; max-width: 180px; height: 4px; background: rgba(76, 175, 80, 0.16); border-radius: 4px; overflow: hidden; }
+.dive-bar-fill { height: 100%; width: 25%; background: #4CAF50; transition: width 150ms ease-out; }
+.dive-stage { display: flex; align-items: center; justify-content: center; perspective: 1100px; height: 380px; }
+@media (max-width: 768px) {
+  .dive-stage { height: 260px; }
+}
+.dive-stack { position: relative; width: 320px; height: 210px; transform-style: preserve-3d; transform: rotateX(50deg) rotateZ(-26deg); will-change: transform; }
+@media (max-width: 768px) {
+  .dive-stack { width: 240px; height: 155px; }
+}
+.dive-layer { position: absolute; inset: 0; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); padding: 16px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--shadow-lg); will-change: transform; opacity: 1; transform: translate3d(0, 0, 0); }
+[data-theme="light"] .dive-layer { background: var(--surface); border-color: var(--border); box-shadow: 0 14px 28px rgba(0,0,0,0.12); }
+.dive-layer.is-highlighted { border-color: #4CAF50; box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 24px rgba(76, 175, 80, 0.35); }
+.dive-layer-head { display: flex; align-items: center; justify-content: space-between; font-family: 'Space Grotesk', monospace; font-size: 0.72rem; font-weight: 700; color: #4CAF50; direction: ltr; }
+.dive-dot { width: 8px; height: 8px; border-radius: 50%; background: #4CAF50; }
+.dive-layer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; direction: ltr; }
+.dive-chip { background: rgba(76, 175, 80, 0.1); border: 1px solid rgba(76, 175, 80, 0.22); border-radius: 8px; padding: 8px 6px; font-family: 'Space Grotesk', monospace; font-size: 0.68rem; text-align: center; color: var(--text); }
+.dive-ui-bars { display: flex; align-items: flex-end; gap: 10px; height: 90px; padding: 8px; background: rgba(76, 175, 80, 0.06); border-radius: 10px; }
+.dive-ui-bars span { flex: 1; background: linear-gradient(180deg, #4CAF50 0%, #2E7D32 100%); border-radius: 6px 6px 2px 2px; }
+  </style>
   <link rel="icon" type="image/jpeg" href="logo/image_c0bf5656.jpg">
   <link rel="apple-touch-icon" href="logo/image_c0bf5656.jpg">
 </head>
@@ -150,70 +194,70 @@
       </div>
     </section>
 
-    <!-- System Architecture Showcase (Isometric Scrollytelling) -->
-    <section class="arch-showcase" id="system" aria-label="System Architecture Showcase">
-      <div class="arch-sticky">
-        <div class="container arch-layout">
-          <div class="arch-info">
-            <span class="arch-eyebrow" data-i18n="arch.eyebrow">هندسة النظام من الداخل</span>
-            <h2 class="arch-heading" data-i18n="arch.heading">مش مجرد واجهة.. ده نظام متكامل</h2>
-            <div class="arch-cards">
-              <article class="arch-card is-active" data-stage="0">
-                <div class="arch-card-badge">01 — UI / UX</div>
-                <h3 data-i18n="arch.s1.title">تصميم واجهة تشد العميل</h3>
-                <p data-i18n="arch.s1.desc">واجهة سريعة ومريحة على الموبايل والكمبيوتر تخلي زوارك يثقوا في شغلك من أول ثانية.</p>
+    <!-- Full-Screen System-to-Code Dive Showcase (X-Ray Scrollytelling) -->
+    <section class="dive-showcase" id="system" aria-label="System-to-Code Dive Showcase">
+      <div class="dive-sticky">
+        <div class="container dive-layout">
+          <div class="dive-info">
+            <span class="dive-eyebrow" data-i18n="dive.eyebrow">من الواجهة للكود، ومن الكود للنظام</span>
+            <h2 class="dive-heading" data-i18n="dive.heading">شوف شغلك من الداخل، True X-Ray</h2>
+            <div class="dive-cards">
+              <article class="dive-card is-active" data-stage="0">
+                <div class="dive-card-badge">01 — فرونت إند</div>
+                <h3 data-i18n="dive.s1.title">الواجهة النهائية اللي بيستلمها عميلك</h3>
+                <p data-i18n="dive.s1.desc">ده الشكل النهائي اللي بيستلمه عميلك — واجهة فخمة وسهلة تخلص شغله في ثواني.</p>
               </article>
-              <article class="arch-card" data-stage="1">
-                <div class="arch-card-badge">02 — ARCHITECTURE</div>
-                <h3 data-i18n="arch.s2.title">بنية برمجية نظيفة وسرعة صاروخية</h3>
-                <p data-i18n="arch.s2.desc">كود مكتوب باحترافية من الصفر من غير قوالب تقيلة، بيفتح في أجزاء من الثانية ويشيل أي ضغط شغل.</p>
+              <article class="dive-card" data-stage="1">
+                <div class="dive-card-badge">02 — كود</div>
+                <h3 data-i18n="dive.s2.title">لسه جوه الكود</h3>
+                <p data-i18n="dive.s2.desc">لما ندخل جوه الكود.. مفيش قوالب جاهزة؛ كل سطر مكتوب مخصوص عشان يخدم دورة شغلك.</p>
               </article>
-              <article class="arch-card" data-stage="2">
-                <div class="arch-card-badge">03 — SECURITY</div>
-                <h3 data-i18n="arch.s3.title">حماية وتشفير كامل لبياناتك</h3>
-                <p data-i18n="arch.s3.desc">تأمين ضد الاختراق، صلاحيات محددة لكل موظف، ونسخ احتياطي يحفظ بيانات شركتك وعملاءك بأمان تام.</p>
+              <article class="dive-card" data-stage="2">
+                <div class="dive-card-badge">03 — سيكورتي</div>
+                <h3 data-i18n="dive.s3.title">حماية وتشفير لبياناتك وحساباتك</h3>
+                <p data-i18n="dive.s3.desc">حماية وتشفير كامل لبياناتك وحساباتك — صلاحيات محددة لكل موظف ونسخ احتياطي تلقائي.</p>
               </article>
-              <article class="arch-card" data-stage="3">
-                <div class="arch-card-badge">04 — FULL CONTROL</div>
-                <h3 data-i18n="arch.s4.title">لوحة تحكم كاملة ملكك 100%</h3>
-                <p data-i18n="arch.s4.desc">بتتحكم في كل تفصيلة بنفسك بسهولة، أونلاين أو أوفلاين، والنظام بيتجمع قدامك جاهز للانطلاق.</p>
+              <article class="dive-card" data-stage="3">
+                <div class="dive-card-badge">04 — سينك</div>
+                <h3 data-i18n="dive.s4.title">سيستم ملكك، أونلاين وأوفلاين</h3>
+                <p data-i18n="dive.s4.desc">سيستم ملكك 100% — شغل أونلاين وأوفلاين ومتصل ببعضه من أول فاتورة لآخر تقرير.</p>
               </article>
             </div>
-            <div class="arch-progress">
-              <span class="arch-counter" id="archCounter">01 / 04</span>
-              <div class="arch-bar"><div class="arch-bar-fill" id="archBarFill"></div></div>
+            <div class="dive-progress">
+              <span class="dive-counter" id="diveCounter">01 / 04</span>
+              <div class="dive-bar"><div class="dive-bar-fill" id="diveBarFill"></div></div>
             </div>
           </div>
 
-          <div class="arch-stage">
-            <div class="arch-stack" id="archStack">
-              <div class="arch-layer" data-layer="3">
-                <div class="arch-layer-head"><span>ADMIN & SYNC ENGINE</span><span class="arch-dot"></span></div>
-                <div class="arch-layer-grid">
-                  <div class="arch-chip">Cloud Sync: ON</div>
-                  <div class="arch-chip">Offline Ready</div>
-                  <div class="arch-chip">100% Ownership</div>
+          <div class="dive-stage">
+            <div class="dive-stack" id="diveStack">
+              <div class="dive-layer" data-layer="3">
+                <div class="dive-layer-head"><span>ADMIN & SYNC ENGINE</span><span class="dive-dot"></span></div>
+                <div class="dive-layer-grid">
+                  <div class="dive-chip">Cloud Sync: ON</div>
+                  <div class="dive-chip">Offline Ready</div>
+                  <div class="dive-chip">100% Ownership</div>
                 </div>
               </div>
-              <div class="arch-layer" data-layer="2">
-                <div class="arch-layer-head"><span>ZERO-TRUST SECURITY</span><span class="arch-dot"></span></div>
-                <div class="arch-layer-grid">
-                  <div class="arch-chip">SSL / AES-256</div>
-                  <div class="arch-chip">Role Permissions</div>
-                  <div class="arch-chip">Auto Backup</div>
+              <div class="dive-layer" data-layer="2">
+                <div class="dive-layer-head"><span>ZERO-TRUST SECURITY</span><span class="dive-dot"></span></div>
+                <div class="dive-layer-grid">
+                  <div class="dive-chip">SSL / AES-256</div>
+                  <div class="dive-chip">Role Permissions</div>
+                  <div class="dive-chip">Auto Backup</div>
                 </div>
               </div>
-              <div class="arch-layer" data-layer="1">
-                <div class="arch-layer-head"><span>CORE API & DATABASE</span><span class="arch-dot"></span></div>
-                <div class="arch-layer-grid">
-                  <div class="arch-chip">0.4s Load Time</div>
-                  <div class="arch-chip">Clean Code</div>
-                  <div class="arch-chip">99.9% Uptime</div>
+              <div class="dive-layer" data-layer="1">
+                <div class="dive-layer-head"><span>CORE API & DATABASE</span><span class="dive-dot"></span></div>
+                <div class="dive-layer-grid">
+                  <div class="dive-chip">0.4s Load Time</div>
+                  <div class="dive-chip">Clean Code</div>
+                  <div class="dive-chip">99.9% Uptime</div>
                 </div>
               </div>
-              <div class="arch-layer arch-layer-top" data-layer="0">
-                <div class="arch-layer-head"><span>ALONSO LIVE INTERFACE</span><span class="arch-dot"></span></div>
-                <div class="arch-ui-bars">
+              <div class="dive-layer dive-layer-top" data-layer="0">
+                <div class="dive-layer-head"><span>ALONSO LIVE INTERFACE</span><span class="dive-dot"></span></div>
+                <div class="dive-ui-bars">
                   <span style="height:45%"></span><span style="height:75%"></span><span style="height:60%"></span><span style="height:95%"></span><span style="height:80%"></span>
                 </div>
               </div>

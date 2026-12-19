@@ -3533,42 +3533,4 @@ a:focus-visible {
     z-index: 1001;
   }
 
-  /* ==========================================================================
-     System Architecture Showcase — Isometric Scrollytelling
-     ========================================================================== */
-  .arch-showcase { position: relative; height: 280vh; }
-  .arch-sticky { position: sticky; top: var(--header-height); height: calc(100vh - var(--header-height)); display: flex; align-items: center; overflow: hidden; }
-  .arch-layout { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 40px; width: 100%; }
-  .arch-eyebrow { display: inline-block; font-size: 0.85rem; font-weight: 700; color: #2ECC8A; margin-bottom: 8px; }
-  .arch-heading { font-size: clamp(1.6rem, 2.8vw, 2.4rem); font-weight: 800; margin-bottom: 24px; color: var(--text); }
-  .arch-cards { position: relative; min-height: 170px; }
-  .arch-card { position: absolute; inset: 0; background: rgba(14, 28, 22, 0.92); border: 1px solid rgba(46, 204, 138, 0.25); border-radius: 18px; padding: 24px; opacity: 0; transform: translate3d(0, 14px, 0); pointer-events: none; transition: opacity 240ms ease-out, transform 240ms ease-out; }
-  [data-theme="light"] .arch-card { background: #FFFFFF; border-color: rgba(25, 130, 90, 0.22); box-shadow: 0 12px 30px rgba(17, 94, 66, 0.08); }
-  .arch-card.is-active { opacity: 1; transform: translate3d(0, 0, 0); pointer-events: auto; }
-  .arch-card-badge { font-family: 'Space Grotesk', monospace; font-size: 0.78rem; font-weight: 700; color: #2ECC8A; margin-bottom: 8px; direction: ltr; display: inline-block; }
-  .arch-card h3 { font-size: 1.25rem; margin-bottom: 8px; color: var(--text); }
-  .arch-card p { font-size: 0.98rem; line-height: 1.65; color: var(--text-muted); }
-  .arch-progress { display: flex; align-items: center; gap: 14px; margin-top: 20px; }
-  .arch-counter { font-family: 'Space Grotesk', monospace; font-size: 0.85rem; font-weight: 700; color: #2ECC8A; direction: ltr; }
-  .arch-bar { flex: 1; max-width: 180px; height: 4px; background: rgba(46, 204, 138, 0.16); border-radius: 4px; overflow: hidden; }
-  .arch-bar-fill { height: 100%; width: 25%; background: #2ECC8A; transition: width 150ms ease-out; }
-  .arch-stage { display: flex; align-items: center; justify-content: center; perspective: 1100px; height: 380px; }
-  .arch-stack { position: relative; width: 320px; height: 210px; transform-style: preserve-3d; transform: rotateX(50deg) rotateZ(-26deg); will-change: transform; }
-  .arch-layer { position: absolute; inset: 0; border-radius: 16px; background: linear-gradient(145deg, #10241C 0%, #0A1511 100%); border: 1px solid rgba(46, 204, 138, 0.25); padding: 16px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 18px 35px rgba(0, 0, 0, 0.45); will-change: transform; transition: border-color 200ms ease, box-shadow 200ms ease; }
-  [data-theme="light"] .arch-layer { background: linear-gradient(145deg, #FFFFFF 0%, #EAF4EF 100%); border-color: rgba(25, 130, 90, 0.3); box-shadow: 0 14px 28px rgba(17, 94, 66, 0.14); }
-  .arch-layer.is-highlighted { border-color: #2ECC8A; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 24px rgba(46, 204, 138, 0.35); }
-  .arch-layer-head { display: flex; align-items: center; justify-content: space-between; font-family: 'Space Grotesk', monospace; font-size: 0.72rem; font-weight: 700; color: #2ECC8A; direction: ltr; }
-  .arch-dot { width: 8px; height: 8px; border-radius: 50%; background: #2ECC8A; }
-  .arch-layer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; direction: ltr; }
-  .arch-chip { background: rgba(46, 204, 138, 0.1); border: 1px solid rgba(46, 204, 138, 0.22); border-radius: 8px; padding: 8px 6px; font-family: 'Space Grotesk', monospace; font-size: 0.68rem; text-align: center; color: var(--text); }
-  .arch-ui-bars { display: flex; align-items: flex-end; gap: 10px; height: 90px; padding: 8px; background: rgba(46, 204, 138, 0.06); border-radius: 10px; }
-  .arch-ui-bars span { flex: 1; background: linear-gradient(180deg, #2ECC8A 0%, #167A52 100%); border-radius: 6px 6px 2px 2px; }
-  @media (max-width: 768px) {
-    .arch-showcase { height: 240vh; }
-    .arch-layout { grid-template-columns: 1fr; gap: 16px; text-align: center; }
-    .arch-stage { height: 240px; }
-    .arch-stack { width: 240px; height: 155px; }
-    .arch-cards { min-height: 150px; }
-    .arch-progress { justify-content: center; }
   }
-}
