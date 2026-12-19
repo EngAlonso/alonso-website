@@ -2918,6 +2918,29 @@ body {
   }
 }
 
+/* ============ Desktop (min-width: 769px) ============
+   Hide mobile-drawer-only elements and restore the clean
+   horizontal navigation bar centered between the logo and the pill. */
+@media (min-width: 769px) {
+  /* Mobile-drawer-only elements: completely hidden on desktop */
+  .nav-cta,
+  .nav-watermark,
+  .nav-icon,
+  .nav-index {
+    display: none !important;
+  }
+
+  /* Center the nav between logo (start) and pill (end) using logical auto margins.
+     Works for both LTR (logo left, pill right) and RTL (logo right, pill left). */
+  .logo {
+    margin-inline-end: auto;
+  }
+
+  .header-actions {
+    margin-inline-start: auto;
+  }
+}
+
 /* ============ Theme transition ============ */
 [data-theme] {
   transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
