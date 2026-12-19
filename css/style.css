@@ -2984,7 +2984,6 @@ body {
   align-items: center;
   justify-content: center;
   transform-style: preserve-3d;
-  transition: transform 150ms ease;
   pointer-events: none;
 }
 

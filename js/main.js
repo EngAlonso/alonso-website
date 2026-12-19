@@ -1220,7 +1220,7 @@
         const trackBottom = trackTop + track.offsetHeight;
 
         // Progress within the scroll track (0..1)
-        const progress = (scrollTop - trackTop) / (trackBottom - scrollTop - trackTop + window.innerHeight);
+        const progress = (scrollTop - trackTop) / (track.offsetHeight - window.innerHeight);
         const clamped = Math.max(0, Math.min(1, progress));
 
         // Determine active stage (0-based) by quarters
@@ -1288,9 +1288,9 @@
       const A = parse(a);
       const B = parse(b);
       const lerp = (a, b, t) => a + (b - a) * t;
-      const tx = lerp(A.t[0], B.t[0], t);
-      const ty = lerp(A.t[1], B.t[1], t);
-      const tz = lerp(A.t[2], B.t[2], t);
+      const tx = lerp((A.t ?? [0, 0, 0])[0], (B.t ?? [0, 0, 0])[0], t);
+      const ty = lerp((A.t ?? [0, 0, 0])[1], (B.t ?? [0, 0, 0])[1], t);
+      const tz = lerp((A.t ?? [0, 0, 0])[2], (B.t ?? [0, 0, 0])[2], t);
       const rx = lerp(A.rx || 0, B.rx || 0, t);
       const ry = lerp(A.ry || 0, B.ry || 0, t);
       const sc = lerp(A.s || 1, B.s || 1, t);
