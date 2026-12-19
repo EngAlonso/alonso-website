@@ -3110,6 +3110,7 @@ body {
   background: linear-gradient(to top, var(--accent-2-glow), var(--accent-glow));
   border: 1px solid var(--glass-border);
   border-radius: 6px 6px 0 0;
+  height: var(--b, 40%);
   transition: height 0.5s ease;
 }
 

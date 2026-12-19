@@ -1181,6 +1181,20 @@
 
     const STAGE_COUNT = 4;
 
+    // Precompute base and exploded 3D transforms per layer
+    const layerBase = [
+      'translate3d(-60px, -40px, 60px) rotateX(-2deg) rotateY(2deg) scale(0.95)',
+      'translate3d(40px, -20px, 30px) rotateX(2deg) rotateY(-2deg) scale(0.97)',
+      'translate3d(-20px, 40px, 0) rotateX(-1deg) rotateY(1deg) scale(1)',
+      'translate3d(20px, 60px, -30px) rotateX(1deg) rotateY(-1deg) scale(0.96)',
+    ];
+    const layerExploded = [
+      'translate3d(-120px, -140px, 140px) rotateX(-12deg) rotateY(12deg) scale(0.85)',
+      'translate3d(140px, -100px, 90px) rotateX(12deg) rotateY(-12deg) scale(0.88)',
+      'translate3d(-80px, 140px, 60px) rotateX(-8deg) rotateY(8deg) scale(0.9)',
+      'translate3d(80px, 160px, -90px) rotateX(8deg) rotateY(-8deg) scale(0.86)',
+    ];
+
     // Respect prefers-reduced-motion: render layers statically, no 3D animation
     if (prefersReducedMotion) {
       layers.forEach((layer, i) => {
@@ -1195,23 +1209,7 @@
       return;
     }
 
-    // Precompute layer Z positions and base 3D transforms per layer
-    const layerZ = [60, 30, 0, -30];
-    const layerBase = [
-      'translate3d(-60px, -40px, 60px) rotateX(-2deg) rotateY(2deg) scale(0.95)',
-      'translate3d(40px, -20px, 30px) rotateX(2deg) rotateY(-2deg) scale(0.97)',
-      'translate3d(-20px, 40px, 0) rotateX(-1deg) rotateY(1deg) scale(1)',
-      'translate3d(20px, 60px, -30px) rotateX(1deg) rotateY(-1deg) scale(0.96)',
-    ];
-    const layerExploded = [
-      'translate3d(-120px, -140px, 140px) rotateX(-12deg) rotateY(12deg) scale(0.85)',
-      'translate3d(140px, -100px, 90px) rotateX(12deg) rotateY(-12deg) scale(0.88)',
-      'translate3d(-80px, 140px, 60px) rotateX(-8deg) rotateY(8deg) scale(0.9)',
-      'translate3d(80px, 160px, -90px) rotateX(8deg) rotateY(-8deg) scale(0.86)',
-    ];
-
     let ticking = false;
-    let currentStage = 0;
 
     function update() {
       if (ticking) return;
@@ -1232,11 +1230,11 @@
         // Update progress indicator
         progressCurrent.textContent = String(stageIndex + 1).padStart(2, '0');
 
-        // Update callouts
+        // Update callouts: only the active stage card is visible
         callouts.forEach((card, i) => {
           const isActive = i === stageIndex;
           card.classList.toggle('active', isActive);
-          card.classList.toggle('visible', isActive || i === stageIndex - 1 || i === stageIndex + 1);
+          card.classList.toggle('visible', isActive);
         });
 
         // 3D layer animation: layers separate ("explode") toward the end of each stage,
