@@ -2492,14 +2492,13 @@ body {
     top: var(--header-height);
     left: 0;
     width: 100%;
-    /* Solid dark-emerald glass surface that fully masks the Hero behind it */
-    background: rgba(2, 26, 20, 0.96);
-    border-top: 1px solid rgba(76, 175, 80, 0.25);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    /* Solid opaque surface that fully masks the page behind it */
+    background: #09130F;
+    border-top: 1px solid rgba(76, 175, 80, 0.35);
     flex-direction: column;
     padding: var(--space-4);
     gap: 0;
+    min-height: calc(100vh - var(--header-height));
     transform: translateX(100%);
     visibility: hidden;
     transition: transform 220ms cubic-bezier(0.4, 0, 0.2, 1),
@@ -2524,10 +2523,8 @@ body {
 
   /* Light mode: clean opaque light surface so the mobile menu looks polished in both themes */
   [data-theme="light"] .nav {
-    background: rgba(250, 250, 245, 0.96);
-    border-top: 1px solid rgba(76, 175, 80, 0.2);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    background: #F3F7F5;
+    border-top: 1px solid rgba(46, 204, 138, 0.3);
   }
 
   .nav-list {
@@ -2537,33 +2534,54 @@ body {
 
   .nav-link {
     display: block;
-    padding: 14px 0;
-    border-bottom: 1px solid transparent;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
     font-size: 1rem;
+    font-weight: 500;
     color: var(--text);
     transition: color 200ms ease, background-color 200ms ease, padding-inline-start 200ms ease;
   }
 
+  /* Comfortable press feedback + subtle slide-in on hover/focus */
   .nav-link:hover,
   .nav-link:focus-visible {
-    background-color: rgba(255, 255, 255, 0.06);
-    padding-inline-start: var(--space-2);
-    color: var(--accent);
-  }
-
-  [data-theme="light"] .nav-link:hover,
-  [data-theme="light"] .nav-link:focus-visible {
-    background-color: rgba(76, 175, 80, 0.10);
+    background-color: rgba(76, 175, 80, 0.1);
     padding-inline-start: var(--space-2);
     color: var(--accent-hover);
   }
 
-  [dir="rtl"] .nav {
-    text-align: right;
+  /* Active (pressed) state */
+  .nav-link:active {
+    background-color: rgba(76, 175, 80, 0.16);
   }
 
-  [data-theme="light"] .nav-link {
-    color: #0F1714;
+  /* Last link: clear the divider so the list doesn't end with a stray rule.
+   Each link lives in its own <li>, so :last-child would match every <a> and
+   strip all dividers — scope it to the final list item. */
+  .nav-list > li:last-child .nav-link {
+    border-bottom: none;
+  }
+
+  [data-theme="light"] .nav-link:hover,
+  [data-theme="light"] .nav-link:focus-visible,
+  [data-theme="light"] .nav-link:active {
+    background-color: rgba(76, 175, 80, 0.14);
+  }
+
+  /* Light theme: mobile links must stay dark. The desktop hover rule uses a
+     white pill on the emerald gradient, which would also match here — keep the
+     mobile panel's own text/background so the panel stays crisp in both themes. */
+  [data-theme="light"] .nav.nav-open .nav-link {
+    color: var(--text);
+  }
+
+  [data-theme="light"] .nav.nav-open .nav-link:hover,
+  [data-theme="light"] .nav.nav-open .nav-link:focus-visible {
+    color: #0B3B22;
+  }
+
+  [dir="rtl"] .nav {
+    text-align: right;
   }
 
   /* Mobile hamburger toggle: stays inside .header-pill flow (positioned static
@@ -2715,7 +2733,8 @@ a:focus-visible {
     content: none !important;
     opacity: 0 !important;
   }
-  /* Full-width dropdown below .header when opened. */
+  /* Full-width dropdown below .header when opened. (background/colors already
+     set solid in the block above; keep position/size/transform consistent) */
   .nav.nav-open {
     display: flex;
     flex-direction: column;
@@ -2724,11 +2743,9 @@ a:focus-visible {
     top: var(--header-height);
     left: 0;
     width: 100%;
-    background: var(--canvas);
-    border-top: 1px solid transparent;
+    min-height: calc(100vh - var(--header-height));
     transform: translateX(0);
     visibility: visible;
-    transition: transform 200ms ease;
     z-index: 1001;
   }
 }
