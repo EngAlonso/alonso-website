@@ -110,6 +110,14 @@
       'theme.light': 'التبديل للوضع الفاتح',
       'lang.toggle': 'EN',
       'lang.toggleAria': 'تبديل اللغة',
+      'system.stage1.title': 'تصميم واجهة تشد العميل',
+      'system.stage1.text': 'واجهة سريعة ومريحة على الموبايل والكمبيوتر تخلي زوارك يثقوا في شغلك من أول ثانية.',
+      'system.stage2.title': 'بنية برمجية نظيفة وسرعة صاروخية',
+      'system.stage2.text': 'كود مكتوب باحترافية من الصفر من غير قوالب تقيلة، بيفتح في أجزاء من الثانية ويشيل أي ضغط شغل.',
+      'system.stage3.title': 'حماية وتشفير كامل لبياناتك',
+      'system.stage3.text': 'تأمين ضد الاختراق، صلاحيات محددة لكل موظف، ونسخ احتياطي يحفظ بيانات شركتك وعملاءك بأمان تام.',
+      'system.stage4.title': 'لوحة تحكم كاملة ملكك 100%',
+      'system.stage4.text': 'بتتحكم في كل تفصيلة بنفسك بسهولة، أونلاين أو أوفلاين، والنظام بيتجمع قدامك جاهز للانطلاق.',
     },
     en: {
       'nav.home': 'Home',
@@ -201,6 +209,14 @@
       'theme.light': 'Switch to light mode',
       'lang.toggle': 'AR',
       'lang.toggleAria': 'Switch language',
+      'system.stage1.title': 'Design & interface that win the client',
+      'system.stage1.text': 'A fast, comfortable interface on mobile and desktop that makes your visitors trust your work from the first second.',
+      'system.stage2.title': 'Clean code architecture and rocket speed',
+      'system.stage2.text': 'Professional code written from scratch with no heavy templates — opens in fractions of a second and removes any workload pressure.',
+      'system.stage3.title': 'Full protection and encryption for your data',
+      'system.stage3.text': 'Protection against hacking, specific permissions for each employee, and backups that keep your company and customer data completely secure.',
+      'system.stage4.title': 'Full control panel, 100% yours',
+      'system.stage4.text': 'You control every detail yourself easily, online or offline, and the system is assembled before you ready to launch.',
     },
   };
 
@@ -1151,6 +1167,148 @@
   }
 
   // ========================================================================
+  // Scroll-Driven 3D System Breakdown Showcase
+  // ========================================================================
+  function initScrollDrivenSystem() {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const track = $('.scroll-track');
+    const viewport = $('.stage-viewport');
+    const scene = $('.scene-3d');
+    const layers = $$('.layer');
+    const callouts = $$('.callout-card');
+    const progressCurrent = $('#sysProgressCurrent');
+    if (!track || !viewport || !scene || !layers.length || !callouts.length || !progressCurrent) return;
+
+    const STAGE_COUNT = 4;
+
+    // Respect prefers-reduced-motion: render layers statically, no 3D animation
+    if (prefersReducedMotion) {
+      layers.forEach((layer, i) => {
+        layer.style.transform = layerBase[i];
+      });
+      scene.style.transform = 'none';
+      progressCurrent.textContent = '01';
+      callouts.forEach((card, i) => {
+        card.classList.toggle('visible', i === 0);
+        card.classList.toggle('active', i === 0);
+      });
+      return;
+    }
+
+    // Precompute layer Z positions and base 3D transforms per layer
+    const layerZ = [60, 30, 0, -30];
+    const layerBase = [
+      'translate3d(-60px, -40px, 60px) rotateX(-2deg) rotateY(2deg) scale(0.95)',
+      'translate3d(40px, -20px, 30px) rotateX(2deg) rotateY(-2deg) scale(0.97)',
+      'translate3d(-20px, 40px, 0) rotateX(-1deg) rotateY(1deg) scale(1)',
+      'translate3d(20px, 60px, -30px) rotateX(1deg) rotateY(-1deg) scale(0.96)',
+    ];
+    const layerExploded = [
+      'translate3d(-120px, -140px, 140px) rotateX(-12deg) rotateY(12deg) scale(0.85)',
+      'translate3d(140px, -100px, 90px) rotateX(12deg) rotateY(-12deg) scale(0.88)',
+      'translate3d(-80px, 140px, 60px) rotateX(-8deg) rotateY(8deg) scale(0.9)',
+      'translate3d(80px, 160px, -90px) rotateX(8deg) rotateY(-8deg) scale(0.86)',
+    ];
+
+    let ticking = false;
+    let currentStage = 0;
+
+    function update() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const scrollTop = window.scrollY;
+        const trackTop = track.getBoundingClientRect().top + scrollTop;
+        const trackBottom = trackTop + track.offsetHeight;
+
+        // Progress within the scroll track (0..1)
+        const progress = (scrollTop - trackTop) / (trackBottom - scrollTop - trackTop + window.innerHeight);
+        const clamped = Math.max(0, Math.min(1, progress));
+
+        // Determine active stage (0-based) by quarters
+        const stageIndex = Math.min(STAGE_COUNT - 1, Math.floor(clamped * STAGE_COUNT));
+        const stageProgress = (clamped * STAGE_COUNT) - stageIndex; // 0..1 within stage
+
+        // Update progress indicator
+        progressCurrent.textContent = String(stageIndex + 1).padStart(2, '0');
+
+        // Update callouts
+        callouts.forEach((card, i) => {
+          const isActive = i === stageIndex;
+          card.classList.toggle('active', isActive);
+          card.classList.toggle('visible', isActive || i === stageIndex - 1 || i === stageIndex + 1);
+        });
+
+        // 3D layer animation: layers separate ("explode") toward the end of each stage,
+        // then reassemble at the very end (stage 4 complete)
+        const fullyAssembled = clamped >= 0.98;
+        layers.forEach((layer, i) => {
+          let transform;
+          if (fullyAssembled) {
+            // Reassemble: back to base positions
+            transform = layerBase[i];
+          } else if (stageIndex === i) {
+            // Current stage layer: explode toward its exploded position
+            const t = stageProgress;
+            transform = interpolateTransform(layerBase[i], layerExploded[i], t);
+          } else {
+            transform = layerBase[i];
+          }
+          layer.style.transform = transform;
+        });
+
+        // Reassemble the whole scene slightly at the very end
+        if (fullyAssembled) {
+          scene.style.transform = 'rotateX(0) rotateY(0) scale(1)';
+        } else {
+          const sceneTilt = Math.sin(clamped * Math.PI) * 3;
+          scene.style.transform = `rotateX(${sceneTilt}deg) rotateY(${sceneTilt * 0.6}deg) scale(${1 - clamped * 0.02})`;
+        }
+
+        ticking = false;
+      });
+    }
+
+    function interpolateTransform(a, b, t) {
+      // Simple lerp on translate/rotate/scale components of translate3d/rotateX/rotateY/scale
+      const parse = (s) => {
+        const m = {};
+        (s.match(/translate3d\(([^)]*)\)|rotateX\(([^)]*)\)|rotateY\(([^)]*)\)|scale\(([^)]*)\)/g) || []).forEach((tok) => {
+          if (tok.startsWith('translate3d(')) {
+            const [x, y, z] = tok.slice(12, -1).split(',').map(Number);
+            m.t = [x, y, z];
+          } else if (tok.startsWith('rotateX(')) {
+            m.rx = parseFloat(tok.slice(8, -1));
+          } else if (tok.startsWith('rotateY(')) {
+            m.ry = parseFloat(tok.slice(8, -1));
+          } else if (tok.startsWith('scale(')) {
+            m.s = parseFloat(tok.slice(6, -1));
+          }
+        });
+        return m;
+      };
+      const A = parse(a);
+      const B = parse(b);
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const tx = lerp(A.t[0], B.t[0], t);
+      const ty = lerp(A.t[1], B.t[1], t);
+      const tz = lerp(A.t[2], B.t[2], t);
+      const rx = lerp(A.rx || 0, B.rx || 0, t);
+      const ry = lerp(A.ry || 0, B.ry || 0, t);
+      const sc = lerp(A.s || 1, B.s || 1, t);
+      return `translate3d(${tx}px, ${ty}px, ${tz}px) rotateX(${rx}deg) rotateY(${ry}deg) scale(${sc.toFixed(3)})`;
+    }
+
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+
+    // Pause/resume with tab visibility
+    window.addEventListener('visibilitychange', () => {
+      ticking = false;
+    });
+  }
+
+  // ========================================================================
   // Initialize All
   // ========================================================================
   function init() {
@@ -1182,6 +1340,7 @@
     initHeroGlowTracking();
     initCardSpotlight();
     initTiltCards();
+    initScrollDrivenSystem();
     initScrollProgress();
 
     // Event listeners for toggles
