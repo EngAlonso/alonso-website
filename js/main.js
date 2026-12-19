@@ -1175,9 +1175,10 @@
     const viewport = $('.stage-viewport');
     const scene = $('.scene-3d');
     const layers = $$('.layer');
-    const callouts = $$('.callout-card');
+    const calloutCards = $$('.callout-card');
+    const calloutsContainer = $('.callouts');
     const progressCurrent = $('#sysProgressCurrent');
-    if (!track || !viewport || !scene || !layers.length || !callouts.length || !progressCurrent) return;
+    if (!track || !viewport || !scene || !layers.length || !calloutCards.length || !progressCurrent) return;
 
     const STAGE_COUNT = 4;
 
@@ -1231,11 +1232,13 @@
         progressCurrent.textContent = String(stageIndex + 1).padStart(2, '0');
 
         // Update callouts: only the active stage card is visible
-        callouts.forEach((card, i) => {
+        const hasActive = calloutCards.some((card, i) => {
           const isActive = i === stageIndex;
           card.classList.toggle('active', isActive);
           card.classList.toggle('visible', isActive);
+          return isActive;
         });
+        calloutsContainer.classList.toggle('visible', hasActive);
 
         // 3D layer animation: layers separate ("explode") toward the end of each stage,
         // then reassemble at the very end (stage 4 complete)
@@ -1259,8 +1262,8 @@
         if (fullyAssembled) {
           scene.style.transform = 'rotateX(0) rotateY(0) scale(1)';
         } else {
-          const sceneTilt = Math.sin(clamped * Math.PI) * 3;
-          scene.style.transform = `rotateX(${sceneTilt}deg) rotateY(${sceneTilt * 0.6}deg) scale(${1 - clamped * 0.02})`;
+          const sceneTilt = Math.sin(clamped * Math.PI) * 12;
+          scene.style.transform = `rotateX(${sceneTilt}deg) rotateY(${sceneTilt * 0.8}deg) scale(${1 - clamped * 0.03})`;
         }
 
         ticking = false;
