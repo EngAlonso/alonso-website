@@ -2532,32 +2532,163 @@ body {
     gap: 0;
   }
 
+  /* ---- Staggered glass link rows (35ms per item) ---- */
+  .nav-list {
+    gap: 0;
+    padding: 4px 0 8px;
+  }
+
+  .nav-list > li {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+    transition: opacity 240ms cubic-bezier(0.16, 1, 0.3, 1),
+                transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .nav.nav-open .nav-list > li {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .nav.nav-open .nav-list > li:nth-child(1) { transition-delay: 40ms; }
+  .nav.nav-open .nav-list > li:nth-child(2) { transition-delay: 75ms; }
+  .nav.nav-open .nav-list > li:nth-child(3) { transition-delay: 110ms; }
+  .nav.nav-open .nav-list > li:nth-child(4) { transition-delay: 145ms; }
+  .nav.nav-open .nav-list > li:nth-child(5) { transition-delay: 180ms; }
+  .nav.nav-open .nav-list > li:nth-child(6) { transition-delay: 215ms; }
+
+  /* Sleek subtle glass row: emerald icon | centered label | index badge */
   .nav-link {
-    display: block;
-    padding: 16px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 14px;
     border-bottom: 1px solid var(--border);
     font-size: 1rem;
     font-weight: 500;
     color: var(--text);
-    transition: color 200ms ease, background-color 200ms ease, padding-inline-start 200ms ease;
+    border-radius: 14px;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    text-align: center;
+    transition: color 200ms ease, background-color 200ms ease, padding-inline-start 200ms ease,
+                transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  /* Comfortable press feedback + subtle slide-in on hover/focus */
+  /* Centered link label anchored between icon and index */
+  .nav-label {
+    flex: 1;
+    text-align: center;
+  }
+
+  /* Emerald-tinted section icon on the start side */
+  .nav-icon {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    color: var(--accent);
+    opacity: 0.8;
+    transition: color 200ms ease, transform 200ms ease, opacity 200ms ease;
+  }
+  .nav-link:hover .nav-icon,
+  .nav-link:focus-visible .nav-icon {
+    color: var(--accent-hover);
+    opacity: 1;
+    transform: scale(1.05);
+  }
+
+  /* Note: flex-direction: row follows the writing mode's inline direction,
+     so in RTL the icon lands on the start (right) side and the index on the
+     end (left) side automatically — no row-reverse needed. */
+
+  /* Layered glass base: translucent fill + crisp hairline + soft inner light */
+  .nav-link::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.015) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: inherit;
+    transition: background 200ms ease, border-color 200ms ease;
+    pointer-events: none;
+  }
+
   .nav-link:hover,
   .nav-link:focus-visible {
-    background-color: rgba(76, 175, 80, 0.1);
-    padding-inline-start: var(--space-2);
+    background-color: transparent;
     color: var(--accent-hover);
+  }
+
+  .nav-link:hover::before,
+  .nav-link:focus-visible::before {
+    background: rgba(76, 175, 80, 0.12);
+    border-color: rgba(76, 175, 80, 0.35);
+  }
+
+  .nav-link:active {
+    background-color: transparent;
+    background: rgba(76, 175, 80, 0.16);
+    border-color: rgba(76, 175, 80, 0.45);
+  }
+
+  /* Crisp emerald illumination on hover/active
+   (resets the desktop underline's width/height/bottom/left) */
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    bottom: auto;
+    left: auto;
+    z-index: -1;
+    background: var(--grad-accent);
+    opacity: 0;
+    transition: opacity 200ms ease;
+    pointer-events: none;
+  }
+  .nav-link:hover::after,
+  .nav-link:focus-visible::after {
+    opacity: 0.06;
+  }
+
+  /* Tiny monospace index number (01–06) */
+  .nav-index {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-dim);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2px 6px;
+    min-width: 24px;
+    line-height: 1.4;
+    transition: color 200ms ease, background 200ms ease, border-color 200ms ease;
+    flex: 0 0 auto;
+  }
+  .nav-link:hover .nav-index,
+  .nav-link:focus-visible .nav-index {
+    color: var(--accent);
+    background: rgba(76, 175, 80, 0.12);
+    border-color: rgba(76, 175, 80, 0.3);
   }
 
   /* Active (pressed) state */
   .nav-link:active {
-    background-color: rgba(76, 175, 80, 0.16);
+    transform: scale(0.995);
   }
 
-  /* Last link: clear the divider so the list doesn't end with a stray rule.
-   Each link lives in its own <li>, so :last-child would match every <a> and
-   strip all dividers — scope it to the final list item. */
+  /* Last link: clear the divider so the list doesn't end with a stray rule. */
   .nav-list > li:last-child .nav-link {
     border-bottom: none;
   }
@@ -2578,6 +2709,137 @@ body {
   [data-theme="light"] .nav.nav-open .nav-link:hover,
   [data-theme="light"] .nav.nav-open .nav-link:focus-visible {
     color: #0B3B22;
+  }
+
+  /* Light theme: keep index number subtle but legible */
+  [data-theme="light"] .nav-link .nav-index,
+  [data-theme="light"] .nav-link .nav-icon {
+    color: var(--text-dim);
+  }
+  [data-theme="light"] .nav-link:hover .nav-index,
+  [data-theme="light"] .nav-link:hover .nav-icon {
+    color: #0B3B22;
+  }
+
+  /* ===== Emerald primary CTA inside drawer ===== */
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 24px auto 0 auto;
+    width: fit-content;
+    padding: 14px 28px;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #FFFFFF;
+    background: var(--grad-accent);
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 0 18px var(--accent-glow), 0 4px 14px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 200ms ease, filter 200ms ease;
+    text-decoration: none;
+    font-family: inherit;
+  }
+  .nav-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 24px var(--accent-glow-strong), 0 6px 18px rgba(0, 0, 0, 0.35);
+    filter: brightness(1.05);
+  }
+  .nav-cta:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: 0 0 14px var(--accent-glow), 0 3px 10px rgba(0, 0, 0, 0.25);
+  }
+  .nav-cta-arrow {
+    font-size: 1.1rem;
+    line-height: 1;
+    font-weight: 700;
+  }
+  .nav-cta-arrow-rtl { display: inline-block; }
+  .nav-cta-arrow-ltr { display: none; }
+  [dir="ltr"] .nav-cta-arrow-rtl { display: none; }
+  [dir="ltr"] .nav-cta-arrow-ltr { display: inline-block; }
+
+  /* Light theme CTA: emerald stays vibrant on light surface */
+  [data-theme="light"] .nav-cta {
+    background: var(--grad-accent);
+    color: #FFFFFF;
+    box-shadow: 0 0 16px var(--accent-glow), 0 4px 14px rgba(0, 0, 0, 0.12);
+  }
+
+  /* ===== Dynamic social strip ===== */
+  .nav-social {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 30px auto 0 auto;
+    justify-content: center;
+    padding: 12px 0;
+  }
+  .nav-social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text-dim);
+    background: var(--glass-bg);
+    transition: border-color 200ms ease, color 200ms ease, transform 200ms ease,
+                box-shadow 200ms ease;
+  }
+  .nav-social a:hover {
+    border-color: var(--accent-hover);
+    color: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 0 14px var(--accent-glow);
+  }
+  .nav-social svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .nav-social svg[fill="currentColor"],
+  .nav-social svg path,
+  .nav-social svg rect,
+  .nav-social svg circle {
+    fill: currentColor;
+  }
+
+  [data-theme="light"] .nav-social a {
+    background: rgba(243, 243, 238, 0.55);
+  }
+
+  /* ===== Faint brand watermark (bottom corner of drawer) ===== */
+  .nav-watermark {
+    position: absolute;
+    bottom: 28px;
+    inset-inline-end: 30px;
+    opacity: 0.05;
+    filter: grayscale(1) saturate(0%);
+    pointer-events: none;
+    transition: opacity 200ms ease, filter 200ms ease;
+  }
+  [dir="ltr"] .nav-watermark { inset-inline-end: auto; inset-inline-start: 30px; }
+
+  .nav-watermark-img {
+    display: block;
+    width: 160px;
+    height: auto;
+    max-width: 150vw;
+    object-fit: contain;
+  }
+
+  [data-theme="light"] .nav-watermark {
+    opacity: 0.07;
   }
 
   [dir="rtl"] .nav {

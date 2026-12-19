@@ -1,0 +1,30 @@
+[
+  {
+    "file": "js/main.js",
+    "line": 393-410,
+    "summary": "setTextPreserveChildren() removes ALL TEXT_NODE children from [data-i18n] elements before appending a single text node",
+    "failure_scenario": "Elements containing structural child elements (e.g. <a class=\"bento-link\" data-i18n=\"services.web.link\">اطلب موقعك دلوقتي <span class=\"arrow\">←</span></a>) lose their <span class=\"arrow\"> children on language switch, breaking the UI layout and visual presentation",
+    "severity": "important"
+  },
+  {
+    "file": "css/style.css",
+    "line": 2604-2608 and 2687-2689,
+    "summary": "Two .nav-link:active rules with overlapping declarations — first sets background/border, second sets transform scale(0.995)",
+    "failure_scenario": "The first rule's `background` shorthand may unintentionally reset background declarations from later desktop rules; the duplicate is redundant and the interaction between the two rules is unclear, creating a maintenance hazard and potential cascading bug if new rules are added between them",
+    "severity": "important"
+  },
+  {
+    "file": "css/style.css",
+    "line": 2488-2919 (mobile block) + desktop #nav markup,
+    "summary": "New .nav-cta, .nav-social, .nav-watermark elements have no explicit desktop styling rules — they appear inside #nav alongside the horizontal .nav-list flex row without override rules",
+    "failure_scenario": "On desktop (width > 768px), the CTA link, social strip, and watermark div render as default block/inline elements after the horizontal nav link row, potentially breaking the established flex layout, causing overflow, unwanted vertical spacing, or visual overlap since there is no `display: none` or explicit desktop rules to contain or style them",
+    "severity": "medium"
+  },
+  {
+    "file": "js/main.js",
+    "line": 283,
+    "summary": "renderNavSocials() is a near-duplicate of renderFooterSocials() — both iterate SOCIAL_PLATFORMS, read localStorage URLs, and inject dynamic SVG social links",
+    "failure_scenario": "Code duplication increases bundle size and maintenance burden; if social URL logic changes, both functions must be updated consistently, raising the risk of inconsistency",
+    "severity": "nit"
+  }
+]

@@ -25,6 +25,7 @@
       'nav.projects': 'الأعمال',
       'nav.how': 'كيف نبدأ',
       'nav.contact': 'اتصل بنا',
+      'nav.cta.primary': 'ابدأ مشروعك',
       'hero.badge': '— وكالة تصميم وهندسة برمجيات',
       'hero.title': 'ALONSO',
       'hero.subtitle': 'نحن في ALONSO — فريق تصميم وهندسة برمجيات نبني مواقع سريعة، متاجر إلكترونية، وأنظمة إدارة مخصصة لأصحاب الأعمال في مصر والخليج. لا قوالب جاهزة، ولا أكواد معقدة. فقط أنظمة تعمل.',
@@ -117,6 +118,7 @@
       'nav.projects': 'Projects',
       'nav.how': 'How it works',
       'nav.contact': 'Contact',
+      'nav.cta.primary': 'Start your project',
       'hero.badge': '— Design & Engineering Agency',
       'hero.title': 'ALONSO',
       'hero.subtitle': 'We are ALONSO — a design and software engineering team building fast websites, online stores, and custom management systems for business owners in Egypt and the Gulf. No ready-made templates. No bloated code. Just systems that work.',
@@ -278,6 +280,7 @@
     }
 
     renderFooterSocials();
+    renderNavSocials();
     bindContactInfo();
   }
 
@@ -333,6 +336,27 @@
     });
   }
 
+  // ===== Nav drawer social strip (mirrors footer's conditional social links) =====
+  function renderNavSocials() {
+    const urls = getSocialUrls();
+    const container = $('#nav-social');
+    if (!container) return;
+    container.innerHTML = '';
+    SOCIAL_PLATFORMS.forEach((platform) => {
+      const url = (urls[platform] || '').trim();
+      if (!url) return;
+      const link = document.createElement('a');
+      const href = platform === 'whatsapp' ? normalizeWhatsAppUrl(url) : url;
+      if (!href) return;
+      link.href = href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.setAttribute('aria-label', platform);
+      link.innerHTML = '<span class="social-icon" aria-hidden="true">' + (SOCIAL_ICONS[platform] || '') + '</span>';
+      container.appendChild(link);
+    });
+  }
+
   function bindContactInfo() {
     const content = getContentOverrides();
     const lang = (state && state.lang) || 'ar';
@@ -366,13 +390,22 @@
 
     const t = I18N[lang];
 
+    // Translate [data-i18n] while preserving structural child elements
+    // (e.g. <span class="nav-index"> and <span class="nav-icon"> inside nav links).
+    function setTextPreserveChildren(el, val) {
+      Array.from(el.childNodes).forEach((node) => {
+        if (node.nodeType === Node.TEXT_NODE) el.removeChild(node);
+      });
+      el.appendChild(document.createTextNode(val));
+    }
+
     // Translate [data-i18n]
     $$('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');
       const val = t[key];
       if (val !== undefined) {
         if (el.hasAttribute('data-i18n-html')) el.innerHTML = val;
-        else el.textContent = val;
+        else setTextPreserveChildren(el, val);
       }
     });
 
@@ -470,6 +503,18 @@
       btn.setAttribute('aria-expanded', !expanded);
       nav.classList.toggle('nav-open');
     });
+
+    // Primary CTA inside the drawer: scroll to contact + close menu
+    const cta = $('#nav-cta');
+    if (cta) {
+      cta.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = $('#contact');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        btn.setAttribute('aria-expanded', 'false');
+        nav.classList.remove('nav-open');
+      });
+    }
 
     // Close on link click
     $$('.nav-link').forEach((link) => {

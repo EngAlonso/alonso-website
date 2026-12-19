@@ -30,13 +30,52 @@
 
       <nav class="nav" id="nav">
         <ul class="nav-list">
-          <li><a href="#home" class="nav-link" data-i18n="nav.home">الرئيسية</a></li>
-          <li><a href="#about" class="nav-link" data-i18n="nav.about">من نحن</a></li>
-          <li><a href="#services" class="nav-link" data-i18n="nav.services">الخدمات</a></li>
-          <li><a href="#projects" class="nav-link" data-i18n="nav.projects">الأعمال</a></li>
-          <li><a href="#how" class="nav-link" data-i18n="nav.how">كيف نبدأ</a></li>
-          <li><a href="#contact" class="nav-link" data-i18n="nav.contact">اتصل بنا</a></li>
+          <li><a href="#home" class="nav-link">
+            <span class="nav-icon nav-icon-home" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+            <span class="nav-label" data-i18n="nav.home">الرئيسية</span>
+            <span class="nav-index">01</span>
+          </a></li>
+          <li><a href="#about" class="nav-link">
+            <span class="nav-icon nav-icon-about" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="4"/><path d="M10 2a6 6 0 0 0 6 6v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a6 6 0 0 1 6-6z"/></svg></span>
+            <span class="nav-label" data-i18n="nav.about">من نحن</span>
+            <span class="nav-index">02</span>
+          </a></li>
+          <li><a href="#services" class="nav-link">
+            <span class="nav-icon nav-icon-services" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="6" y1="4" y2="20"/><line x1="12" x2="12" y1="4" y2="20"/><line x1="18" x2="18" y1="4" y2="20"/></svg></span>
+            <span class="nav-label" data-i18n="nav.services">الخدمات</span>
+            <span class="nav-index">03</span>
+          </a></li>
+          <li><a href="#projects" class="nav-link">
+            <span class="nav-icon nav-icon-projects" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 2h9a2 2 0 0 1 2 2z"/></svg></span>
+            <span class="nav-label" data-i18n="nav.projects">الأعمال</span>
+            <span class="nav-index">04</span>
+          </a></li>
+          <li><a href="#how" class="nav-link">
+            <span class="nav-icon nav-icon-process" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><path d="M4.93 4.93l10.14 10.14M2 12l10 10M22 12l-10-10"/></svg></span>
+            <span class="nav-label" data-i18n="nav.how">كيف نبدأ</span>
+            <span class="nav-index">05</span>
+          </a></li>
+          <li><a href="#contact" class="nav-link">
+            <span class="nav-icon nav-icon-contact" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+            <span class="nav-label" data-i18n="nav.contact">اتصل بنا</span>
+            <span class="nav-index">06</span>
+          </a></li>
         </ul>
+
+        <!-- Primary CTA inside drawer (scrolls to contact + closes menu) -->
+        <a href="#contact" id="nav-cta" class="nav-cta" aria-label="ابدأ مشروعك">
+          <span class="nav-cta-label" data-i18n="nav.cta.primary">ابدأ مشروعك</span>
+          <span class="nav-cta-arrow nav-cta-arrow-rtl" aria-hidden="true">←</span>
+          <span class="nav-cta-arrow nav-cta-arrow-ltr" aria-hidden="true">→</span>
+        </a>
+
+        <!-- Dynamic social strip (matches footer's conditional social links) -->
+        <div id="nav-social" class="nav-social" aria-label="Social media"></div>
+
+        <!-- Faint brand watermark for a rich, cohesive drawer -->
+        <div class="nav-watermark" aria-hidden="true">
+          <img class="nav-watermark-img" src="logo/full-logo.png" alt="" width="220" height="205" aria-hidden="true" draggable="false">
+        </div>
       </nav>
 
       <div class="header-actions">
