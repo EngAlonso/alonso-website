@@ -1061,18 +1061,38 @@
   }
 
   // ========================================================================
-  // Back to Top Button
+  // Back to Top Button (emerald glass badge + live scroll-progress ring)
   // ========================================================================
   function initBackToTop() {
     const btn = $('#backToTop');
-    if (!btn) return;
+    const wrap = $('#backToTopWrap');
+    const ring = $('#scrollProgressRing');
+    if (!btn || !wrap || !ring) return;
 
+    const progressCircle = ring.querySelector('circle.progress');
+
+    // rAF-throttled: at most one update per frame, never on every scroll event
     let rafScheduled = false;
-    const toggle = () => {
+    const update = () => {
       if (rafScheduled) return;
       rafScheduled = true;
       requestAnimationFrame(() => {
-        btn.classList.toggle('visible', window.scrollY > 300);
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? scrollTop / docHeight : 0;
+
+        // Show/hide badge once past the threshold
+        btn.classList.toggle('visible', scrollTop > 300);
+
+        // Animate the scroll-progress ring (#2ECC8A emerald)
+        if (progressCircle && ring) {
+          const radius = 28;
+          const circumference = 2 * Math.PI * radius;
+          const offset = circumference * (1 - progress);
+          progressCircle.style.strokeDashoffset = offset;
+          ring.style.opacity = progress > 0.02 ? 1 : 0;
+        }
+
         rafScheduled = false;
       });
     };
@@ -1081,8 +1101,8 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    window.addEventListener('scroll', toggle, { passive: true });
-    toggle();
+    window.addEventListener('scroll', update, { passive: true });
+    update();
   }
 
   // ========================================================================
