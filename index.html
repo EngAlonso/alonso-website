@@ -63,9 +63,9 @@
     inset: 0;
     z-index: 2;
     pointer-events: none;
-    background:
-      radial-gradient(62% 58% at 78% 50%, rgba(6, 9, 12, 0.78) 0%, rgba(6, 9, 12, 0.32) 52%, transparent 76%),
-      linear-gradient(180deg, rgba(6, 9, 12, 0.12), rgba(6, 9, 12, 0.26));
+    /* Flat, uniform tint — no radial hotspot on the right side so the center
+       box (security / sync panels) stays evenly lit left to right. */
+    background: rgba(6, 9, 12, 0.10);
   }
 
   /* Stage 1 (01 / 04): lift the tint so dashboard metrics stay crisp and vibrant
@@ -77,8 +77,6 @@
   }
   .dive-stage.is-stage1 .erp-layer-panel[data-stage="0"] {
     background: rgba(6, 10, 13, 0.18);
-    backdrop-filter: blur(1.5px);
-    -webkit-backdrop-filter: blur(1.5px);
   }
   /* Background dashboard legibility boost: KPI numbers, bars and table rows gain
      a touch of glow so the rich UI design reads clearly behind the floating cards */
@@ -443,9 +441,9 @@
     align-items: center;
     justify-content: center;
     padding: 4% 6%;
-    background: rgba(6, 10, 13, 0.55);
-    backdrop-filter: blur(3px);
-    -webkit-backdrop-filter: blur(3px);
+    /* Flat uniform field — no dark gradient, no backdrop-filter so the center
+       panel is evenly bright across both left and right sides and scrolls cheaply. */
+    background: rgba(6, 10, 13, 0.45);
     opacity: 0;
     visibility: hidden;
     transition: opacity 300ms ease, visibility 300ms ease;
@@ -458,7 +456,8 @@
     width: min(720px, 88%);
     padding: 22px 26px;
     border-radius: 18px;
-    background: linear-gradient(160deg, rgba(24, 34, 40, 0.97), rgba(13, 19, 23, 0.97));
+    /* Flat uniform card background — same brightness on the left and right sides. */
+    background: rgba(24, 34, 40, 0.97);
     border: 1px solid rgba(120, 200, 150, 0.26);
     box-shadow: 0 30px 70px rgba(0, 0, 0, 0.42);
   }
