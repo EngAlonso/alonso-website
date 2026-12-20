@@ -228,7 +228,7 @@
       'arch.s4.title': 'Full control panel, 100% yours',
       'arch.s4.desc': 'You control every detail yourself easily, online or offline, and the system is assembled before you ready to launch.',
       'dive.eyebrow': 'From interface to code, from code to system',
-      'dive.heading': 'See your work from the inside — True X-Ray',
+      'dive.heading': 'See your work from the inside',
       'dive.s1.title': 'The final interface your client receives',
       'dive.s1.desc': 'That\'s the final shape your client receives — a premium, easy interface that finishes their work in seconds.',
       'dive.s2.title': 'Getting into the code',
@@ -1459,6 +1459,7 @@
     const sticky = section.querySelector('.dive-sticky');
     const zoom = document.getElementById('erpZoom');
     const info = section.querySelector('.dive-info');
+    const bar = section.querySelector('.dive-progress');
     const cards = Array.from(section.querySelectorAll('.dive-card'));
     const panels = Array.from(section.querySelectorAll('.erp-layer-panel'));
     const counter = document.getElementById('diveCounter');
@@ -1495,6 +1496,10 @@
         zoom.style.transform = `scale(${scale.toFixed(4)})`;
       }
 
+      // Stage-1 brightening flag (01 / 04 range): lift the dark tint on the dashboard
+      const stageEl = section.querySelector('.dive-stage');
+      if (stageEl) stageEl.classList.toggle('is-stage1', progress < 0.5);
+
       // 2) Active stage (cards + overlay panel + progress indicator)
       const stageIdx = Math.max(0, Math.min(3, PHASES.findIndex((b, i) => progress <= b && (i === 0 || progress > PHASES[i - 1]))));
 
@@ -1507,9 +1512,11 @@
         link.classList.toggle('active', idx === stageIdx % sidebarLinks.length);
       });
 
-      // 3) Compact progress indicator (absolute inside the sticky viewport)
+      // 3) Compact progress indicator (absolute inside the sticky viewport),
+      // fading out at the very end of the section so it never lingers below it
       if (counter) counter.textContent = `0${stageIdx + 1} / 04`;
       if (barFill) barFill.style.width = `${(progress * 100).toFixed(1)}%`;
+      if (bar) bar.classList.toggle('is-hidden', progress >= 0.96);
     }
 
     const onScroll = () => {

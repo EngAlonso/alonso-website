@@ -67,6 +67,19 @@
       linear-gradient(180deg, rgba(6, 9, 12, 0.16), rgba(6, 9, 12, 0.38));
   }
 
+  /* Stage 1 (01 / 04): lift the tint so dashboard metrics stay crisp and vibrant
+     while the floating glass cards remain fully readable */
+  .dive-stage.is-stage1 .erp-tint {
+    background:
+      radial-gradient(62% 58% at 78% 50%, rgba(6, 9, 12, 0.52) 0%, rgba(6, 9, 12, 0.28) 52%, transparent 76%),
+      linear-gradient(180deg, rgba(6, 9, 12, 0.05), rgba(6, 9, 12, 0.16));
+  }
+  .dive-stage.is-stage1 .erp-layer-panel[data-stage="0"] {
+    background: rgba(6, 10, 13, 0.28);
+    backdrop-filter: blur(1.5px);
+    -webkit-backdrop-filter: blur(1.5px);
+  }
+
   /* The app shell: top bar + (sidebar | main), all scaling together */
   .erp-zoom {
     position: absolute;
@@ -679,6 +692,13 @@
     border: 1px solid rgba(120, 200, 150, 0.18);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
+    transition: opacity 320ms ease, transform 320ms ease;
+  }
+  /* Fades out near the end of the section so it never lingers into "Why ALONSO" */
+  .dive-progress.is-hidden {
+    opacity: 0;
+    transform: translate3d(-50%, 10px, 0);
+    pointer-events: none;
   }
   .dive-counter {
     font-family: 'Space Grotesk', monospace;
@@ -1112,7 +1132,7 @@
         <!-- Floating explanation cards over the ERP background -->
         <div class="dive-info">
           <span class="dive-eyebrow" data-i18n="dive.eyebrow">من الواجهة للكود، ومن الكود للنظام</span>
-          <h2 class="dive-heading" data-i18n="dive.heading">شوف شغلك من الداخل، True X-Ray</h2>
+          <h2 class="dive-heading" data-i18n="dive.heading">شوف شغلك من الداخل</h2>
           <div class="dive-cards">
             <article class="dive-card is-active" data-stage="0">
               <div class="dive-card-badge">01 — واجهة النظام</div>
