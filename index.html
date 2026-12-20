@@ -821,10 +821,10 @@
   /* Full-screen dashboard mockup background */
   [data-theme="light"] .erp-bg {
     background:
-      radial-gradient(120% 80% at 82% -10%, rgba(25, 130, 90, 0.06), transparent 60%),
-      radial-gradient(90% 70% at 0% 110%, rgba(25, 130, 90, 0.04), transparent 60%),
-      #F3F8F5;
-    color: #0F1D17;
+      radial-gradient(120% 80% at 82% -10%, rgba(25, 130, 90, 0.16), transparent 60%),
+      radial-gradient(90% 70% at 0% 110%, rgba(25, 130, 90, 0.10), transparent 60%),
+      #E3F0EA;
+    color: #1E3A2F;
   }
   [data-theme="light"] .erp-tint {
     background: transparent;
@@ -938,7 +938,13 @@
     border-bottom: 1px solid rgba(25, 130, 90, 0.12);
     color: #4A705D;
   }
-  [data-theme="light"] .code-body { color: #3D5249; }
+  [data-theme="light"] .code-body { color: #0D1B15; }
+  [data-theme="light"] .code-body .k { color: #0F7A4D; font-weight: 700; }
+  [data-theme="light"] .code-body .kw { color: #0F7A4D; font-weight: 700; }
+  [data-theme="light"] .code-body .f { color: #1D4ED8; font-weight: 700; }
+  [data-theme="light"] .code-body .s { color: #19825A; }
+  [data-theme="light"] .code-body .str { color: #19825A; }
+  [data-theme="light"] .code-body .c { color: #1E3A2F; font-style: italic; }
   [data-theme="light"] .sql-block {
     background: #F3F8F5;
     border: 1px solid rgba(124, 199, 255, 0.18);
@@ -988,7 +994,6 @@
   }
   [data-theme="light"] .dive-card {
     background: #FFFFFF;
-    opacity: 1;
     border: 1px solid rgba(25, 130, 90, 0.22);
     box-shadow: 0 12px 28px rgba(17, 94, 66, 0.08);
     backdrop-filter: none;
