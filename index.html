@@ -56,28 +56,37 @@
     line-height: 1.5;
   }
 
-  /* Dark emerald glass tint: keeps the floating cards sharp while the app stays visible */
+  /* Dark emerald glass tint: keeps the floating cards sharp while the app stays visible.
+     Alpha 0.78/0.32 (was 0.86/0.42) so dashboard text reads clearly behind the cards. */
   .erp-tint {
     position: absolute;
     inset: 0;
     z-index: 2;
     pointer-events: none;
     background:
-      radial-gradient(62% 58% at 78% 50%, rgba(6, 9, 12, 0.86) 0%, rgba(6, 9, 12, 0.42) 52%, transparent 76%),
-      linear-gradient(180deg, rgba(6, 9, 12, 0.16), rgba(6, 9, 12, 0.38));
+      radial-gradient(62% 58% at 78% 50%, rgba(6, 9, 12, 0.78) 0%, rgba(6, 9, 12, 0.32) 52%, transparent 76%),
+      linear-gradient(180deg, rgba(6, 9, 12, 0.12), rgba(6, 9, 12, 0.26));
   }
 
   /* Stage 1 (01 / 04): lift the tint so dashboard metrics stay crisp and vibrant
      while the floating glass cards remain fully readable */
   .dive-stage.is-stage1 .erp-tint {
     background:
-      radial-gradient(62% 58% at 78% 50%, rgba(6, 9, 12, 0.52) 0%, rgba(6, 9, 12, 0.28) 52%, transparent 76%),
-      linear-gradient(180deg, rgba(6, 9, 12, 0.05), rgba(6, 9, 12, 0.16));
+      radial-gradient(62% 58% at 78% 50%, rgba(6, 9, 12, 0.42) 0%, rgba(6, 9, 12, 0.18) 52%, transparent 76%),
+      linear-gradient(180deg, rgba(6, 9, 12, 0.04), rgba(6, 9, 12, 0.12));
   }
   .dive-stage.is-stage1 .erp-layer-panel[data-stage="0"] {
-    background: rgba(6, 10, 13, 0.28);
+    background: rgba(6, 10, 13, 0.18);
     backdrop-filter: blur(1.5px);
     -webkit-backdrop-filter: blur(1.5px);
+  }
+  /* Background dashboard legibility boost: KPI numbers, bars and table rows gain
+     a touch of glow so the rich UI design reads clearly behind the floating cards */
+  .dive-stage .erp-kpi-value,
+  .dive-stage .erp-bar:nth-child(6),
+  .dive-stage .erp-table-wrap td,
+  .dive-stage .erp-alert .d {
+    text-shadow: 0 0 12px rgba(76, 175, 80, 0.25);
   }
 
   /* The app shell: top bar + (sidebar | main), all scaling together */
@@ -425,7 +434,7 @@
   }
   .erp-alert .msg { min-width: 0; }
   .erp-alert .t { display: block; font-size: 12px; font-weight: 700; color: #E8EFEA; }
-  .erp-alert .d { display: block; font-size: 11px; color: #93A69D; }
+  .erp-alert .d { display: block; font-size: 11px; color: #A9B8B1; }
 
   /* ---------- Stage overlay panels (code / security / sync) ---------- */
   .erp-layer-panel {
@@ -451,9 +460,9 @@
     width: min(720px, 88%);
     padding: 22px 26px;
     border-radius: 18px;
-    background: linear-gradient(160deg, rgba(20, 30, 36, 0.94), rgba(10, 16, 20, 0.94));
-    border: 1px solid rgba(120, 200, 150, 0.22);
-    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+    background: linear-gradient(160deg, rgba(24, 34, 40, 0.97), rgba(13, 19, 23, 0.97));
+    border: 1px solid rgba(120, 200, 150, 0.26);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.42);
   }
   .erp-layer-head {
     display: flex;
@@ -465,7 +474,7 @@
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #7BE3A0;
+    color: #8CF0A8;
   }
   .erp-layer-head .dot {
     width: 8px;
@@ -554,7 +563,7 @@
   }
   .security-item .txt { min-width: 0; }
   .security-item .t { display: block; font-size: 13px; font-weight: 700; color: #E8EFEA; }
-  .security-item .d { display: block; font-size: 11px; color: #93A69D; }
+  .security-item .d { display: block; font-size: 11px; color: #A9B8B1; }
   .security-item .ok {
     flex: 0 0 auto;
     margin-inline-start: auto;
@@ -578,7 +587,7 @@
   }
   .sync-item .icon { font-size: 22px; display: block; margin-bottom: 6px; }
   .sync-item .t { display: block; font-size: 12.5px; font-weight: 700; color: #E8EFEA; }
-  .sync-item .d { display: block; font-size: 11px; color: #93A69D; margin-top: 2px; }
+  .sync-item .d { display: block; font-size: 11px; color: #A9B8B1; margin-top: 2px; }
   .sync-banner {
     display: flex;
     align-items: center;
@@ -617,8 +626,8 @@
     font-size: 0.78rem;
     font-weight: 700;
     color: #8CF0A8;
-    background: rgba(76, 175, 80, 0.14);
-    border: 1px solid rgba(76, 175, 80, 0.3);
+    background: rgba(76, 175, 80, 0.16);
+    border: 1px solid rgba(124, 227, 160, 0.34);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     direction: rtl;
@@ -628,8 +637,23 @@
     font-size: clamp(1.45rem, 2.3vw, 2rem);
     font-weight: 800;
     line-height: 1.35;
-    color: #F2F7F3;
+    color: #F4F6F5;
     text-shadow: 0 2px 24px rgba(0, 0, 0, 0.65);
+  }
+  /* Right-side column backing: a subtle dark-emerald glass slab so the large
+     heading never collides with background numbers like EGP 84,500 */
+  .dive-info::before {
+    content: '';
+    position: absolute;
+    inset: 18px -24px 18px 18px;
+    z-index: -1;
+    border-radius: 26px;
+    background: linear-gradient(160deg, rgba(8, 16, 13, 0.66), rgba(6, 10, 13, 0.5));
+    border: 1px solid rgba(120, 200, 150, 0.16);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(14px) saturate(130%);
+    -webkit-backdrop-filter: blur(14px) saturate(130%);
+    pointer-events: none;
   }
   .dive-cards {
     position: relative;
@@ -641,9 +665,9 @@
     inset: 0;
     padding: 22px;
     border-radius: 18px;
-    background: linear-gradient(160deg, rgba(14, 22, 27, 0.86), rgba(9, 14, 18, 0.9));
-    border: 1px solid rgba(120, 200, 150, 0.22);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    background: linear-gradient(160deg, rgba(18, 27, 33, 0.95), rgba(12, 18, 22, 0.96));
+    border: 1px solid rgba(120, 200, 150, 0.28);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.07);
     backdrop-filter: blur(18px) saturate(140%);
     -webkit-backdrop-filter: blur(18px) saturate(140%);
     opacity: 0;
@@ -668,13 +692,14 @@
     margin: 0 0 8px;
     font-size: 1.18rem;
     line-height: 1.45;
-    color: #F2F7F3;
+    color: #F4F6F5;
+    text-shadow: 0 1px 16px rgba(0, 0, 0, 0.5);
   }
   .dive-card p {
     margin: 0;
     font-size: 0.95rem;
     line-height: 1.7;
-    color: #B9C7BF;
+    color: #B8C7C0;
   }
 
   /* Compact progress indicator — strictly inside the sticky viewport */
@@ -725,6 +750,7 @@
 
   @media (max-width: 1024px) {
     .dive-info { width: min(380px, 52vw); padding: 18px; }
+    .dive-info::before { inset: 12px -16px 12px 12px; border-radius: 20px; }
     .dive-card { padding: 18px; }
     .dive-card h3 { font-size: 1.05rem; }
     .dive-card p { font-size: 0.9rem; }
@@ -755,6 +781,9 @@
       bottom: 14px;
       gap: 10px;
       padding: 8px 14px;
+      background: rgba(9, 14, 18, 0.72);
+      border: 1px solid rgba(120, 200, 150, 0.24);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
     }
     .dive-counter { font-size: 0.74rem; }
     .dive-bar { width: 110px; }
