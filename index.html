@@ -645,11 +645,10 @@
     inset: 18px;
     z-index: -1;
     border-radius: 26px;
-    background: linear-gradient(160deg, rgba(8, 16, 13, 0.66), rgba(6, 10, 13, 0.5));
+    /* Fully opaque dark surface — no translucency, nothing bleeds through. */
+    background: #0E1C16;
     border: 1px solid rgba(120, 200, 150, 0.16);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-    backdrop-filter: blur(14px) saturate(130%);
-    -webkit-backdrop-filter: blur(14px) saturate(130%);
     pointer-events: none;
   }
   .dive-cards {
@@ -662,11 +661,10 @@
     inset: 0;
     padding: 22px;
     border-radius: 18px;
-    background: linear-gradient(160deg, rgba(18, 27, 33, 0.95), rgba(12, 18, 22, 0.96));
+    /* Fully opaque dark surface — no translucency, nothing bleeds through. */
+    background: #0E1C16;
     border: 1px solid rgba(120, 200, 150, 0.28);
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-    backdrop-filter: blur(18px) saturate(140%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
     opacity: 0;
     transform: translate3d(0, 14px, 0);
     pointer-events: none;
@@ -970,6 +968,7 @@
   [data-theme="light"] .dive-info { pointer-events: auto; }
   [data-theme="light"] .dive-info::before {
     background: #FFFFFF;
+    opacity: 1;
     border: 1px solid rgba(25, 130, 90, 0.22);
     box-shadow: 0 12px 28px rgba(17, 94, 66, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.6);
   }
@@ -984,6 +983,7 @@
   }
   [data-theme="light"] .dive-card {
     background: #FFFFFF;
+    opacity: 1;
     border: 1px solid rgba(25, 130, 90, 0.22);
     box-shadow: 0 12px 28px rgba(17, 94, 66, 0.08);
     backdrop-filter: none;
