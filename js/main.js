@@ -227,16 +227,16 @@
       'arch.s3.desc': 'Protection against hacking, specific permissions for each employee, and backups that keep your company and customer data completely secure.',
       'arch.s4.title': 'Full control panel, 100% yours',
       'arch.s4.desc': 'You control every detail yourself easily, online or offline, and the system is assembled before you ready to launch.',
-      'dive.eyebrow': 'From interface to code, from code to system',
-      'dive.heading': 'See your work from the inside',
-      'dive.s1.title': 'The final interface your client receives',
-      'dive.s1.desc': 'That\'s the final shape your client receives — a premium, easy interface that finishes their work in seconds.',
-      'dive.s2.title': 'Getting into the code',
-      'dive.s2.desc': 'When we dive into the code.. there are no ready templates; every line is written specifically to serve your workflow cycle.',
-      'dive.s3.title': 'Protection and encryption for your data and accounts',
-      'dive.s3.desc': 'Full protection and encryption for your data and accounts — specific permissions for each employee and automatic backups.',
-      'dive.s4.title': 'Your system, online and offline',
-      'dive.s4.desc': 'Your system 100% — work online and offline and connected with each other from the first invoice to the last report.',
+      'dive.eyebrow': 'A live example from our work',
+      'dive.heading': 'Not just an accounting system — we build any digital dream you envision',
+      'dive.s1.title': 'A modern interface for any field',
+      'dive.s1.desc': 'Whether a landing page, e-commerce store, booking platform, or full management system — we design an interface that captivates your client and simplifies their work.',
+      'dive.s2.title': 'Code tailored to your idea',
+      'dive.s2.desc': 'No ready-made templates; we build every feature and database from scratch to suit the nature of your work, whatever the field.',
+      'dive.s3.title': 'Global-standard protection and encryption',
+      'dive.s3.desc': 'Full security for your data and your clients\' data, smart permissions per user, and automatic backups.',
+      'dive.s4.title': 'Full ownership and flexible operation',
+      'dive.s4.desc': 'The website or system is 100% yours after delivery, running online or offline, and developable as your project grows.',
     },
   };
 
@@ -1472,6 +1472,7 @@
     const ZOOM_MAX = 1.55;
 
     let ticking = false;
+    let lastStageIdx = -1;
 
     function update() {
       ticking = false;
@@ -1503,14 +1504,18 @@
       // 2) Active stage (cards + overlay panel + progress indicator)
       const stageIdx = Math.max(0, Math.min(3, PHASES.findIndex((b, i) => progress <= b && (i === 0 || progress > PHASES[i - 1]))));
 
-      cards.forEach((card, idx) => card.classList.toggle('is-active', idx === stageIdx));
-      panels.forEach((panel, idx) => panel.classList.toggle('is-active', idx === stageIdx));
+      // Only update DOM classes when stage actually changes — avoids redundant class ops on every scroll tick
+      if (stageIdx !== lastStageIdx) {
+        cards.forEach((card, idx) => card.classList.toggle('is-active', idx === stageIdx));
+        panels.forEach((panel, idx) => panel.classList.toggle('is-active', idx === stageIdx));
 
-      // Sidebar "active" shifts through the nav per stage for depth
-      const sidebarLinks = section.querySelectorAll('.erp-sidebar a');
-      sidebarLinks.forEach((link, idx) => {
-        link.classList.toggle('active', idx === stageIdx % sidebarLinks.length);
-      });
+        // Sidebar "active" shifts through the nav per stage for depth
+        const sidebarLinks = section.querySelectorAll('.erp-sidebar a');
+        sidebarLinks.forEach((link, idx) => {
+          link.classList.toggle('active', idx === stageIdx % sidebarLinks.length);
+        });
+        lastStageIdx = stageIdx;
+      }
 
       // 3) Compact progress indicator (absolute inside the sticky viewport),
       // fading out at the very end of the section so it never lingers below it

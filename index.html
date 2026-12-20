@@ -16,10 +16,10 @@
      scroll, with Arabic explanation cards floating above it.
      ============================================================ */
 
-  /* Track: 340vh tall; the sticky stage stays pinned for the dive. */
+  /* Track: 210vh tall (180vh mobile); the sticky stage stays pinned for the dive. */
   .dive-showcase {
     position: relative;
-    height: 340vh;
+    height: 210vh;
     background: var(--bg);
   }
 
@@ -94,6 +94,7 @@
     transform-origin: 50% 42%;
     transform: scale(1);
     will-change: transform;
+    backface-visibility: hidden;
   }
 
   /* ERP top navigation bar */
@@ -731,7 +732,7 @@
   }
 
   @media (max-width: 768px) {
-    .dive-showcase { height: 320vh; }
+    .dive-showcase { height: 180vh; }
 
     /* Info panel floats above the bottom edge; progress stays visible beneath it */
     .dive-info {
@@ -1131,28 +1132,28 @@
 
         <!-- Floating explanation cards over the ERP background -->
         <div class="dive-info">
-          <span class="dive-eyebrow" data-i18n="dive.eyebrow">من الواجهة للكود، ومن الكود للنظام</span>
-          <h2 class="dive-heading" data-i18n="dive.heading">شوف شغلك من الداخل</h2>
+          <span class="dive-eyebrow" data-i18n="dive.eyebrow">نموذج حي من شغلنا</span>
+          <h2 class="dive-heading" data-i18n="dive.heading">مش مجرد سيستم حسابات.. بنبني أي موقع أو نظام تحلم بيه</h2>
           <div class="dive-cards">
             <article class="dive-card is-active" data-stage="0">
               <div class="dive-card-badge">01 — واجهة النظام</div>
-              <h3 data-i18n="dive.s1.title">واجهة سيستم حسابات متكاملة</h3>
-              <p data-i18n="dive.s1.desc">فواتير، مبيعات، أرباح، ومخازن في شاشة واحدة سهلة وسريعة.</p>
+              <h3 data-i18n="dive.s1.title">واجهة عصرية لأي مجال</h3>
+              <p data-i18n="dive.s1.desc">سواء موقع تعريفي، متجر إلكتروني، منصة حجز، أو سيستم إدارة كامل — بنصمم واجهة تشد عميلك وتسهل شغله.</p>
             </article>
             <article class="dive-card" data-stage="1">
               <div class="dive-card-badge">02 — الكود</div>
-              <h3 data-i18n="dive.s2.title">ندخل جوه الكود</h3>
-              <p data-i18n="dive.s2.desc">مبني من الصفر مخصوص لشغلك من غير قوالب تقيلة، وسرعة استجابة في أجزاء من الثانية.</p>
+              <h3 data-i18n="dive.s2.title">كود متفصل على مقاس فكرتك</h3>
+              <p data-i18n="dive.s2.desc">مفيش قوالب جاهزة؛ بنبني كل ميزة وقاعدة بيانات من الصفر عشان تناسب طبيعة شغلك أياً كان مجالك.</p>
             </article>
             <article class="dive-card" data-stage="2">
               <div class="dive-card-badge">03 — السيكورتي</div>
-              <h3 data-i18n="dive.s3.title">حماية وتشفير كامل</h3>
-              <p data-i18n="dive.s3.desc">لحساباتك وبياناتك — صلاحيات محددة لكل موظف ونسخ احتياطي تلقائي.</p>
+              <h3 data-i18n="dive.s3.title">حماية وتشفير بمعايير عالمية</h3>
+              <p data-i18n="dive.s3.desc">تأمين كامل لبياناتك وبيانات عملائك، صلاحيات ذكية لكل مستخدم، ونسخ احتياطي تلقائي.</p>
             </article>
             <article class="dive-card" data-stage="3">
               <div class="dive-card-badge">04 — السينك</div>
-              <h3 data-i18n="dive.s4.title">سيستم ملكك 100%</h3>
-              <p data-i18n="dive.s4.desc">يشتغل أونلاين وأوفلاين ومتصل ببعضه من أول فاتورة لآخر تقرير.</p>
+              <h3 data-i18n="dive.s4.title">امتلاك كامل وتشغيل مرن</h3>
+              <p data-i18n="dive.s4.desc">الموقع أو السيستم ملكك 100% بعد التسليم، شغال أونلاين أو أوفلاين، وقابل للتطوير كل ما مشروعك يكبر.</p>
             </article>
           </div>
         </div>
