@@ -1469,7 +1469,10 @@
     // Phase boundaries as fractions of the section's scroll range:
     // P1: 0–25%, P2: 25–50%, P3: 50–75%, P4: 75–100%
     const PHASES = [0.25, 0.50, 0.75, 1.00];
-    const ZOOM_MAX = 1.55;
+    // Desktop: keep the background zoom subtle (1 → 1.12) so the full-bleed
+    // scale stays cheap and scrolling matches mobile's smooth 60fps.
+    // Mobile keeps the richer 1 → 1.55 zoom where the viewport is smaller.
+    const ZOOM_MAX = window.matchMedia('(min-width: 769px)').matches ? 1.12 : 1.55;
 
     let ticking = false;
     let lastStageIdx = -1;
