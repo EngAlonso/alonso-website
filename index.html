@@ -10,48 +10,763 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <style id="dive-showcase-styles">
-.dive-showcase { position: relative; height: 340vh; }
-@media (max-width: 768px) {
-  .dive-showcase { height: 280vh; }
-}
-.dive-sticky { position: sticky; top: var(--header-height); height: calc(100vh - var(--header-height)); overflow: hidden; position: relative; }
-.dive-layout { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 40px; width: 100%; height: 100%; }
-@media (max-width: 768px) {
-  .dive-layout { grid-template-columns: 1fr; gap: 24px; text-align: center; }
-}
-.dive-eyebrow { display: inline-block; font-size: 0.85rem; font-weight: 700; color: #4CAF50; margin-bottom: 8px; direction: ltr; }
-.dive-heading { font-size: clamp(1.6rem, 2.8vw, 2.4rem); font-weight: 800; margin-bottom: 24px; color: var(--text); }
-.dive-cards { position: relative; min-height: 180px; }
-.dive-card { position: absolute; inset: 0; background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 18px; padding: 24px; opacity: 0; transform: translate3d(0, 14px, 0); pointer-events: none; transition: opacity 240ms ease-out, transform 240ms ease-out; }
-[data-theme="light"] .dive-card { background: rgba(243, 243, 238, 0.85); border-color: var(--border); box-shadow: 0 12px 30px rgba(0,0,0,0.08); }
-.dive-card.is-active { opacity: 1; transform: translate3d(0, 0, 0); pointer-events: auto; }
-.dive-card-badge { font-family: 'Space Grotesk', monospace; font-size: 0.78rem; font-weight: 700; color: #4CAF50; margin-bottom: 8px; direction: ltr; display: inline-block; }
-.dive-card h3 { font-size: 1.25rem; margin-bottom: 8px; color: var(--text); }
-.dive-card p { font-size: 0.98rem; line-height: 1.65; color: var(--text-muted); }
-.dive-progress { display: flex; align-items: center; gap: 14px; position: absolute; bottom: 32px; left: 50%; transform: translate3d(-50%, 0, 0); z-index: 10; }
-@media (max-width: 768px) {
-  .dive-progress { bottom: 20px; flex-direction: column; gap: 10px; }
-}
-.dive-counter { font-family: 'Space Grotesk', monospace; font-size: 0.85rem; font-weight: 700; color: #4CAF50; direction: ltr; }
-.dive-bar { flex: 1; max-width: 180px; height: 4px; background: rgba(76, 175, 80, 0.16); border-radius: 4px; overflow: hidden; }
-.dive-bar-fill { height: 100%; width: 25%; background: #4CAF50; transition: width 150ms ease-out; }
-.dive-stage { display: flex; align-items: center; justify-content: center; perspective: 1100px; height: 380px; }
-@media (max-width: 768px) {
-  .dive-stage { height: 260px; }
-}
-.dive-stack { position: relative; width: 320px; height: 210px; transform-style: preserve-3d; transform: rotateX(50deg) rotateZ(-26deg); will-change: transform; }
-@media (max-width: 768px) {
-  .dive-stack { width: 240px; height: 155px; }
-}
-.dive-layer { position: absolute; inset: 0; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); padding: 16px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--shadow-lg); will-change: transform; opacity: 1; transform: translate3d(0, 0, 0); }
-[data-theme="light"] .dive-layer { background: var(--surface); border-color: var(--border); box-shadow: 0 14px 28px rgba(0,0,0,0.12); }
-.dive-layer.is-highlighted { border-color: #4CAF50; box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 24px rgba(76, 175, 80, 0.35); }
-.dive-layer-head { display: flex; align-items: center; justify-content: space-between; font-family: 'Space Grotesk', monospace; font-size: 0.72rem; font-weight: 700; color: #4CAF50; direction: ltr; }
-.dive-dot { width: 8px; height: 8px; border-radius: 50%; background: #4CAF50; }
-.dive-layer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; direction: ltr; }
-.dive-chip { background: rgba(76, 175, 80, 0.1); border: 1px solid rgba(76, 175, 80, 0.22); border-radius: 8px; padding: 8px 6px; font-family: 'Space Grotesk', monospace; font-size: 0.68rem; text-align: center; color: var(--text); }
-.dive-ui-bars { display: flex; align-items: flex-end; gap: 10px; height: 90px; padding: 8px; background: rgba(76, 175, 80, 0.06); border-radius: 10px; }
-.dive-ui-bars span { flex: 1; background: linear-gradient(180deg, #4CAF50 0%, #2E7D32 100%); border-radius: 6px 6px 2px 2px; }
+  /* ============================================================
+     #system — Full-screen ERP accounting system dive
+     A sticky, full-bleed dashboard background that zooms in on
+     scroll, with Arabic explanation cards floating above it.
+     ============================================================ */
+
+  /* Track: 340vh tall; the sticky stage stays pinned for the dive. */
+  .dive-showcase {
+    position: relative;
+    height: 340vh;
+    background: var(--bg);
+  }
+
+  .dive-sticky {
+    position: sticky;
+    top: var(--header-height);
+    height: calc(100vh - var(--header-height));
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  /* ---------- Full-bleed background stage (100vw x calc(100vh - header)) ---------- */
+  .dive-stage {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: #07090C;
+  }
+
+  .erp-bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background:
+      radial-gradient(120% 80% at 82% -10%, rgba(76, 175, 80, 0.16), transparent 60%),
+      radial-gradient(90% 70% at 0% 110%, rgba(24, 132, 170, 0.12), transparent 60%),
+      #080B0F;
+    color: #E8EFEA;
+    font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  /* Dark emerald glass tint: keeps the floating cards sharp while the app stays visible */
+  .erp-tint {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background:
+      radial-gradient(62% 58% at 78% 50%, rgba(6, 9, 12, 0.86) 0%, rgba(6, 9, 12, 0.42) 52%, transparent 76%),
+      linear-gradient(180deg, rgba(6, 9, 12, 0.16), rgba(6, 9, 12, 0.38));
+  }
+
+  /* The app shell: top bar + (sidebar | main), all scaling together */
+  .erp-zoom {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 236px minmax(0, 1fr);
+    grid-template-rows: 58px minmax(0, 1fr);
+    grid-template-areas:
+      "topbar topbar"
+      "side main";
+    transform-origin: 50% 42%;
+    transform: scale(1);
+    will-change: transform;
+  }
+
+  /* ERP top navigation bar */
+  .erp-topbar {
+    grid-area: topbar;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-width: 0;
+    padding: 0 22px;
+    background: rgba(11, 16, 20, 0.78);
+    border-bottom: 1px solid rgba(120, 200, 150, 0.14);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+  .erp-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: #F2F7F3;
+    white-space: nowrap;
+  }
+  .erp-brand .mark {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    background: linear-gradient(145deg, #5CE08A, #2E9E5B);
+    color: #06110A;
+    font-size: 15px;
+    font-weight: 800;
+    box-shadow: 0 0 18px rgba(76, 175, 80, 0.35);
+  }
+  .erp-brand span:last-child { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: #9FB3AA; }
+  .erp-search {
+    flex: 1 1 auto;
+    max-width: 460px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    margin-inline: auto;
+    padding: 0 14px;
+    border-radius: 10px;
+    background: rgba(8, 12, 16, 0.7);
+    border: 1px solid rgba(120, 200, 150, 0.14);
+    color: #9FB3AA;
+  }
+  .erp-search input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #E8EFEA;
+    font: inherit;
+    font-size: 12.5px;
+  }
+  .erp-search input::placeholder { color: #7E9189; }
+  .erp-search input::-webkit-search-cancel-button { display: none; }
+  .erp-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-inline-start: auto;
+  }
+  .erp-badge {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #7BE3A0;
+    background: rgba(76, 175, 80, 0.14);
+    border: 1px solid rgba(76, 175, 80, 0.28);
+  }
+  .erp-avatar {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #1C2A30, #10181D);
+    border: 1px solid rgba(120, 200, 150, 0.25);
+    color: #9FE6B4;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  /* ERP sidebar menu */
+  .erp-sidebar {
+    grid-area: side;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-height: 0;
+    padding: 16px 12px;
+    overflow: hidden;
+    background: rgba(9, 14, 18, 0.72);
+    border-inline-end: 1px solid rgba(120, 200, 150, 0.12);
+  }
+  .erp-sidebar ul {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .erp-sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    color: #A9B8B1;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .erp-sidebar a .icon { width: 18px; text-align: center; font-size: 14px; opacity: 0.9; }
+  .erp-sidebar a:hover { background: rgba(120, 200, 150, 0.08); color: #E8EFEA; }
+  .erp-sidebar a.active {
+    background: rgba(76, 175, 80, 0.16);
+    color: #8CF0A8;
+    box-shadow: inset 2px 0 0 #4CAF50;
+  }
+  .erp-sidebar .divider {
+    margin: 10px 6px;
+    border: 0;
+    border-top: 1px solid rgba(120, 200, 150, 0.12);
+  }
+  .erp-sidebar .section-title {
+    padding: 6px 12px 4px;
+    font-family: 'Space Grotesk', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #6E8179;
+  }
+
+  /* ERP main content */
+  .erp-main {
+    grid-area: main;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+    min-height: 0;
+    padding: 18px 22px 22px;
+    overflow: hidden;
+  }
+  .erp-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    flex: 0 0 auto;
+  }
+  .erp-kpi {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-width: 0;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: linear-gradient(160deg, rgba(22, 32, 38, 0.86), rgba(12, 18, 22, 0.82));
+    border: 1px solid rgba(120, 200, 150, 0.14);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+  }
+  .kpi-left { min-width: 0; }
+  .kpi-label { margin-bottom: 4px; font-size: 11.5px; color: #93A69D; }
+  .kpi-value {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #F2F7F3;
+  }
+  .kpi-change {
+    padding: 4px 8px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    color: #7BE3A0;
+    background: rgba(76, 175, 80, 0.12);
+    border: 1px solid rgba(76, 175, 80, 0.2);
+  }
+  .kpi-spark {
+    flex: 0 0 auto;
+    width: 56px;
+    height: 30px;
+    opacity: 0.6;
+    background-image: repeating-linear-gradient(180deg, #4CAF50 0 2px, transparent 2px 7px);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  }
+
+  .erp-section { flex: 0 0 auto; }
+  .erp-section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #E8EFEA;
+  }
+  .erp-section-title .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #4CAF50;
+    box-shadow: 0 0 10px rgba(76, 175, 80, 0.8);
+  }
+
+  /* Monthly cashflow chart */
+  .erp-chart-wrap {
+    padding: 14px 16px 26px;
+    border-radius: 14px;
+    background: rgba(10, 16, 20, 0.6);
+    border: 1px solid rgba(120, 200, 150, 0.12);
+  }
+  .erp-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    height: 150px;
+    padding-bottom: 22px;
+    box-sizing: border-box;
+  }
+  .erp-bar {
+    position: relative;
+    flex: 1 1 0;
+    height: var(--erp-b);
+    min-height: 8px;
+    border-radius: 8px 8px 4px 4px;
+    background: linear-gradient(180deg, rgba(92, 224, 138, 0.85), rgba(46, 158, 91, 0.3));
+    box-shadow: 0 0 18px rgba(76, 175, 80, 0.16);
+  }
+  .erp-bar:first-child {
+    background: linear-gradient(180deg, rgba(130, 140, 150, 0.5), rgba(80, 90, 100, 0.2));
+  }
+  .erp-bar:nth-child(6) {
+    background: linear-gradient(180deg, #5CE08A, #2E9E5B);
+    box-shadow: 0 0 22px rgba(76, 175, 80, 0.45);
+  }
+  .erp-bar-label {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10.5px;
+    color: #7E9189;
+    white-space: nowrap;
+  }
+
+  /* Recent invoices + stock alerts */
+  .erp-grid-2 {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 16px;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  .erp-table-wrap, .erp-alerts {
+    min-height: 0;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: rgba(10, 16, 20, 0.6);
+    border: 1px solid rgba(120, 200, 150, 0.12);
+  }
+  .erp-table-wrap { overflow: hidden; }
+  .erp-table-wrap table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  .erp-table-wrap th {
+    padding: 6px 8px;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-align: start;
+    color: #7E9189;
+    border-bottom: 1px solid rgba(120, 200, 150, 0.16);
+    white-space: nowrap;
+  }
+  .erp-table-wrap td {
+    padding: 8px;
+    border-bottom: 1px dashed rgba(120, 200, 150, 0.1);
+    color: #C6D2CC;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .erp-table-wrap tbody tr:last-child td { border-bottom: 0; }
+  .erp-status {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+  }
+  .erp-status.paid { color: #7BE3A0; background: rgba(76, 175, 80, 0.16); }
+  .erp-status.pending { color: #FFC46B; background: rgba(255, 180, 80, 0.14); }
+
+  .erp-alerts { display: flex; flex-direction: column; gap: 10px; }
+  .erp-alert {
+    display: flex;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(18, 26, 31, 0.6);
+    border: 1px solid rgba(120, 200, 150, 0.1);
+  }
+  .erp-alert .accent {
+    flex: 0 0 auto;
+    width: 4px;
+    border-radius: 4px;
+    background: #FFC46B;
+  }
+  .erp-alert .msg { min-width: 0; }
+  .erp-alert .t { display: block; font-size: 12px; font-weight: 700; color: #E8EFEA; }
+  .erp-alert .d { display: block; font-size: 11px; color: #93A69D; }
+
+  /* ---------- Stage overlay panels (code / security / sync) ---------- */
+  .erp-layer-panel {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4% 6%;
+    background: rgba(6, 10, 13, 0.55);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 300ms ease, visibility 300ms ease;
+  }
+  .erp-layer-panel.is-active {
+    opacity: 1;
+    visibility: visible;
+  }
+  .erp-layer-card {
+    width: min(720px, 88%);
+    padding: 22px 26px;
+    border-radius: 18px;
+    background: linear-gradient(160deg, rgba(20, 30, 36, 0.94), rgba(10, 16, 20, 0.94));
+    border: 1px solid rgba(120, 200, 150, 0.22);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+  }
+  .erp-layer-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-family: 'Space Grotesk', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #7BE3A0;
+  }
+  .erp-layer-head .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4CAF50;
+    box-shadow: 0 0 12px rgba(76, 175, 80, 0.9);
+  }
+
+  /* Stage 2 — code & database queries */
+  .code-window {
+    overflow: hidden;
+    border-radius: 12px;
+    background: #0A0F13;
+    border: 1px solid rgba(120, 200, 150, 0.16);
+  }
+  .code-titlebar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    background: rgba(120, 200, 150, 0.08);
+    border-bottom: 1px solid rgba(120, 200, 150, 0.14);
+    font-family: 'Space Grotesk', monospace;
+    font-size: 11px;
+    color: #9FB3AA;
+  }
+  .code-dots { display: flex; gap: 5px; }
+  .code-dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.18); }
+  .code-dots i:first-child { background: #FF5F57; }
+  .code-dots i:nth-child(2) { background: #FEBC2E; }
+  .code-dots i:nth-child(3) { background: #28C840; }
+  .code-body {
+    padding: 14px 18px;
+    font-family: 'JetBrains Mono', 'Space Grotesk', monospace;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #C9D6CE;
+    white-space: pre;
+    overflow-x: auto;
+  }
+  .code-body .k { color: #7BE3A0; }
+  .code-body .s { color: #FFC46B; }
+  .code-body .f { color: #7CC7FF; }
+  .code-body .c { color: #6E8179; }
+  .sql-block {
+    margin-top: 12px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: #0A0F13;
+    border: 1px solid rgba(124, 199, 255, 0.22);
+    font-family: 'JetBrains Mono', 'Space Grotesk', monospace;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #C9D6CE;
+    white-space: pre-wrap;
+  }
+  .sql-block .kw { color: #7CC7FF; }
+  .sql-block .str { color: #FFC46B; }
+
+  /* Stage 3 — security & encryption */
+  .security-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .security-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: rgba(76, 175, 80, 0.08);
+    border: 1px solid rgba(76, 175, 80, 0.22);
+  }
+  .security-item .lock {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: rgba(76, 175, 80, 0.16);
+    color: #7BE3A0;
+    font-size: 18px;
+  }
+  .security-item .txt { min-width: 0; }
+  .security-item .t { display: block; font-size: 13px; font-weight: 700; color: #E8EFEA; }
+  .security-item .d { display: block; font-size: 11px; color: #93A69D; }
+  .security-item .ok {
+    flex: 0 0 auto;
+    margin-inline-start: auto;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #7BE3A0;
+  }
+
+  /* Stage 4 — full control & online/offline sync */
+  .sync-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .sync-item {
+    padding: 16px;
+    border-radius: 12px;
+    background: rgba(124, 199, 255, 0.08);
+    border: 1px solid rgba(124, 199, 255, 0.22);
+    text-align: center;
+  }
+  .sync-item .icon { font-size: 22px; display: block; margin-bottom: 6px; }
+  .sync-item .t { display: block; font-size: 12.5px; font-weight: 700; color: #E8EFEA; }
+  .sync-item .d { display: block; font-size: 11px; color: #93A69D; margin-top: 2px; }
+  .sync-banner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 12px;
+    background: rgba(76, 175, 80, 0.1);
+    border: 1px solid rgba(76, 175, 80, 0.3);
+    font-size: 13px;
+    font-weight: 700;
+    color: #8CF0A8;
+  }
+
+  /* ---------- Floating explanation cards over the ERP background ---------- */
+  .dive-info {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+    width: min(440px, 44vw);
+    max-width: 440px;
+    padding: 24px;
+    pointer-events: none;
+  }
+  .dive-eyebrow {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #8CF0A8;
+    background: rgba(76, 175, 80, 0.14);
+    border: 1px solid rgba(76, 175, 80, 0.3);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    direction: rtl;
+  }
+  .dive-heading {
+    margin: 0;
+    font-size: clamp(1.45rem, 2.3vw, 2rem);
+    font-weight: 800;
+    line-height: 1.35;
+    color: #F2F7F3;
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.65);
+  }
+  .dive-cards {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 200px;
+  }
+  .dive-card {
+    position: absolute;
+    inset: 0;
+    padding: 22px;
+    border-radius: 18px;
+    background: linear-gradient(160deg, rgba(14, 22, 27, 0.86), rgba(9, 14, 18, 0.9));
+    border: 1px solid rgba(120, 200, 150, 0.22);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+    pointer-events: none;
+    transition: opacity 240ms ease-out, transform 240ms ease-out;
+  }
+  .dive-card.is-active {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  .dive-card-badge {
+    display: inline-block;
+    margin-bottom: 8px;
+    font-family: 'Space Grotesk', monospace;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #7BE3A0;
+    direction: ltr;
+  }
+  .dive-card h3 {
+    margin: 0 0 8px;
+    font-size: 1.18rem;
+    line-height: 1.45;
+    color: #F2F7F3;
+  }
+  .dive-card p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #B9C7BF;
+  }
+
+  /* Compact progress indicator — strictly inside the sticky viewport */
+  .dive-progress {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transform: translate3d(-50%, 0, 0);
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: rgba(9, 14, 18, 0.6);
+    border: 1px solid rgba(120, 200, 150, 0.18);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  .dive-counter {
+    font-family: 'Space Grotesk', monospace;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #7BE3A0;
+    direction: ltr;
+    white-space: nowrap;
+  }
+  .dive-bar {
+    width: 160px;
+    height: 4px;
+    overflow: hidden;
+    border-radius: 4px;
+    background: rgba(76, 175, 80, 0.18);
+  }
+  .dive-bar-fill {
+    width: 25%;
+    height: 100%;
+    background: #4CAF50;
+    transition: width 150ms ease-out;
+  }
+
+  @media (max-width: 1024px) {
+    .dive-info { width: min(380px, 52vw); padding: 18px; }
+    .dive-card { padding: 18px; }
+    .dive-card h3 { font-size: 1.05rem; }
+    .dive-card p { font-size: 0.9rem; }
+    .erp-sidebar { grid-template-columns: 196px minmax(0, 1fr); }
+  }
+
+  @media (max-width: 768px) {
+    .dive-showcase { height: 320vh; }
+
+    /* Info panel floats above the bottom edge; progress stays visible beneath it */
+    .dive-info {
+      inset-block: auto;
+      inset-inline: 12px;
+      bottom: 64px;
+      width: auto;
+      max-width: none;
+      padding: 14px;
+      gap: 10px;
+    }
+    .dive-eyebrow { font-size: 0.7rem; padding: 4px 10px; }
+    .dive-heading { font-size: 1.15rem; }
+    .dive-cards { min-height: 168px; }
+    .dive-card { padding: 16px; border-radius: 14px; }
+    .dive-card h3 { font-size: 1rem; }
+    .dive-card p { font-size: 0.85rem; line-height: 1.6; }
+
+    .dive-progress {
+      bottom: 14px;
+      gap: 10px;
+      padding: 8px 14px;
+    }
+    .dive-counter { font-size: 0.74rem; }
+    .dive-bar { width: 110px; }
+
+    /* Collapse the ERP shell: hide the sidebar, shrink panels */
+    .erp-zoom {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        "topbar"
+        "main";
+    }
+    .erp-sidebar { display: none; }
+    .erp-main { padding: 12px 14px 16px; gap: 10px; }
+    .erp-kpis {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .erp-kpi { padding: 10px 12px; }
+    .kpi-value { font-size: 15px; }
+    .kpi-label { font-size: 10px; }
+    .kpi-change { font-size: 9px; padding: 3px 6px; }
+    .kpi-spark { display: none; }
+    .erp-chart { height: 110px; }
+    .erp-grid-2 { grid-template-columns: minmax(0, 1fr); }
+    .erp-alerts { display: none; }
+    .erp-table-wrap th:nth-child(3),
+    .erp-table-wrap td:nth-child(3) { display: none; }
+    .erp-layer-card { padding: 16px; }
+    .code-body { font-size: 10.5px; }
+    .sql-block { font-size: 10.5px; }
+    .security-grid { grid-template-columns: minmax(0, 1fr); }
+    .sync-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
   </style>
   <link rel="icon" type="image/jpeg" href="logo/image_c0bf5656.jpg">
   <link rel="apple-touch-icon" href="logo/image_c0bf5656.jpg">
@@ -194,75 +909,238 @@
       </div>
     </section>
 
-    <!-- Full-Screen System-to-Code Dive Showcase (X-Ray Scrollytelling) -->
-    <section class="dive-showcase" id="system" aria-label="System-to-Code Dive Showcase">
+    <!-- Full-Screen ERP Accounting System Dive Showcase — sticky full-bleed background with floating cards -->
+    <section class="dive-showcase" id="system" aria-label="Full-screen accounting system interface dive showcase">
       <div class="dive-sticky">
-        <div class="container dive-layout">
-          <div class="dive-info">
-            <span class="dive-eyebrow" data-i18n="dive.eyebrow">من الواجهة للكود، ومن الكود للنظام</span>
-            <h2 class="dive-heading" data-i18n="dive.heading">شوف شغلك من الداخل، True X-Ray</h2>
-            <div class="dive-cards">
-              <article class="dive-card is-active" data-stage="0">
-                <div class="dive-card-badge">01 — فرونت إند</div>
-                <h3 data-i18n="dive.s1.title">الواجهة النهائية اللي بيستلمها عميلك</h3>
-                <p data-i18n="dive.s1.desc">ده الشكل النهائي اللي بيستلمه عميلك — واجهة فخمة وسهلة تخلص شغله في ثواني.</p>
-              </article>
-              <article class="dive-card" data-stage="1">
-                <div class="dive-card-badge">02 — كود</div>
-                <h3 data-i18n="dive.s2.title">لسه جوه الكود</h3>
-                <p data-i18n="dive.s2.desc">لما ندخل جوه الكود.. مفيش قوالب جاهزة؛ كل سطر مكتوب مخصوص عشان يخدم دورة شغلك.</p>
-              </article>
-              <article class="dive-card" data-stage="2">
-                <div class="dive-card-badge">03 — سيكورتي</div>
-                <h3 data-i18n="dive.s3.title">حماية وتشفير لبياناتك وحساباتك</h3>
-                <p data-i18n="dive.s3.desc">حماية وتشفير كامل لبياناتك وحساباتك — صلاحيات محددة لكل موظف ونسخ احتياطي تلقائي.</p>
-              </article>
-              <article class="dive-card" data-stage="3">
-                <div class="dive-card-badge">04 — سينك</div>
-                <h3 data-i18n="dive.s4.title">سيستم ملكك، أونلاين وأوفلاين</h3>
-                <p data-i18n="dive.s4.desc">سيستم ملكك 100% — شغل أونلاين وأوفلاين ومتصل ببعضه من أول فاتورة لآخر تقرير.</p>
-              </article>
-            </div>
-            <div class="dive-progress">
-              <span class="dive-counter" id="diveCounter">01 / 04</span>
-              <div class="dive-bar"><div class="dive-bar-fill" id="diveBarFill"></div></div>
-            </div>
-          </div>
+        <!-- Full-screen ERP dashboard background that fills the sticky stage edge-to-edge -->
+        <div class="dive-stage" aria-hidden="true">
+          <div class="erp-bg">
+            <div class="erp-tint"></div>
+            <div class="erp-zoom" id="erpZoom">
+              <!-- ERP top navigation bar -->
+              <div class="erp-topbar" role="banner">
+                <div class="erp-brand">
+                  <span class="mark">A</span>
+                  <span>ALONSO <span style="font-weight:400; font-size:12px; opacity:0.75; margin-inline-start:6px;">ERP</span></span>
+                </div>
+                <div class="erp-search">
+                  <span class="search-lens" aria-hidden="true">&#x1F50D;</span>
+                  <input type="search" placeholder="بحث في الفواتير والعملاء..." aria-label="البحث في النظام">
+                </div>
+                <div class="erp-actions">
+                  <span class="erp-badge" aria-hidden="true">مباشر</span>
+                  <div class="erp-avatar" aria-label="ملف المستخدم">Ad</div>
+                </div>
+              </div>
 
-          <div class="dive-stage">
-            <div class="dive-stack" id="diveStack">
-              <div class="dive-layer" data-layer="3">
-                <div class="dive-layer-head"><span>ADMIN & SYNC ENGINE</span><span class="dive-dot"></span></div>
-                <div class="dive-layer-grid">
-                  <div class="dive-chip">Cloud Sync: ON</div>
-                  <div class="dive-chip">Offline Ready</div>
-                  <div class="dive-chip">100% Ownership</div>
+              <!-- ERP sidebar menu -->
+              <nav class="erp-sidebar" aria-label="القائمة الرئيسية">
+                <ul>
+                  <li><a href="#" class="active" aria-current="page"><span class="icon" aria-hidden="true">&#x1F4CA;</span>لوحة التحكم</a></li>
+                  <li><a href="#"><span class="icon" aria-hidden="true">&#x1F4B3;</span>المبيعات والفواتير</a></li>
+                  <li><a href="#"><span class="icon" aria-hidden="true">&#x1F4B0;</span>الحسابات والأرباح</a></li>
+                  <li><a href="#"><span class="icon" aria-hidden="true">&#x1F4E5;</span>المخزون والمخازن</a></li>
+                  <li><a href="#"><span class="icon" aria-hidden="true">&#x1F464;</span>الموظفين والرواتب</a></li>
+                  <li><a href="#"><span class="icon" aria-hidden="true">&#x1F4CC;</span>التقارير والإحصائيات</a></li>
+                </ul>
+                <hr class="divider" aria-hidden="true">
+                <div class="section-title">الإعدادات</div>
+                <ul>
+                  <li><a href="#"><span class="icon" aria-hidden="true">&#x1F510;</span>الصلاحيات والأدوار</a></li>
+                  <li><a href="#"><span class="icon" aria-hidden="true">&#x1F4BE;</span>النسخ الاحتياطي</a></li>
+                  <li><a href="#"><span class="icon" aria-hidden="true">&#x2709;</span>الإشعارات</a></li>
+                </ul>
+              </nav>
+
+              <!-- ERP main content area -->
+              <main class="erp-main">
+                <!-- KPI cards row -->
+                <div class="erp-kpis">
+                  <div class="erp-kpi">
+                    <div class="kpi-left">
+                      <div class="kpi-label">إيرادات اليوم</div>
+                      <div class="kpi-value">EGP 124,500</div>
+                    </div>
+                    <div class="kpi-change">+12% اليوم</div>
+                    <div class="kpi-spark" aria-hidden="true"></div>
+                  </div>
+                  <div class="erp-kpi">
+                    <div class="kpi-left">
+                      <div class="kpi-label">صافي الأرباح</div>
+                      <div class="kpi-value">EGP 48,200</div>
+                    </div>
+                    <div class="kpi-change">+6% هذا الشهر</div>
+                    <div class="kpi-spark" aria-hidden="true"></div>
+                  </div>
+                  <div class="erp-kpi">
+                    <div class="kpi-left">
+                      <div class="kpi-label">الفواتير الحديثة</div>
+                      <div class="kpi-value">842</div>
+                    </div>
+                    <div class="kpi-change">+31% مقارنة بالأسبوع</div>
+                    <div class="kpi-spark" aria-hidden="true"></div>
+                  </div>
+                  <div class="erp-kpi">
+                    <div class="kpi-left">
+                      <div class="kpi-label">العملاء النشطين</div>
+                      <div class="kpi-value">1,042</div>
+                    </div>
+                    <div class="kpi-change">+4% هذا الشهر</div>
+                    <div class="kpi-spark" aria-hidden="true"></div>
+                  </div>
+                </div>
+
+                <!-- Monthly cashflow chart -->
+                <div class="erp-section">
+                  <div class="erp-section-title"><span class="dot" aria-hidden="true"></span>التدفق النقدي الشهري</div>
+                  <div class="erp-chart-wrap" role="img" aria-label="رسم بياني للتدفق النقدي الشهري">
+                    <div class="erp-chart">
+                      <div class="erp-bar" style="--erp-b: 34%;"><span class="erp-bar-label">يناير</span></div>
+                      <div class="erp-bar" style="--erp-b: 58%;"><span class="erp-bar-label">فبراير</span></div>
+                      <div class="erp-bar" style="--erp-b: 44%;"><span class="erp-bar-label">مارس</span></div>
+                      <div class="erp-bar" style="--erp-b: 76%;"><span class="erp-bar-label">أبريل</span></div>
+                      <div class="erp-bar" style="--erp-b: 62%;"><span class="erp-bar-label">مايو</span></div>
+                      <div class="erp-bar" style="--erp-b: 90%;"><span class="erp-bar-label">يونيو</span></div>
+                      <div class="erp-bar" style="--erp-b: 52%;"><span class="erp-bar-label">يوليو</span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Recent invoices table + Stock alerts -->
+                <div class="erp-grid-2">
+                  <div class="erp-table-wrap">
+                    <div class="erp-section-title" style="margin-bottom:10px;"><span class="dot" aria-hidden="true"></span>آخر الفواتير</div>
+                    <table>
+                      <thead>
+                        <tr><th>رقم الفاتورة</th><th>العميل</th><th>المبلغ</th><th>الحالة</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr><td>INV-1084</td><td>شركة النور للتجارة</td><td>EGP 12,400</td><td><span class="erp-status paid">مدفوعة</span></td></tr>
+                        <tr><td>INV-1083</td><td>مكتب الذهبي للاستيراد</td><td>EGP 8,750</td><td><span class="erp-status pending">قيد الانتظار</span></td></tr>
+                        <tr><td>INV-1082</td><td>مؤسسة الخليج لللمقاولات</td><td>EGP 22,100</td><td><span class="erp-status paid">مدفوعة</span></td></tr>
+                        <tr><td>INV-1081</td><td>متجر القمة الإلكتروني</td><td>EGP 5,300</td><td><span class="erp-status pending">قيد الانتظار</span></td></tr>
+                        <tr><td>INV-1080</td><td>شركة الفردوس للخدمات</td><td>EGP 15,900</td><td><span class="erp-status paid">مدفوعة</span></td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div class="erp-alerts">
+                    <div class="erp-section-title" style="margin-bottom:6px;"><span class="dot" aria-hidden="true"></span>تنبيهات المخزون</div>
+                    <div class="erp-alert">
+                      <span class="accent" aria-hidden="true"></span>
+                      <div class="msg"><span class="t">نفاد المخزون — حبر طابعات</span><span class="d">متبقي 3 وحدات فقط، يرجى إعادة التوريد.</span></div>
+                    </div>
+                    <div class="erp-alert">
+                      <span class="accent" aria-hidden="true"></span>
+                      <div class="msg"><span class="t">مخزون منخفض — أوراق A4</span><span class="d">متبقي 12 رزمة، أقل من الحد الأدنى.</span></div>
+                    </div>
+                    <div class="erp-alert">
+                      <span class="accent" aria-hidden="true"></span>
+                      <div class="msg"><span class="t">فاتورة متأخرة الدفع</span><span class="d">INV-1073 منذ 14 يومًا، يرجى المتابعة مع العميل.</span></div>
+                    </div>
+                  </div>
+                </div>
+              </main>
+
+              <!-- Stage overlay panels (code / security / sync) -->
+              <div class="erp-layer-panel" data-stage="0">
+                <div class="erp-layer-card">
+                  <div class="erp-layer-head"><span class="dot" aria-hidden="true"></span>الواجهة الحية — ALONSO ERP</div>
+                  <p style="color:#C6D2CC;margin:0;font-size:13px;">نظام حسابات ومبيعات ومخازن متكامل — فواتير، أرباح، ومخازن في شاشة واحدة سهلة وسريعة.</p>
                 </div>
               </div>
-              <div class="dive-layer" data-layer="2">
-                <div class="dive-layer-head"><span>ZERO-TRUST SECURITY</span><span class="dive-dot"></span></div>
-                <div class="dive-layer-grid">
-                  <div class="dive-chip">SSL / AES-256</div>
-                  <div class="dive-chip">Role Permissions</div>
-                  <div class="dive-chip">Auto Backup</div>
+              <div class="erp-layer-panel" data-stage="1">
+                <div class="erp-layer-card">
+                  <div class="erp-layer-head"><span class="dot" aria-hidden="true"></span>الكود وقواعد البيانات</div>
+                  <div class="code-window">
+                    <div class="code-titlebar">main.db · accounting.js</div>
+                    <div class="code-dots"><i></i><i></i><i></i></div>
+                    <div class="code-body">
+<span class="c">// built from scratch for your workflow — no heavy templates</span>
+<span class="k">const</span> invoice = <span class="k">await</span> db.invoices.create({<br>
+&nbsp;&nbsp;customer: <span class="s">"AL-Nour"</span>,<br>
+&nbsp;&nbsp;amount: <span class="k">12450</span>,<br>
+&nbsp;&nbsp;status: <span class="s">"paid"</span><br>
+});<br>
+<span class="k">const</span> profit = <span class="f">calculateProfit</span>(invoices);
+                    </div>
+                    <div class="sql-block">
+<span class="kw">SELECT</span> SUM(amount) <span class="kw">AS</span> revenue<br>
+<span class="kw">FROM</span> invoices<br>
+<span class="kw">WHERE</span> date &gt;= <span class="str">'2026-01-01'</span>;
+                    </div>
+                  </div>
                 </div>
               </div>
-              <div class="dive-layer" data-layer="1">
-                <div class="dive-layer-head"><span>CORE API & DATABASE</span><span class="dive-dot"></span></div>
-                <div class="dive-layer-grid">
-                  <div class="dive-chip">0.4s Load Time</div>
-                  <div class="dive-chip">Clean Code</div>
-                  <div class="dive-chip">99.9% Uptime</div>
+              <div class="erp-layer-panel" data-stage="2">
+                <div class="erp-layer-card">
+                  <div class="erp-layer-head"><span class="dot" aria-hidden="true"></span>الحماية والتشفير</div>
+                  <div class="security-grid">
+                    <div class="security-item">
+                      <span class="lock">&#x1F512;</span>
+                      <div class="txt"><span class="t">تشفير SSL و AES-256</span><span class="d">جميع البيانات مشفرة أثناء النقل والتخزين.</span></div>
+                      <span class="ok">آمن</span>
+                    </div>
+                    <div class="security-item">
+                      <span class="lock">&#x1F510;</span>
+                      <div class="txt"><span class="t">صلاحيات موظفين دقيقة</span><span class="d">كل موظف يصل إلى الجزء المخصص له فقط.</span></div>
+                      <span class="ok">محددة</span>
+                    </div>
+                    <div class="security-item">
+                      <span class="lock">&#x1F4BE;</span>
+                      <div class="txt"><span class="t">نسخ احتياطي تلقائي</span><span class="d">نسخ سحابي تلقائي يومي يضمن عدم فقدان أي فاتورة.</span></div>
+                      <span class="ok">مفعل</span>
+                    </div>
+                  </div>
                 </div>
               </div>
-              <div class="dive-layer dive-layer-top" data-layer="0">
-                <div class="dive-layer-head"><span>ALONSO LIVE INTERFACE</span><span class="dive-dot"></span></div>
-                <div class="dive-ui-bars">
-                  <span style="height:45%"></span><span style="height:75%"></span><span style="height:60%"></span><span style="height:95%"></span><span style="height:80%"></span>
+              <div class="erp-layer-panel" data-stage="3">
+                <div class="erp-layer-card">
+                  <div class="erp-layer-head"><span class="dot" aria-hidden="true"></span>التحكم الكامل والمزامنة</div>
+                  <div class="sync-grid">
+                    <div class="sync-item"><span class="icon">&#x1F4E5;</span><span class="t">ملكية كاملة</span><span class="d">السيستم ملكك 100%</span></div>
+                    <div class="sync-item"><span class="icon">&#x1F50A;</span><span class="t">أونلاين</span><span class="d">شغل مباشرة من المتصفح.</span></div>
+                    <div class="sync-item"><span class="icon">&#x1F505;</span><span class="t">أوفلاين</span><span class="d">يعمل بدون إنترنت ويتم مزامنة لاحقًا.</span></div>
+                  </div>
+                  <div class="sync-banner">&#x1F504; متصل بكل شيء — من أول فاتورة لآخر تقرير</div>
                 </div>
               </div>
             </div>
           </div>
+        </div>
+
+        <!-- Floating explanation cards over the ERP background -->
+        <div class="dive-info">
+          <span class="dive-eyebrow" data-i18n="dive.eyebrow">من الواجهة للكود، ومن الكود للنظام</span>
+          <h2 class="dive-heading" data-i18n="dive.heading">شوف شغلك من الداخل، True X-Ray</h2>
+          <div class="dive-cards">
+            <article class="dive-card is-active" data-stage="0">
+              <div class="dive-card-badge">01 — واجهة النظام</div>
+              <h3 data-i18n="dive.s1.title">واجهة سيستم حسابات متكاملة</h3>
+              <p data-i18n="dive.s1.desc">فواتير، مبيعات، أرباح، ومخازن في شاشة واحدة سهلة وسريعة.</p>
+            </article>
+            <article class="dive-card" data-stage="1">
+              <div class="dive-card-badge">02 — الكود</div>
+              <h3 data-i18n="dive.s2.title">ندخل جوه الكود</h3>
+              <p data-i18n="dive.s2.desc">مبني من الصفر مخصوص لشغلك من غير قوالب تقيلة، وسرعة استجابة في أجزاء من الثانية.</p>
+            </article>
+            <article class="dive-card" data-stage="2">
+              <div class="dive-card-badge">03 — السيكورتي</div>
+              <h3 data-i18n="dive.s3.title">حماية وتشفير كامل</h3>
+              <p data-i18n="dive.s3.desc">لحساباتك وبياناتك — صلاحيات محددة لكل موظف ونسخ احتياطي تلقائي.</p>
+            </article>
+            <article class="dive-card" data-stage="3">
+              <div class="dive-card-badge">04 — السينك</div>
+              <h3 data-i18n="dive.s4.title">سيستم ملكك 100%</h3>
+              <p data-i18n="dive.s4.desc">يشتغل أونلاين وأوفلاين ومتصل ببعضه من أول فاتورة لآخر تقرير.</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Compact progress indicator, strictly inside the sticky viewport -->
+        <div class="dive-progress">
+          <span class="dive-counter" id="diveCounter">01 / 04</span>
+          <div class="dive-bar"><div class="dive-bar-fill" id="diveBarFill"></div></div>
         </div>
       </div>
     </section>

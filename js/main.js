@@ -1452,64 +1452,75 @@
 
   // ========================================================================
   // X-Ray Scrollytelling Showcase (System-to-Code Dive)
-  // ========================================================================
+  // ========================================================
   function initDiveShowcase() {
     const section = document.getElementById('system');
-    const sticky = section ? section.querySelector('.dive-sticky') : null;
-    const stack = document.getElementById('diveStack');
+    if (!section) return;
+    const sticky = section.querySelector('.dive-sticky');
+    const zoom = document.getElementById('erpZoom');
+    const info = section.querySelector('.dive-info');
     const cards = Array.from(section.querySelectorAll('.dive-card'));
+    const panels = Array.from(section.querySelectorAll('.erp-layer-panel'));
     const counter = document.getElementById('diveCounter');
     const barFill = document.getElementById('diveBarFill');
-    const layers = Array.from(stack.querySelectorAll('.dive-layer'));
-    if (!section || !stack) return;
+    if (!sticky) return;
 
-    // Phase boundaries as fractions of the sticky container's scrollable range:
-    // P1: 0–25%, P2: 25–55%, P3: 55–80%, P4: 80–100%
-    const PHASES = [0.25, 0.55, 0.80, 1.00];
+    // Phase boundaries as fractions of the section's scroll range:
+    // P1: 0–25%, P2: 25–50%, P3: 50–75%, P4: 75–100%
+    const PHASES = [0.25, 0.50, 0.75, 1.00];
+    const ZOOM_MAX = 1.55;
 
     let ticking = false;
 
     function update() {
       ticking = false;
-      const rect = section.getBoundingClientRect();
-      const stickyTop = rect.top - parseFloat(getComputedStyle(section).paddingTop || '0') - rect.top; // 0 when section at top
-      // Scroll progress through the sticky container: section top leaves viewport
-      const sectionTopRelative = rect.top - window.innerHeight + (rect.bottom - rect.top) * 0; // placeholder
-      // Sticky container begins sticking when section.top === headerHeight.
-      // We measure progress as the sticky container's internal scroll ratio.
-      const headerHeight = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height') || '80');
-      // The sticky container is fixed at top=headerHeight; section enters view at top.
-      // Progress = how far the sticky container has scrolled through its own height.
-      // scrollY at which sticky starts: section.getBoundingClientRect().top + scrollY - headerHeight
-      const scrollY = window.scrollY;
-      const sectionTopAbs = rect.top + scrollY;
+
+      const headerHeight = parseFloat(
+        getComputedStyle(document.documentElement).getPropertyValue('--header-height') || '80'
+      );
+
+      const sectionTopAbs = section.getBoundingClientRect().top + window.scrollY;
       const stickyStart = sectionTopAbs - headerHeight;
-      const stickyScrollHeight = stack.offsetHeight - window.innerHeight; // tall container scroll range
-      const progress = stickyScrollHeight > 0
-        ? Math.min(1, Math.max(0, (scrollY - stickyStart) / stickyScrollHeight))
+      // Pinned range: the sticky stage is pinned for (section height - sticky height)
+      const stickyHeight = sticky.offsetHeight || (window.innerHeight - headerHeight);
+      const scrollRange = section.offsetHeight - stickyHeight;
+
+      const progress = scrollRange > 0
+        ? Math.min(1, Math.max(0, (window.scrollY - stickyStart) / scrollRange))
         : 0;
 
-      // Determine active stage
-      const stage = PHASES.findIndex((b, i) => progress <= b && (i === 0 || progress > PHASES[i - 1]));
-      const stageIdx = Math.max(0, Math.min(3, stage));
-      const stageProgress = stageIdx === 0
-        ? progress / PHASES[0]
-        : (progress - PHASES[stageIdx - 1]) / (PHASES[stageIdx] - PHASES[stageIdx - 1]);
+      // 1) Background zoom: 1 → 1.55, GPU-composited scale from the center
+      if (zoom) {
+        const scale = 1 + (ZOOM_MAX - 1) * progress;
+        zoom.style.transform = `scale(${scale.toFixed(4)})`;
+      }
 
-      // UI updates
+      // 2) Active stage (cards + overlay panel + progress indicator)
+      const stageIdx = Math.max(0, Math.min(3, PHASES.findIndex((b, i) => progress <= b && (i === 0 || progress > PHASES[i - 1]))));
+
       cards.forEach((card, idx) => card.classList.toggle('is-active', idx === stageIdx));
-      layers.forEach((layer, idx) => {
-        layer.classList.toggle('is-highlighted', idx === stageIdx);
-        // GPU-composited scale: X-Ray zoom on phase 2 (index 1)
-        const scale = stageIdx === 1 ? 1 + 0.18 * stageProgress : 1;
-        layer.style.transform = `translate3d(0, 0, 0) scale(${scale.toFixed(3)})`;
+      panels.forEach((panel, idx) => panel.classList.toggle('is-active', idx === stageIdx));
+
+      // Sidebar "active" shifts through the nav per stage for depth
+      const sidebarLinks = section.querySelectorAll('.erp-sidebar a');
+      sidebarLinks.forEach((link, idx) => {
+        link.classList.toggle('active', idx === stageIdx % sidebarLinks.length);
       });
-      const percent = Math.round(progress * 100);
+
+      // 3) Compact progress indicator (absolute inside the sticky viewport)
       if (counter) counter.textContent = `0${stageIdx + 1} / 04`;
-      if (barFill) barFill.style.width = `${percent}%`;
+      if (barFill) barFill.style.width = `${(progress * 100).toFixed(1)}%`;
     }
 
     const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    };
+
+    // Recompute on resize (sticky height changes with viewport height)
+    const onResize = () => {
       if (!ticking) {
         ticking = true;
         window.requestAnimationFrame(update);
@@ -1520,12 +1531,13 @@
     const observer = new IntersectionObserver((entries) => {
       const [entry] = entries;
       if (!entry) return;
-      const visible = entry.isIntersecting;
-      if (visible) {
+      if (entry.isIntersecting) {
         window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onResize, { passive: true });
         update();
       } else {
         window.removeEventListener('scroll', onScroll);
+        window.removeEventListener('resize', onResize);
       }
     }, { threshold: 0 });
 
