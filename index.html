@@ -68,12 +68,11 @@
     background: rgba(6, 9, 12, 0.10);
   }
 
-  /* Stage 1 (01 / 04): lift the tint so dashboard metrics stay crisp and vibrant
-     while the floating glass cards remain fully readable */
+  /* Stage 1 (01 / 04): keep the dashboard background clearly visible at all times.
+     The base .erp-tint stays faint so the ERP dashboard is never dimmed or hidden
+     at the initial resting state before scrolling. */
   .dive-stage.is-stage1 .erp-tint {
-    background:
-      radial-gradient(62% 58% at 78% 50%, rgba(6, 9, 12, 0.42) 0%, rgba(6, 9, 12, 0.18) 52%, transparent 76%),
-      linear-gradient(180deg, rgba(6, 9, 12, 0.04), rgba(6, 9, 12, 0.12));
+    background: rgba(6, 9, 12, 0.10);
   }
   .dive-stage.is-stage1 .erp-layer-panel[data-stage="0"] {
     background: rgba(6, 10, 13, 0.18);
