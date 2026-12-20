@@ -1500,10 +1500,6 @@
         zoom.style.transform = `scale(${scale.toFixed(4)})`;
       }
 
-      // Stage-1 brightening flag (01 / 04 range): lift the dark tint on the dashboard
-      const stageEl = section.querySelector('.dive-stage');
-      if (stageEl) stageEl.classList.toggle('is-stage1', progress < 0.5);
-
       // 2) Active stage (cards + overlay panel + progress indicator)
       const stageIdx = Math.max(0, Math.min(3, PHASES.findIndex((b, i) => progress <= b && (i === 0 || progress > PHASES[i - 1]))));
 

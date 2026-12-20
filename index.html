@@ -68,15 +68,6 @@
     background: rgba(6, 9, 12, 0.10);
   }
 
-  /* Stage 1 (01 / 04): keep the dashboard background clearly visible at all times.
-     The base .erp-tint stays faint so the ERP dashboard is never dimmed or hidden
-     at the initial resting state before scrolling. */
-  .dive-stage.is-stage1 .erp-tint {
-    background: rgba(6, 9, 12, 0.10);
-  }
-  .dive-stage.is-stage1 .erp-layer-panel[data-stage="0"] {
-    background: rgba(6, 10, 13, 0.18);
-  }
   /* Background dashboard legibility boost: KPI numbers, bars and table rows gain
      a touch of glow so the rich UI design reads clearly behind the floating cards */
   .dive-stage .erp-kpi-value,
@@ -826,15 +817,8 @@
     color: #1E3A2F;
   }
   [data-theme="light"] .erp-tint {
-    background: rgba(255, 255, 255, 0.55);
-    opacity: 1;
-  }
-  [data-theme="light"] .dive-stage.is-stage1 .erp-tint {
-    background: rgba(255, 255, 255, 0.45);
-    opacity: 1;
-  }
-  [data-theme="light"] .dive-stage.is-stage1 .erp-layer-panel[data-stage="0"] {
-    background: #FFFFFF;
+    background: transparent;
+    opacity: 0;
   }
 
   /* ERP shell surfaces */
@@ -937,13 +921,13 @@
     color: #2E4A3B;
     border-bottom-color: rgba(25, 130, 90, 0.20);
   }
-  [data-theme="light"] .code-body { color: #163329; }
-  [data-theme="light"] .code-body .k { color: #0C5C40; font-weight: 700; }
-  [data-theme="light"] .code-body .kw { color: #0C5C40; font-weight: 700; }
-  [data-theme="light"] .code-body .f { color: #1757C9; font-weight: 700; }
-  [data-theme="light"] .code-body .s { color: #166A4D; }
-  [data-theme="light"] .code-body .str { color: #166A4D; }
-  [data-theme="light"] .code-body .c { color: #4A6E5A; font-style: italic; }
+  [data-theme="light"] .code-body { color: #0D1B15; }
+  [data-theme="light"] .code-body .k { color: #0F7A4D; font-weight: 700; }
+  [data-theme="light"] .code-body .kw { color: #0F7A4D; font-weight: 700; }
+  [data-theme="light"] .code-body .f { color: #1D4ED8; font-weight: 700; }
+  [data-theme="light"] .code-body .s { color: #B45309; }
+  [data-theme="light"] .code-body .str { color: #B45309; }
+  [data-theme="light"] .code-body .c { color: #6B7A72; font-style: italic; }
   [data-theme="light"] .sql-block {
     background: #F3F8F5;
     border: 1px solid rgba(124, 199, 255, 0.18);
