@@ -908,7 +908,9 @@
   [data-theme="light"] .erp-alert .d { color: #3D5249; }
 
   /* Stage overlay panels + center showcase boxes */
-  [data-theme="light"] .erp-layer-panel { background: #FFFFFF; }
+  /* Light Mode: panel background translucent so the ERP dashboard stays
+     fully visible behind the centered card even at rest (progress = 0). */
+  [data-theme="light"] .erp-layer-panel { background: rgba(255, 255, 255, 0.55); }
   [data-theme="light"] .erp-layer-card {
     background: #FFFFFF;
     border: 1px solid rgba(25, 130, 90, 0.22);
