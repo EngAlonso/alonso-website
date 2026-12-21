@@ -838,10 +838,22 @@
     /* Push overlay cards below the compact top explanation card so nothing is
        clipped or covered on mobile (zero overlap with the heading card). */
     .erp-layer-panel {
-      padding-top: 38vh;
+      padding-top: 30vh;
       justify-content: flex-start;
       align-items: center;
     }
+    /* Stage 03 — security cards: compact so all 3 clear the progress bar */
+    .erp-layer-panel[data-stage="2"] .security-item { padding: 9px 11px; gap: 8px; }
+    .erp-layer-panel[data-stage="2"] .security-item .lock { width: 30px; height: 30px; font-size: 14px; }
+    .erp-layer-panel[data-stage="2"] .security-item .t { font-size: 11.5px; }
+    .erp-layer-panel[data-stage="2"] .security-item .d { font-size: 9.5px; line-height: 1.5; }
+    .erp-layer-panel[data-stage="2"] .security-item .ok { font-size: 9px; }
+    /* Stage 04 — sync cards: compact single column so all 3 fit above progress bar */
+    .erp-layer-panel[data-stage="3"] .sync-item { padding: 10px 12px; gap: 8px; }
+    .erp-layer-panel[data-stage="3"] .sync-item .icon { font-size: 18px; }
+    .erp-layer-panel[data-stage="3"] .sync-item .t { font-size: 11.5px; }
+    .erp-layer-panel[data-stage="3"] .sync-item .d { font-size: 9.5px; line-height: 1.5; }
+    .erp-layer-panel[data-stage="3"] .sync-banner { padding: 10px; font-size: 11px; gap: 6px; margin-top: 8px; }
     .code-body { font-size: 10.5px; padding: 12px 16px; direction: ltr; text-align: left; }
     .sql-block { font-size: 10.5px; padding: 12px 16px; direction: ltr; text-align: left; }
     .security-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
@@ -1417,12 +1429,12 @@
               <p data-i18n="dive.s2.desc">مفيش قوالب جاهزة؛ بنبني كل ميزة وقاعدة بيانات من الصفر عشان تناسب طبيعة شغلك أياً كان مجالك.</p>
             </article>
             <article class="dive-card" data-stage="2">
-              <div class="dive-card-badge">03 — السيكورتي</div>
+              <div class="dive-card-badge">03 — الحماية والأمان</div>
               <h3 data-i18n="dive.s3.title">حماية وتشفير بمعايير عالمية</h3>
               <p data-i18n="dive.s3.desc">تأمين كامل لبياناتك وبيانات عملائك، صلاحيات ذكية لكل مستخدم، ونسخ احتياطي تلقائي.</p>
             </article>
             <article class="dive-card" data-stage="3">
-              <div class="dive-card-badge">04 — السينك</div>
+              <div class="dive-card-badge">04 — التحكم والمزامنة</div>
               <h3 data-i18n="dive.s4.title">امتلاك كامل وتشغيل مرن</h3>
               <p data-i18n="dive.s4.desc">الموقع أو السيستم ملكك 100% بعد التسليم، شغال أونلاين أو أوفلاين، وقابل للتطوير كل ما مشروعك يكبر.</p>
             </article>
