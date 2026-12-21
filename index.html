@@ -744,35 +744,64 @@
   @media (max-width: 768px) {
     .dive-showcase { height: 180vh; }
 
-    /* Info panel floats above the bottom edge; progress stays visible beneath it */
+    /* Stack: title/eyebrow at top, cards in center, progress at bottom —
+       all inside the sticky viewport without clipping or overlap on 375px-430px screens. */
     .dive-info {
-      inset-block: auto;
-      inset-inline: 12px;
-      bottom: 64px;
+      inset-inline: 16px;
+      top: 16px;
+      bottom: auto;
+      height: 42%;
       width: auto;
       max-width: none;
-      padding: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
       gap: 10px;
+      z-index: 5;
+      overflow: hidden;
     }
-    .dive-eyebrow { font-size: 0.7rem; padding: 4px 10px; }
-    .dive-heading { font-size: 1.15rem; }
-    .dive-cards { min-height: 168px; }
-    .dive-card { padding: 16px; border-radius: 14px; }
-    .dive-card h3 { font-size: 1rem; }
-    .dive-card p { font-size: 0.85rem; line-height: 1.6; }
+    .dive-eyebrow {
+      font-size: 0.72rem;
+      padding: 5px 12px;
+      align-self: flex-start;
+    }
+    .dive-heading {
+      font-size: 1.2rem;
+      line-height: 1.4;
+      margin: 0;
+    }
+    .dive-cards {
+      flex: 1;
+      min-height: 0;
+    }
+    .dive-card {
+      padding: 16px;
+      border-radius: 14px;
+    }
+    .dive-card h3 { font-size: 1.05rem; }
+    .dive-card p { font-size: 0.88rem; line-height: 1.6; }
 
     .dive-progress {
-      bottom: 14px;
+      bottom: 18px;
+      left: 50%;
+      z-index: 6;
+      display: flex;
+      align-items: center;
       gap: 10px;
+      transform: translate3d(-50%, 0, 0);
       padding: 8px 14px;
-      background: rgba(9, 14, 18, 0.72);
-      border: 1px solid rgba(120, 200, 150, 0.24);
+      border-radius: 999px;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
     }
-    .dive-counter { font-size: 0.74rem; }
+    .dive-counter { font-size: 0.78rem; }
     .dive-bar { width: 110px; }
 
-    /* Collapse the ERP shell: hide the sidebar, shrink panels */
+    /* Keep the ERP dashboard clipped to the viewport so scaled content
+       never causes horizontal scroll on 375px-430px screens. */
+    .erp-bg { overflow-x: hidden; }
+    .erp-zoom { overflow-x: hidden; }
+
+    /* Collapse the ERP shell: hide sidebar, shrink panels */
     .erp-zoom {
       grid-template-columns: minmax(0, 1fr);
       grid-template-areas:
@@ -780,26 +809,42 @@
         "main";
     }
     .erp-sidebar { display: none; }
+    .erp-topbar { padding: 0 14px; }
+    .erp-search { max-width: 100%; }
     .erp-main { padding: 12px 14px 16px; gap: 10px; }
     .erp-kpis {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
     }
-    .erp-kpi { padding: 10px 12px; }
+    .erp-kpi { padding: 10px 12px; border-radius: 12px; }
     .kpi-value { font-size: 15px; }
     .kpi-label { font-size: 10px; }
     .kpi-change { font-size: 9px; padding: 3px 6px; }
     .kpi-spark { display: none; }
-    .erp-chart { height: 110px; }
-    .erp-grid-2 { grid-template-columns: minmax(0, 1fr); }
+    .erp-chart { height: 110px; gap: 8px; }
+    .erp-bar { min-height: 6px; border-radius: 6px 6px 3px 3px; }
+    .erp-bar-label { font-size: 9px; top: calc(100% + 6px); }
+    .erp-grid-2 { grid-template-columns: minmax(0, 1fr); gap: 10px; }
     .erp-alerts { display: none; }
     .erp-table-wrap th:nth-child(3),
     .erp-table-wrap td:nth-child(3) { display: none; }
-    .erp-layer-card { padding: 16px; }
-    .code-body { font-size: 10.5px; }
-    .sql-block { font-size: 10.5px; }
-    .security-grid { grid-template-columns: minmax(0, 1fr); }
-    .sync-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .erp-table-wrap { font-size: 11px; }
+    .erp-table-wrap th { font-size: 10px; padding: 5px 8px; }
+    .erp-table-wrap td { padding: 6px 8px; font-size: 11px; }
+    .erp-layer-card { padding: 16px; border-radius: 14px; }
+    .code-body { font-size: 10.5px; padding: 12px 16px; }
+    .sql-block { font-size: 10.5px; padding: 12px 16px; }
+    .security-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .security-item { padding: 12px 14px; gap: 10px; }
+    .security-item .lock { width: 34px; height: 34px; font-size: 16px; border-radius: 10px; }
+    .security-item .t { font-size: 12.5px; }
+    .security-item .d { font-size: 10.5px; }
+    .sync-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .sync-item { padding: 14px; }
+    .sync-item .icon { font-size: 20px; }
+    .sync-item .t { font-size: 12px; }
+    .sync-item .d { font-size: 10.5px; }
+    .sync-banner { padding: 12px; font-size: 12px; gap: 8px; margin-top: 12px; }
   }
 
   /* ============ Light Mode — #system showcase ============ */
