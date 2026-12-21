@@ -501,6 +501,8 @@
     color: #C9D6CE;
     white-space: pre;
     overflow-x: auto;
+    direction: ltr;
+    text-align: left;
   }
   .code-body .k { color: #7BE3A0; }
   .code-body .s { color: #FFC46B; }
@@ -747,39 +749,40 @@
     /* Stack: title/eyebrow at top, cards in center, progress at bottom —
        all inside the sticky viewport without clipping or overlap on 375px-430px screens. */
     .dive-info {
-      inset-inline: 16px;
-      top: 16px;
+      inset-inline: 14px;
+      top: 14px;
       bottom: auto;
-      height: 42%;
+      height: 33%;
       width: auto;
       max-width: none;
-      padding: 16px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       z-index: 5;
       overflow: hidden;
     }
     .dive-eyebrow {
-      font-size: 0.72rem;
-      padding: 5px 12px;
+      font-size: 0.68rem;
+      padding: 4px 10px;
       align-self: flex-start;
+      margin-bottom: 2px;
     }
     .dive-heading {
-      font-size: 1.2rem;
-      line-height: 1.4;
-      margin: 0;
+      font-size: 1rem;
+      line-height: 1.3;
+      margin: 0 0 6px 0;
     }
     .dive-cards {
       flex: 1;
       min-height: 0;
     }
     .dive-card {
-      padding: 16px;
+      padding: 12px;
       border-radius: 14px;
     }
-    .dive-card h3 { font-size: 1.05rem; }
-    .dive-card p { font-size: 0.88rem; line-height: 1.6; }
+    .dive-card h3 { font-size: 0.98rem; line-height: 1.35; margin-bottom: 6px; }
+    .dive-card p { font-size: 0.82rem; line-height: 1.55; }
 
     .dive-progress {
       bottom: 18px;
@@ -832,8 +835,8 @@
     .erp-table-wrap th { font-size: 10px; padding: 5px 8px; }
     .erp-table-wrap td { padding: 6px 8px; font-size: 11px; }
     .erp-layer-card { padding: 16px; border-radius: 14px; }
-    .code-body { font-size: 10.5px; padding: 12px 16px; }
-    .sql-block { font-size: 10.5px; padding: 12px 16px; }
+    .code-body { font-size: 10.5px; padding: 12px 16px; direction: ltr; text-align: left; }
+    .sql-block { font-size: 10.5px; padding: 12px 16px; direction: ltr; text-align: left; }
     .security-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
     .security-item { padding: 12px 14px; gap: 10px; }
     .security-item .lock { width: 34px; height: 34px; font-size: 16px; border-radius: 10px; }
