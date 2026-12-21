@@ -248,6 +248,36 @@
     }, duration);
   }
 
+  // ===== Confirmation Modal (replaces confirm()) =====
+  let confirmResolve = null;
+  function showConfirm(message) {
+    return new Promise((resolve) => {
+      confirmResolve = resolve;
+      const modal = document.getElementById("confirm-modal");
+      const msgEl = document.getElementById("confirm-message");
+      const okBtn = document.getElementById("confirm-ok");
+      const cancelBtn = document.getElementById("confirm-cancel");
+      if (!modal || !msgEl || !okBtn || !cancelBtn) {
+        resolve(false);
+        return;
+      }
+      msgEl.textContent = message;
+      modal.classList.add("open");
+
+      const cleanup = () => {
+        modal.classList.remove("open");
+        okBtn.removeEventListener("click", onOk);
+        cancelBtn.removeEventListener("click", onCancel);
+        modal.querySelector(".modal-backdrop").removeEventListener("click", onCancel);
+      };
+      const onOk = () => { cleanup(); resolve(true); };
+      const onCancel = () => { cleanup(); resolve(false); };
+      okBtn.addEventListener("click", onOk, { once: true });
+      cancelBtn.addEventListener("click", onCancel, { once: true });
+      modal.querySelector(".modal-backdrop").addEventListener("click", onCancel, { once: true });
+    });
+  }
+
   // ===== Helper Functions =====
   function escapeHtml(text) {
     if (text === null || text === undefined) return "";
@@ -381,6 +411,7 @@
       if (b.dataset.view === "projects") renderProjects();
       if (b.dataset.view === "backgrounds") renderSectionBackgrounds();
       if (b.dataset.view === "settings") renderStorageInfo();
+      if (b.dataset.view === "overview") renderOverview();
       // Initialize reveal animations for the new view
       setTimeout(initAdminRevealAnimations, 0);
     });
@@ -430,6 +461,16 @@
       "bodyBg": "Body background image URL (optional)", "bgHint": "Leave empty to use default.",
       "themeHint": "Colors are saved to the site theme on Save.",
       "title": "Admin Panel",
+      "nav.overview": "Overview",
+      "overview.title": "Overview",
+      "overview.subtitle": "Quick status and storage info",
+      "overview.activeProjects": "Active Projects",
+      "overview.contactSubmissions": "Contact Submissions",
+      "overview.activeSocialLinks": "Active Social Links",
+      "overview.storageUsage": "Storage Usage",
+      "overview.noProjects": "No projects yet",
+      "overview.noSubmissions": "No submissions yet",
+      "overview.noSocialLinks": "No social links yet",
 
       // Navigation
       "nav.generalBranding": "General & Branding",
@@ -694,6 +735,16 @@
       "bodyBg": "رابط صورة خلفية الجسم (اختياري)", "bgHint": "اتركه فارغاً لاستخدام الافتراضي.",
       "themeHint": "الألوان تُحفظ في ثيم الموقع عند الحفظ.",
       "title": "لوحة التحكم",
+      "nav.overview": "نظرة عامة",
+      "overview.title": "نظرة عامة",
+      "overview.subtitle": "حالة سريعة ومعلومات التخزين",
+      "overview.activeProjects": "المشاريع النشطة",
+      "overview.contactSubmissions": "طلبات التواصل",
+      "overview.activeSocialLinks": "روابط التواصل النشطة",
+      "overview.storageUsage": "استخدام التخزين",
+      "overview.noProjects": "لا توجد مشاريع",
+      "overview.noSubmissions": "لا توجد طلبات",
+      "overview.noSocialLinks": "لا توجد روابط تواصل",
 
       // Navigation
       "nav.generalBranding": "عام والعلامة التجارية",
@@ -1576,9 +1627,9 @@
       });
     });
     document.querySelectorAll("[data-action='delete-project']").forEach(btn => {
-      btn.addEventListener("click", (e) => {
+      btn.addEventListener("click", async (e) => {
         const idx = parseInt(e.target.dataset.index);
-        if (confirm(currentLang() === "ar" ? "هل أنت متأكد من حذف هذا المشروع؟" : "Are you sure you want to delete this project?")) {
+        if (await showConfirm(currentLang() === "ar" ? "هل أنت متأكد من حذف هذا المشروع؟" : "Are you sure you want to delete this project?")) {
           const list = getProjects();
           list.splice(idx, 1);
           setProjects(list);
@@ -1928,8 +1979,8 @@
   })();
 
   // Reset theme
-  document.getElementById("reset-theme").addEventListener("click", () => {
-    if (confirm(currentLang() === "ar" ? "إعادة الثيم للافتراضي؟" : "Reset theme to defaults?")) {
+  document.getElementById("reset-theme").addEventListener("click", async () => {
+    if (await showConfirm(currentLang() === "ar" ? "إعادة الثيم للافتراضي؟" : "Reset theme to defaults?")) {
       localStorage.removeItem(STORAGE_THEME);
       location.reload();
     }
@@ -1993,8 +2044,8 @@
   });
 
   // ===== Reset Functions =====
-  function resetSection(key, storageKey, message) {
-    if (confirm(currentLang() === "ar" ? `إعادة ${message} للافتراضي؟` : `Reset ${message} to defaults?`)) {
+  async function resetSection(key, storageKey, message) {
+    if (await showConfirm(currentLang() === "ar" ? `إعادة ${message} للافتراضي؟` : `Reset ${message} to defaults?`)) {
       localStorage.removeItem(storageKey);
       location.reload();
     }
@@ -2005,8 +2056,8 @@
   document.getElementById("reset-content").addEventListener("click", () => resetSection("content", STORAGE_CONTENT, currentLang() === "ar" ? "المحتوى" : "Content"));
   document.getElementById("reset-projects").addEventListener("click", () => resetSection("projects", STORAGE_PROJECTS, currentLang() === "ar" ? "المشاريع" : "Projects"));
   document.getElementById("reset-backgrounds").addEventListener("click", () => resetSection("backgrounds", STORAGE_BG, currentLang() === "ar" ? "الخلفيات" : "Backgrounds"));
-  document.getElementById("reset-all").addEventListener("click", () => {
-    if (confirm(currentLang() === "ar" ? "تحذير: سيؤدي هذا إلى إعادة تعيين كل شيء. هل أنت متأكد؟" : "Warning: This will reset EVERYTHING. Are you sure?")) {
+  document.getElementById("reset-all").addEventListener("click", async () => {
+    if (await showConfirm(currentLang() === "ar" ? "تحذير: سيؤدي هذا إلى إعادة تعيين كل شيء. هل أنت متأكد؟" : "Warning: This will reset EVERYTHING. Are you sure?")) {
       [STORAGE_BRANDING, STORAGE_THEME, STORAGE_CONTENT, STORAGE_BG, STORAGE_SECTION_BG, STORAGE_PROJECTS, STORAGE_SOCIAL, STORAGE_SUBMISSIONS, STORAGE_SOCIAL_URLS].forEach(k => localStorage.removeItem(k));
       location.reload();
     }
@@ -2056,12 +2107,12 @@
 
   function attachSubmissionActions() {
     document.querySelectorAll("[data-action='delete-submission']").forEach(btn => {
-      btn.addEventListener("click", (e) => {
+      btn.addEventListener("click", async (e) => {
         const idx = parseInt(e.target.dataset.index);
         const list = getSubmissions();
         // Reverse index since we display reversed
         const actualIdx = list.length - 1 - idx;
-        if (confirm(currentLang() === "ar" ? "هل أنت متأكد من حذف هذا الطلب؟" : "Are you sure you want to delete this submission?")) {
+        if (await showConfirm(currentLang() === "ar" ? "هل أنت متأكد من حذف هذا الطلب؟" : "Are you sure you want to delete this submission?")) {
           list.splice(actualIdx, 1);
           setSubmissions(list);
           debouncedSave();
@@ -2131,7 +2182,7 @@
 
   // ===== Storage Info =====
   function renderStorageInfo() {
-    const container = document.getElementById("storage-info");
+    const container = document.getElementById("settings-storage-info");
     const keys = [
       { key: STORAGE_BRANDING, label: currentLang() === "ar" ? "العلامة التجارية" : "Branding" },
       { key: STORAGE_THEME, label: currentLang() === "ar" ? "الثيم" : "Theme" },
@@ -2165,6 +2216,62 @@
     const sizes = ["Bytes", "KB", "MB", "GB"];
     const i = Math.floor(Math.log(bytes) / Math.log(k));
     return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + " " + sizes[i];
+  }
+
+  // ===== Overview View =====
+  function renderOverview() {
+    const t = adminTranslations[currentLang()];
+    const kpiGrid = document.getElementById("kpi-grid");
+    const storageInfo = document.getElementById("overview-storage-info");
+    if (!kpiGrid || !storageInfo) return;
+
+    const projects = getProjects();
+    const submissions = getSubmissions();
+    const social = getSocial();
+    const activeSocial = social.filter(s => s.visible !== false).length;
+
+    const kpis = [
+      { value: projects.length, label: t["overview.activeProjects"] },
+      { value: submissions.length, label: t["overview.contactSubmissions"] },
+      { value: activeSocial, label: t["overview.activeSocialLinks"] },
+      { value: "--", label: t["overview.storageUsage"] }
+    ];
+
+    kpiGrid.innerHTML = kpis.map((k, i) => `
+      <div class="kpi-card${i === 3 ? " kpi-card-storage" : ""}">
+        <div class="kpi-label">${escapeHtml(k.label)}</div>
+        <div class="kpi-value">${escapeHtml(k.value)}</div>
+        ${i === 3 ? `
+          <div class="storage-bar"><div class="storage-fill" id="overview-storage-fill" style="width:45%"></div></div>
+        ` : ""}
+      </div>
+    `).join("");
+
+    storageInfo.innerHTML = "";
+    const keys = [
+      { key: STORAGE_BRANDING, label: currentLang() === "ar" ? "العلامة التجارية" : "Branding" },
+      { key: STORAGE_THEME, label: currentLang() === "ar" ? "الثيم" : "Theme" },
+      { key: STORAGE_CONTENT, label: currentLang() === "ar" ? "المحتوى" : "Content" },
+      { key: STORAGE_BG, label: currentLang() === "ar" ? "الخلفيات" : "Backgrounds" },
+      { key: STORAGE_SECTION_BG, label: currentLang() === "ar" ? "خلفيات الأقسام" : "Section Backgrounds" },
+      { key: STORAGE_PROJECTS, label: currentLang() === "ar" ? "المشاريع" : "Projects" },
+      { key: STORAGE_SOCIAL, label: currentLang() === "ar" ? "روابط التواصل" : "Social Links" },
+      { key: STORAGE_SUBMISSIONS, label: currentLang() === "ar" ? "الطلبات" : "Submissions" }
+    ];
+    let totalSize = 0;
+    keys.forEach(({ key, label }) => {
+      const val = localStorage.getItem(key) || "";
+      const size = new Blob([val]).size;
+      totalSize += size;
+      const item = document.createElement("div");
+      item.className = "storage-item";
+      item.innerHTML = `<span>${escapeHtml(label)}</span><strong>${formatBytes(size)}</strong>`;
+      storageInfo.appendChild(item);
+    });
+    const total = document.createElement("div");
+    total.className = "storage-item storage-total";
+    total.innerHTML = `<span>${currentLang() === "ar" ? "إجمالي" : "Total"}</span><strong>${formatBytes(totalSize)}</strong>`;
+    storageInfo.appendChild(total);
   }
 
   // ===== Light mode color inputs =====
@@ -2203,6 +2310,7 @@
     renderSocialLinks();
     renderSectionBackgrounds();
     renderProjects();
+    renderOverview();
     updateStats();
     renderContent();
   })();
