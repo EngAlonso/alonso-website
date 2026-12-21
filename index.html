@@ -834,14 +834,24 @@
     .erp-table-wrap { font-size: 11px; }
     .erp-table-wrap th { font-size: 10px; padding: 5px 8px; }
     .erp-table-wrap td { padding: 6px 8px; font-size: 11px; }
-    .erp-layer-card { padding: 16px; border-radius: 14px; }
+    .erp-layer-card { width: min(600px, 94%); padding: 16px; border-radius: 14px; }
     /* Push overlay cards below the compact top explanation card so nothing is
        clipped or covered on mobile (zero overlap with the heading card). */
     .erp-layer-panel {
       padding-top: 30vh;
+      padding-inline-end: 12px;
+      padding-inline-start: 12px;
       justify-content: flex-start;
       align-items: center;
     }
+    .erp-layer-panel .erp-layer-head {
+      overflow-wrap: anywhere;
+      letter-spacing: 0.06em;
+      font-size: 10px;
+      text-align: start;
+    }
+    /* Keep long code/comment lines wrapping instead of clipping at the card edge */
+    .code-body { white-space: pre-wrap; overflow-wrap: break-word; overflow-x: hidden; }
     /* Base ERP item styles — these are overridden by stage-specific rules below */
     .security-item { padding: 12px 14px; gap: 10px; }
     .security-item .lock { width: 34px; height: 34px; font-size: 16px; border-radius: 10px; }
