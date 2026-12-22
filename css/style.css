@@ -2344,8 +2344,8 @@ body {
 
 /* ============ Reveal Animations ============ */
 .reveal {
-  opacity: 0.25;
-  transform: translateY(8px);
+  opacity: 1;
+  transform: translateY(0);
   transition: opacity 220ms ease-out, transform 220ms ease-out;
 }
 
@@ -2355,8 +2355,8 @@ body {
 }
 
 .stagger-children .stagger-item {
-  opacity: 0.25;
-  transform: translateY(8px);
+  opacity: 1;
+  transform: translateY(0);
   transition: opacity 220ms ease-out, transform 220ms ease-out;
 }
 
