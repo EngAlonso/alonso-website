@@ -2,23 +2,24 @@
 
 ## Product intent & audience
 
-- Static multi-page website: main page (`index.html`) and admin panel (`admin.html`), with plain CSS and JS files.
+- Static multi-page Arabic marketing website (Egyptian audience): main landing page (`index.html`) plus admin panel (`admin.html`), plain CSS/JS with Vite as dev server/build tool.
+- Landing page sections include hero, why choose us, services, portfolio/works, how we start (steps), contact — apparently a services/company site (chair-related imagery mentioned).
 - User communicates in Arabic (Egyptian dialect); responses should be in Arabic.
 
 ## Brand personality & voice
 
-- Not yet inferred beyond user-facing tone: friendly, direct Arabic support style.
+- Friendly, direct Egyptian Arabic support style.
 
 ## Visual design & UX direction
 
-- No specific design system yet; plain HTML/CSS/JS structure with a dedicated admin page.
+- Scroll-reveal animations are a desired pattern: sections below the hero fade/slide up when entering viewport, with staggered per-item reveal inside sections.
+- Trigger reveal slightly before element reaches viewport center; fast-scroll guard ensures visible sections never stay hidden.
 
 ## Decisions, constraints & rationale
 
-- Project is static HTML files with no backend server; preview was unavailable because no run command existed.
-- Added Vite as a lightweight dev server/build tool to make the project previewable; build verified successful.
-- Configured Vite to include `admin.html` as an additional entry so the admin panel is bundled on deploy.
+- Static HTML project, no backend; Vite added for preview/build, with `admin.html` as an additional build entry.
 
 ## Open questions & assumptions
 
-- Assume no authentication or data storage yet; admin panel's functionality and access control are unclear and worth confirming.
+- Admin panel functionality and access control still unclear; assume no backend auth/data storage yet.
+- Animation speed/timing not yet confirmed by user; may need tuning.

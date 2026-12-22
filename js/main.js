@@ -757,8 +757,8 @@
         });
       },
       {
-        threshold: 0.01,
-        rootMargin: '0px 0px 150px 0px',
+        threshold: 0.05,
+        rootMargin: '0px 0px -40px 0px',
       }
     );
 
@@ -774,8 +774,8 @@
         });
       },
       {
-        threshold: 0.01,
-        rootMargin: '0px 0px 150px 0px',
+        threshold: 0.05,
+        rootMargin: '0px 0px -40px 0px',
       }
     );
 
@@ -793,14 +793,16 @@
       }
     });
 
-    // Add initial hidden state via CSS classes (handled by CSS .reveal { opacity: 0.25; transform: translateY(8px); })
+    // Add initial hidden state via CSS classes (handled by CSS .reveal { opacity: 0; transform: translateY(28px); })
     // The .revealed class triggers the transition to opacity: 1, transform: none
 
-    // Safety fallback: never leave a section ghosted — reveal everything
-    // after 1.5s regardless of observer state (fast checked-out scrolling).
+    // Safety fallback: reveal any section still hidden once it's well within
+    // view, so fast scrolling never leaves content ghosted.
     setTimeout(() => {
-      revealElements.forEach((el) => el.classList.add('revealed'));
-      $$('.stagger-children').forEach((el) => el.classList.add('revealed'));
+      revealElements.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight) el.classList.add('revealed');
+      });
     }, 1500);
   }
 
