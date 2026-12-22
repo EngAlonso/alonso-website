@@ -46,7 +46,7 @@
   --admin-success: #2ECC8A;
   --admin-success-bg: rgba(46, 204, 138, 0.12);
   --admin-success-border: rgba(46, 204, 138, 0.3);
-  --admin-glass: rgba(14, 28, 22, 0.6);
+  --admin-glass: rgba(14, 28, 22, 0.35);
   --admin-glass-border: rgba(46, 204, 138, 0.15);
 }
 
@@ -64,7 +64,7 @@
   --admin-danger: #d64545;
   --admin-danger-bg: rgba(214, 69, 69, 0.1);
   --admin-danger-border: rgba(214, 69, 69, 0.25);
-  --admin-glass: rgba(255, 255, 255, 0.6);
+  --admin-glass: rgba(255, 255, 255, 0.35);
   --admin-glass-border: rgba(46, 204, 138, 0.1);
 }
 
