@@ -281,14 +281,21 @@
     // Content overrides (text)
     const content = getContentOverrides();
     Object.keys(content).forEach((key) => {
+      // Support bilingual overrides: prefer key_<lang>, fall back to key
+      const lang = (state && state.lang) || 'ar';
+      const val = content[key + '_' + lang] || content[key];
+      if (val === undefined) return;
       $$(`[data-i18n="${key}"]`).forEach((el) => {
-        if (el.hasAttribute('data-i18n-html')) el.innerHTML = content[key];
-        else el.textContent = content[key];
+        if (el.hasAttribute('data-i18n-html')) el.innerHTML = val;
+        else el.textContent = val;
       });
       // Also update placeholders
-      $$(`[data-i18n-placeholder="${key}"]`).forEach((el) => {
-        el.placeholder = content[key];
-      });
+      const pval = content[key + '_' + lang] || content[key];
+      if (pval !== undefined) {
+        $$(`[data-i18n-placeholder="${key}"]`).forEach((el) => {
+          el.placeholder = pval;
+        });
+      }
     });
 
     // Theme CSS variable overrides
@@ -620,7 +627,7 @@
               <span class="browser-dot"></span>
               <span class="browser-dot"></span>
               <span class="browser-dot"></span>
-              <span class="browser-url" aria-hidden="true">${new URL(p.url).hostname}</span>
+              <span class="browser-url" aria-hidden="true">${(() => { try { return new URL(p.url).hostname; } catch { return p.url || ''; } })()}</span>
             </div>
             <a href="${p.url}" target="_blank" rel="noopener" class="project-preview-link">
               <img class="project-preview-img" src="${coverUrl}" alt="${title}" loading="lazy" decoding="async" />

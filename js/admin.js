@@ -1657,8 +1657,8 @@
         <div class="item-main">
           ${project.cover ? `<img src="${escapeAttr(project.cover)}" alt="" class="project-thumb" />` : ""}
           <div class="project-info">
-            <strong>${escapeHtml(project.title_en || project.title_ar || "")}</strong>
-            <span class="project-category">${escapeHtml(project.category || "")}</span>
+            <strong>${escapeHtml(project.titleEN || project.titleAR || "")}</strong>
+            <span class="project-category">${escapeHtml(project.categoryAR || project.categoryEN || "")}</span>
             <span class="project-tags">${(project.tags || []).map(t => escapeHtml(t)).join(", ")}</span>
           </div>
           <div class="project-meta">
@@ -1706,16 +1706,16 @@
 
     document.getElementById("project-id").value = "";
     document.getElementById("project-order").value = "";
-    document.getElementById("project-title-en").value = project.title_en || "";
-    document.getElementById("project-title-ar").value = project.title_ar || "";
-    document.getElementById("project-category").value = project.category || "design";
+    document.getElementById("project-title-en").value = project.titleEN || "";
+    document.getElementById("project-title-ar").value = project.titleAR || "";
+    document.getElementById("project-category").value = project.categoryAR || project.categoryEN || "design";
     document.getElementById("project-tags").value = (project.tags || []).join(", ");
-    document.getElementById("project-desc-en").value = project.desc_en || "";
-    document.getElementById("project-desc-ar").value = project.desc_ar || "";
+    document.getElementById("project-desc-en").value = project.descEN || "";
+    document.getElementById("project-desc-ar").value = project.descAR || "";
     document.getElementById("project-cover").value = project.cover || "";
     document.getElementById("project-gallery").value = (project.gallery || []).join("\n");
-    document.getElementById("project-demo-url").value = project.demo_url || "";
-    document.getElementById("project-repo-url").value = project.repo_url || "";
+    document.getElementById("project-demo-url").value = project.url || "";
+    document.getElementById("project-repo-url").value = project.url || "";
     document.getElementById("project-featured").checked = project.featured || false;
     document.getElementById("project-visible").checked = project.visible !== false;
 
@@ -1747,17 +1747,15 @@
 
     const project = {
       id: editIndex >= 0 ? list[editIndex].id : Date.now().toString(),
-      title_en: document.getElementById("project-title-en").value,
-      title_ar: document.getElementById("project-title-ar").value,
-      category: document.getElementById("project-category").value,
+      titleAR: document.getElementById("project-title-ar").value,
+      titleEN: document.getElementById("project-title-en").value,
+      categoryAR: document.getElementById("project-category").value,
+      categoryEN: document.getElementById("project-category").value,
       tags,
-      desc_en: document.getElementById("project-desc-en").value,
-      desc_ar: document.getElementById("project-desc-ar").value,
+      descAR: document.getElementById("project-desc-ar").value,
+      descEN: document.getElementById("project-desc-en").value,
       cover: document.getElementById("project-cover").value,
-      preview: document.getElementById("project-cover").value,
-      gallery,
-      demo_url: document.getElementById("project-demo-url").value,
-      repo_url: document.getElementById("project-repo-url").value,
+      url: document.getElementById("project-demo-url").value || document.getElementById("project-repo-url").value,
       featured: document.getElementById("project-featured").checked,
       visible: document.getElementById("project-visible").checked,
       order: editIndex >= 0 ? list[editIndex].order : list.length
