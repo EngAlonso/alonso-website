@@ -1003,7 +1003,7 @@ body {
 /* Hero entrance animations - refined */
 .hero-content,
 .hero-visual {
-  animation: hero-fade-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  opacity: 1;
 }
 
 .hero-visual {
