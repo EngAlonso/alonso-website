@@ -2707,3 +2707,4 @@ style.textContent = `
   .spinner { animation: spin 1s linear infinite; }
 `;
 document.head.appendChild(style);
+})();
