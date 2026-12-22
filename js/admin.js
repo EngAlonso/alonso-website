@@ -33,6 +33,28 @@
       "about.tag": "Web Design & Development",
       "about.visualTitle": "Design. Develop. Inspire.",
       "about.visualText": "I turn ideas into digital products, paying attention to every detail from user experience to the very last line of code.",
+
+      // System Showcase
+      "system.title": "System Showcase Title",
+      "system.subtitle": "System Showcase Subtitle",
+      "system.feature1": "System Feature 1",
+      "system.feature2": "System Feature 2",
+      "system.feature3": "System Feature 3",
+
+      // Why ALONSO
+      "why.title": "Why ALONSO Title",
+      "why.subtitle": "Why ALONSO Subtitle",
+      "why.item1": "Why ALONSO Item 1",
+      "why.item2": "Why ALONSO Item 2",
+      "why.item3": "Why ALONSO Item 3",
+
+      // How It Works
+      "how.title": "How It Works Title",
+      "how.subtitle": "How It Works Subtitle",
+      "how.step1": "Step 1",
+      "how.step2": "Step 2",
+      "how.step3": "Step 3",
+
       "services.title": "Services",
       "services.subtitle": "What I offer in web design and development",
       "services.ui.title": "UI Design",
@@ -513,6 +535,10 @@
       "branding.social.youtubeUrl": "YouTube",
       "branding.social.behanceUrl": "Behance",
       "branding.social.telegramUrl": "Telegram",
+      "branding.contactInfo": "Contact Details",
+      "branding.contactInfoHint": "Phone, email, location, and working hours shown in the footer.",
+      "branding.social.location": "Location",
+      "branding.social.hours": "Working Hours",
       "branding.labelEN": "Label (EN)",
       "branding.labelAR": "Label (AR)",
       "branding.url": "URL",
@@ -747,13 +773,13 @@
       "overview.noSocialLinks": "لا توجد روابط تواصل",
 
       // Navigation
-      "nav.generalBranding": "عام والعلامة التجارية",
-      "nav.themeColors": "الثيم والألوان",
+      "nav.generalBranding": "الهوية والتواصل",
+      "nav.themeColors": "الألوان والخلفيات",
       "nav.backgrounds": "الخلفيات",
-      "nav.contentEditor": "محرر المحتوى",
-      "nav.projectsManager": "مدير المشاريع",
-      "nav.submissions": "الطلبات",
-      "nav.backupImport": "نسخ احتياطي واستيراد",
+      "nav.contentEditor": "المحتوى والأقسام",
+      "nav.projectsManager": "إدارة المشاريع",
+      "nav.submissions": "الرسائل الواردة",
+      "nav.backupImport": "النسخ الاحتياطي",
       "nav.viewSite": "← عرض الموقع",
 
       // Branding
@@ -776,7 +802,7 @@
       "branding.social.instagram": "انستغرام",
       "branding.social.custom": "مخصص",
       "branding.socialUrlsTitle": "روابط وسائل التواصل وجهات الاتصال",
-      "branding.socialUrlsHint": "أدخل روابط ملفاتك الشخصية. اترك الحقل فارغاً لإخفاء该项 من التذييل.",
+      "branding.socialUrlsHint": "أدخل روابط ملفاتك الشخصية. اترك الحقل فارغاً لإخفاء هذه الصفحة من التذييل.",
       "branding.social.instagramUrl": "انستغرام",
       "branding.social.whatsappUrl": "واتساب",
       "branding.social.linkedinUrl": "لينكد إن",
@@ -787,6 +813,10 @@
       "branding.social.youtubeUrl": "يوتيوب",
       "branding.social.behanceUrl": "بيهانس",
       "branding.social.telegramUrl": "تيليغرام",
+      "branding.contactInfo": "بيانات التواصل",
+      "branding.contactInfoHint": "الهاتف، البريد الإلكتروني، الموقع، وساعات العمل المعروضة في التذييل.",
+      "branding.social.location": "الموقع",
+      "branding.social.hours": "ساعات العمل",
       "branding.labelEN": "العنوان (EN)",
       "branding.labelAR": "العنوان (AR)",
       "branding.url": "الرابط",
@@ -853,6 +883,20 @@
       "hero.yearsExp": "إحصائية البطل: سنوات الخبرة",
       "hero.happyClients": "إحصائية البطل: العملاء السعداء",
 
+      // Content Section Keys - System Showcase
+      "system.title": "عنوان نموذج النظام",
+      "system.subtitle": "نص نموذج النظام الفرعي",
+      "system.feature1": "ميزة النظام 1",
+      "system.feature2": "ميزة النظام 2",
+      "system.feature3": "ميزة النظام 3",
+
+      // Content Section Keys - Why ALONSO
+      "why.title": "عنوان section ليه تختارنا",
+      "why.subtitle": "نص ليه تختارنا الفرعي",
+      "why.item1": "عنصر ليه تختارنا 1",
+      "why.item2": "عنصر ليه تختارنا 2",
+      "why.item3": "عنصر ليه تختارنا 3",
+
       // Content Section Keys - About
       "about.title": "عنوان نبذة عني",
       "about.p1": "فقرة نبذة 1",
@@ -912,6 +956,13 @@
       "projects.p6.tag": "مشروع 6: الوسم",
       "projects.p6.cat": "مشروع 6: التصنيف",
       "projects.p6.link": "مشروع 6: الرابط",
+
+      // Content Section Keys - How It Works
+      "how.title": "عنوان كيف نبدأ",
+      "how.subtitle": "نص كيف نبدأ الفرعي",
+      "how.step1": "خطوة كيف نبدأ 1",
+      "how.step2": "خطوة كيف نبدأ 2",
+      "how.step3": "خطوة كيف نبدأ 3",
 
       // Content Section Keys - Contact
       "contact.title": "عنوان التواصل",
@@ -1113,21 +1164,26 @@
   // Define all editable content keys with their section groupings
   const CONTENT_SECTIONS = {
     hero: {
-      label: { en: "Hero Section", ar: "قسم البطل" },
+      label: { en: "Hero Section", ar: "القسم الرئيسي" },
       keys: [
         "hero.badge", "hero.title", "hero.subtitle", "hero.myWork", "hero.contactMe",
         "hero.projects", "hero.yearsExp", "hero.happyClients"
       ]
     },
-    about: {
-      label: { en: "About Section", ar: "قسم نبذة عني" },
+    system: {
+      label: { en: "System Showcase", ar: "نموذج النظام" },
       keys: [
-        "about.title", "about.p1", "about.p2", "about.projects", "about.yearsExp",
-        "about.tag", "about.visualTitle", "about.visualText"
+        "system.title", "system.subtitle", "system.feature1", "system.feature2", "system.feature3"
+      ]
+    },
+    why: {
+      label: { en: "Why ALONSO", ar: "ليه تختارنا" },
+      keys: [
+        "why.title", "why.subtitle", "why.item1", "why.item2", "why.item3"
       ]
     },
     services: {
-      label: { en: "Services Section", ar: "قسم الخدمات" },
+      label: { en: "Services Section", ar: "خدماتنا" },
       keys: [
         "services.title", "services.subtitle",
         "services.ui.title", "services.ui.text",
@@ -1137,7 +1193,7 @@
       ]
     },
     projects: {
-      label: { en: "Projects Section", ar: "قسم المشاريع" },
+      label: { en: "Projects Section", ar: "أعمالنا" },
       keys: [
         "projects.title", "projects.subtitle",
         "projects.filter.all", "projects.filter.design", "projects.filter.development", "projects.filter.branding",
@@ -1149,8 +1205,14 @@
         "projects.p6.title", "projects.p6.text", "projects.p6.tag", "projects.p6.cat", "projects.p6.link"
       ]
     },
+    how: {
+      label: { en: "How It Works", ar: "كيف نبدأ" },
+      keys: [
+        "how.title", "how.subtitle", "how.step1", "how.step2", "how.step3"
+      ]
+    },
     contact: {
-      label: { en: "Contact Section", ar: "قسم التواصل" },
+      label: { en: "Contact Section", ar: "تواصل معنا" },
       keys: [
         "contact.title", "contact.subtitle",
         "contact.email", "contact.location", "contact.locationVal", "contact.phone",
@@ -1163,16 +1225,10 @@
       ]
     },
     footer: {
-      label: { en: "Footer Section", ar: "قسم التذييل" },
+      label: { en: "Footer Section", ar: "التذييل" },
       keys: [
         "footer.brandText", "footer.quickLinks", "footer.contact",
         "footer.copyright", "footer.designed", "footer.madeWith"
-      ]
-    },
-    nav: {
-      label: { en: "Navigation", ar: "التنقل" },
-      keys: [
-        "nav.home", "nav.about", "nav.services", "nav.projects", "nav.contact", "nav.contactMe"
       ]
     }
   };
@@ -1447,11 +1503,13 @@
   function setSectionBg(o) { localStorage.setItem(STORAGE_SECTION_BG, JSON.stringify(o)); }
 
   const SECTIONS = [
-    { id: "hero", name: { en: "Hero", ar: "البطل" } },
-    { id: "about", name: { en: "About", ar: "نبذة عني" } },
-    { id: "services", name: { en: "Services", ar: "الخدمات" } },
-    { id: "projects", name: { en: "Projects", ar: "المشاريع" } },
-    { id: "contact", name: { en: "Contact", ar: "التواصل" } },
+    { id: "hero", name: { en: "Hero", ar: "الرئيسية" } },
+    { id: "system", name: { en: "System Showcase", ar: "نموذج النظام" } },
+    { id: "why", name: { en: "Why ALONSO", ar: "ليه تختارنا" } },
+    { id: "services", name: { en: "Services", ar: "خدماتنا" } },
+    { id: "projects", name: { en: "Projects", ar: "أعمالنا" } },
+    { id: "how", name: { en: "How It Works", ar: "كيف نبدأ" } },
+    { id: "contact", name: { en: "Contact", ar: "تواصل معنا" } },
     { id: "footer", name: { en: "Footer", ar: "التذييل" } }
   ];
 
@@ -1663,13 +1721,13 @@
 
     updateProjectPreviews(project.cover || "", project.gallery || []);
 
-    document.getElementById("project-modal").classList.add("open");
+    document.getElementById("project-modal").classList.add("active");
     document.getElementById("modal-title").textContent = isEdit ? t["projects.addNew"].replace("Add", "Edit").replace("إضافة", "تعديل") : t["projects.addNew"];
     document.querySelector("#project-form button[type='submit']").dataset.editIndex = editIndex;
   }
 
   function closeProjectModal() {
-    document.getElementById("project-modal").classList.remove("open");
+    document.getElementById("project-modal").classList.remove("active");
     document.getElementById("project-form").reset();
     document.getElementById("project-cover-preview").innerHTML = "";
     document.getElementById("project-gallery-previews").innerHTML = "";
@@ -2063,8 +2121,18 @@
     }
   });
 
-  // ===== Submissions =====
-  function getSubmissions() { try { return JSON.parse(localStorage.getItem(STORAGE_SUBMISSIONS) || "[]"); } catch { return []; } }
+  const clearSubBtn = document.getElementById("clear-submissions");
+  if (clearSubBtn) {
+    clearSubBtn.addEventListener("click", async () => {
+      const list = getSubmissions();
+      if (list.length === 0) return;
+      if (await showConfirm(currentLang() === "ar" ? "هل أنت متأكد من حذف جميع الطلبات؟" : "Are you sure you want to clear all submissions?")) {
+        setSubmissions([]);
+        debouncedSave();
+        renderSubmissions();
+      }
+    });
+  }
   function setSubmissions(o) { localStorage.setItem(STORAGE_SUBMISSIONS, JSON.stringify(o)); }
 
   function renderSubmissions() {
@@ -2227,14 +2295,31 @@
 
     const projects = getProjects();
     const submissions = getSubmissions();
-    const social = getSocial();
-    const activeSocial = social.filter(s => s.visible !== false).length;
+    const socialUrls = getSocialUrls();
+    const activeSocial = Object.values(socialUrls).filter(v => v && v.trim() !== "").length;
+
+    const allKeys = [
+      STORAGE_BRANDING,
+      STORAGE_THEME,
+      STORAGE_CONTENT,
+      STORAGE_BG,
+      STORAGE_SECTION_BG,
+      STORAGE_PROJECTS,
+      STORAGE_SOCIAL,
+      STORAGE_SOCIAL_URLS,
+      STORAGE_SUBMISSIONS
+    ];
+    let totalBytes = 0;
+    allKeys.forEach((k) => {
+      const val = localStorage.getItem(k) || "";
+      totalBytes += new Blob([val]).size;
+    });
 
     const kpis = [
       { value: projects.length, label: t["overview.activeProjects"] },
       { value: submissions.length, label: t["overview.contactSubmissions"] },
       { value: activeSocial, label: t["overview.activeSocialLinks"] },
-      { value: "--", label: t["overview.storageUsage"] }
+      { value: formatBytes(totalBytes) + " / 5 MB", label: t["overview.storageUsage"] }
     ];
 
     kpiGrid.innerHTML = kpis.map((k, i) => `

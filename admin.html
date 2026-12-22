@@ -20,7 +20,7 @@
         <div class="topbar-brand" dir="ltr">
           <a href="#" class="brand" dir="ltr" aria-label="ALONSO Home">
             <img src="logo/image_c0bf5656.jpg" alt="ALONSO Logo" class="nav-logo" />
-            <span class="brand-text" style="display:inline-flex;gap:0"><span class="brand-1">ALO</span><span class="brand-2">NSO</span></span>
+            <span class="brand-text" style="display:inline-flex;gap:0"><span class="brand-1">ALON</span><span class="brand-2">SO</span></span>
           </a>
         </div>
         <span class="topbar-divider" aria-hidden="true"></span>
@@ -151,6 +151,33 @@
 
           <div class="admin-card">
             <header class="card-header">
+              <h2 class="card-title" data-i18n="branding.contactInfo">Contact Details</h2>
+              <p class="card-subtitle" data-i18n="branding.contactInfoHint">Phone, email, location, and working hours shown in the footer.</p>
+            </header>
+            <div class="card-body">
+              <div class="form-grid form-grid-contact">
+                <div class="form-field">
+                  <label for="contact-phone" data-i18n="branding.social.phone">Phone</label>
+                  <input type="tel" id="contact-phone" placeholder="+966 50 000 0000" />
+                </div>
+                <div class="form-field">
+                  <label for="contact-email" data-i18n="branding.social.email">Email</label>
+                  <input type="email" id="contact-email" placeholder="hello@alonso.example" />
+                </div>
+                <div class="form-field">
+                  <label for="contact-location" data-i18n="branding.social.location">Location</label>
+                  <input type="text" id="contact-location" placeholder="Riyadh, Saudi Arabia" />
+                </div>
+                <div class="form-field">
+                  <label for="contact-hours" data-i18n="branding.social.hours">Working Hours</label>
+                  <input type="text" id="contact-hours" placeholder="Sat–Thu 9:00–18:00" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <header class="card-header">
               <h2 class="card-title" data-i18n="branding.socialLinks">Social Media &amp; Contact Links</h2>
               <p class="card-subtitle" data-i18n="branding.socialHint">Add, edit, reorder, or toggle visibility of your social/contact links.</p>
             </header>
@@ -204,58 +231,6 @@
             </div>
           </div>
         </section>
-
-        <!-- SOCIAL MEDIA URLS VIEW -->
-        <div class="admin-card">
-          <header class="card-header">
-            <h2 class="card-title" data-i18n="branding.socialUrlsTitle">Social Media &amp; Contact URLs</h2>
-            <p class="card-subtitle" data-i18n="branding.socialUrlsHint">Enter your profile links. Leave a field empty to hide that icon in the footer.</p>
-          </header>
-          <div class="card-body">
-            <div class="form-grid form-grid-social-urls">
-              <div class="form-field">
-                <label for="social-instagram" data-i18n="branding.social.instagramUrl">Instagram</label>
-                <input type="url" id="social-instagram" placeholder="https://instagram.com/yourhandle" />
-              </div>
-              <div class="form-field">
-                <label for="social-whatsapp" data-i18n="branding.social.whatsappUrl">WhatsApp</label>
-                <input type="text" id="social-whatsapp" placeholder="https://wa.me/201000000000 or 201000000000" />
-              </div>
-              <div class="form-field">
-                <label for="social-linkedin" data-i18n="branding.social.linkedinUrl">LinkedIn</label>
-                <input type="url" id="social-linkedin" placeholder="https://linkedin.com/in/yourhandle" />
-              </div>
-              <div class="form-field">
-                <label for="social-github" data-i18n="branding.social.githubUrl">GitHub</label>
-                <input type="url" id="social-github" placeholder="https://github.com/yourhandle" />
-              </div>
-              <div class="form-field">
-                <label for="social-facebook" data-i18n="branding.social.facebookUrl">Facebook</label>
-                <input type="url" id="social-facebook" placeholder="https://facebook.com/yourhandle" />
-              </div>
-              <div class="form-field">
-                <label for="social-twitter" data-i18n="branding.social.twitterUrl">X (Twitter)</label>
-                <input type="url" id="social-twitter" placeholder="https://x.com/yourhandle" />
-              </div>
-              <div class="form-field">
-                <label for="social-tiktok" data-i18n="branding.social.tiktokUrl">TikTok</label>
-                <input type="url" id="social-tiktok" placeholder="https://tiktok.com/@yourhandle" />
-              </div>
-              <div class="form-field">
-                <label for="social-youtube" data-i18n="branding.social.youtubeUrl">YouTube</label>
-                <input type="url" id="social-youtube" placeholder="https://youtube.com/@yourhandle" />
-              </div>
-              <div class="form-field">
-                <label for="social-behance" data-i18n="branding.social.behanceUrl">Behance</label>
-                <input type="url" id="social-behance" placeholder="https://behance.net/yourhandle" />
-              </div>
-              <div class="form-field">
-                <label for="social-telegram" data-i18n="branding.social.telegramUrl">Telegram</label>
-                <input type="text" id="social-telegram" placeholder="https://t.me/yourhandle" />
-              </div>
-            </div>
-          </div>
-        </div>
 
         <!-- THEME & BACKGROUNDS VIEW (merged) -->
         <section id="view-theme" class="admin-view" aria-labelledby="theme-title">
@@ -736,7 +711,7 @@
       </main>
 
       <!-- CONFIRMATION MODAL (replaces confirm()) -->
-      <div id="confirm-modal" class="modal confirm-content" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+      <div id="confirm-modal" class="modal confirm-content" role="dialog" aria-modal="true" aria-labelledby="confirm-title" style="display:none;">
         <div class="modal-backdrop"></div>
         <div class="modal-content">
           <header class="modal-header">
