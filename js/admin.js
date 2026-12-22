@@ -2157,6 +2157,7 @@
       }
     });
   }
+  function getSubmissions() { try { return JSON.parse(localStorage.getItem(STORAGE_SUBMISSIONS) || "[]"); } catch { return []; } }
   function setSubmissions(o) { localStorage.setItem(STORAGE_SUBMISSIONS, JSON.stringify(o)); }
 
   function renderSubmissions() {
