@@ -700,6 +700,18 @@
       "nav.contact": "Nav: Contact",
       "nav.contactMe": "Nav: Contact Me",
 
+      // Studio: Live Preview & JSON Inspector
+      "nav.livePreview": "Live Preview",
+      "nav.jsonInspector": "JSON Inspector",
+      "preview.title": "Live Preview",
+      "preview.refresh": "Refresh",
+      "preview.desktop": "Desktop",
+      "preview.mobile": "Mobile (375px)",
+      "inspector.title": "JSON State Inspector",
+      "inspector.copy": "Copy",
+      "inspector.validate": "Validate",
+      "inspector.save": "Save",
+
       // Projects
       "projects.manager": "Projects / Portfolio Manager",
       "projects.addNew": "Add New Project",
@@ -1000,6 +1012,17 @@
       "nav.contactMe": "تنقل: تواصل معي",
 
       // Projects
+      "nav.livePreview": "المعاينة المباشرة",
+      "nav.jsonInspector": "مفتش الحالة JSON",
+      "preview.title": "المعاينة المباشرة",
+      "preview.refresh": "تحديث",
+      "preview.desktop": "سطح المكتب",
+      "preview.mobile": "الجوال (375 بكسل)",
+      "inspector.title": "مفتش حالة JSON",
+      "inspector.copy": "نسخ",
+      "inspector.validate": "تحقق",
+      "inspector.save": "حفظ",
+
       "projects.manager": "مدير المشاريع / المعرض",
       "projects.addNew": "إضافة مشروع جديد",
       "projects.managerHint": "إدارة كاملة: إضافة، تعديل، حذف، ترتيب. يدعم صورة الغلاف، معرض الصور، روابط العرض/المستودع، ووضع مميز.",
@@ -1073,15 +1096,18 @@
       }
     });
 
-    // nav buttons
+    // nav buttons (preserve SVG icons - text lives in inner span, translated via data-i18n above)
     document.querySelectorAll(".admin-nav-btn").forEach((b) => {
-      const key = b.dataset.view;
-      if (t[key]) b.textContent = t[key];
+      const span = b.querySelector("span[data-i18n]");
+      const key = span ? span.getAttribute("data-i18n") : null;
+      if (span && key && t[key]) span.textContent = t[key];
     });
     // view title
     const activeBtn = document.querySelector(".admin-nav-btn.active");
+    const activeSpan = activeBtn ? activeBtn.querySelector("span[data-i18n]") : null;
     const titleEl = document.getElementById("admin-page-title");
-    if (activeBtn && titleEl) titleEl.textContent = activeBtn.textContent;
+    if (activeSpan && titleEl) titleEl.textContent = activeSpan.textContent;
+    else if (activeBtn && titleEl) titleEl.textContent = activeBtn.textContent;
     // view site link
     const back = document.querySelector(".admin-back");
     if (back) back.textContent = t.viewSite;
@@ -2397,7 +2423,282 @@
     updateStats();
     renderContent();
   })();
+
+// ===== Studio Dashboard: Command Palette =====
+(function initCommandPalette() {
+  const modal = document.getElementById("cmd-modal");
+  const backdrop = document.getElementById("cmd-backdrop");
+  const input = document.getElementById("cmd-input");
+  const list = document.getElementById("cmd-list");
+
+  let commands = [];
+  let activeIndex = -1;
+
+  function buildCommands() {
+    commands = [
+      { id: "jump-overview", label: { en: "Overview", ar: "نظرة عامة" }, view: "overview" },
+      { id: "jump-branding", label: { en: "General & Branding", ar: "الهوية والتواصل" }, view: "branding" },
+      { id: "jump-content", label: { en: "Content Editor", ar: "المحتوى والأقسام" }, view: "content" },
+      { id: "jump-projects", label: { en: "Projects Manager", ar: "إدارة المشاريع" }, view: "projects" },
+      { id: "jump-submissions", label: { en: "Submissions", ar: "الطلبات" }, view: "submissions" },
+      { id: "jump-theme", label: { en: "Theme & Backgrounds", ar: "الألوان والخلفيات" }, view: "theme" },
+      { id: "jump-settings", label: { en: "Backup & Reset", ar: "النسخ الاحتياطي" }, view: "settings" },
+      { id: "jump-preview", label: { en: "Live Preview", ar: "المعاينة المباشرة" }, view: "preview" },
+      { id: "jump-inspector", label: { en: "JSON Inspector", ar: "مفتش الحالة JSON" }, view: "inspector" },
+      { id: "add-project", label: { en: "Add New Project", ar: "إضافة مشروع جديد" }, action: "addProject" },
+      { id: "toggle-dark", label: { en: "Toggle Dark/Light Mode", ar: "تبديل الوضع الداكن/الفاتح" }, action: "toggleDark" },
+      { id: "switch-lang", label: { en: "Switch Language AR/EN", ar: "تبديل اللغة EN/AR" }, action: "switchLang" },
+      { id: "export-json", label: { en: "Export JSON Backup", ar: "تصدير نسخة احتياطية JSON" }, action: "exportJson" },
+    ];
+  }
+
+  function t(label) {
+    const lang = currentLang();
+    return label[lang === "ar" ? "ar" : "en"] || label.en;
+  }
+
+  function renderCommands(filter = "") {
+    const f = filter.toLowerCase();
+    list.innerHTML = "";
+    const filtered = commands.filter((c) => {
+      if (!f) return true;
+      return t(c.label).toLowerCase().includes(f) || c.id.toLowerCase().includes(f);
+    });
+    filtered.forEach((c, i) => {
+      const li = document.createElement("li");
+      li.className = "cmd-item" + (i === activeIndex ? " active" : "");
+      li.role = "option";
+      li.textContent = t(c.label);
+      li.dataset.id = c.id;
+      li.addEventListener("click", () => executeCommand(c));
+      list.appendChild(li);
+    });
+  }
+
+  function setActive(index) {
+    activeIndex = index;
+    document.querySelectorAll(".cmd-item").forEach((li, i) => {
+      li.classList.toggle("active", i === activeIndex);
+    });
+  }
+
+  function executeCommand(c) {
+    closePalette();
+    if (c.view) {
+      const btn = document.querySelector('.admin-nav-btn[data-view="' + c.view + '"]');
+      if (btn) btn.click();
+    }
+    if (c.action === "addProject") {
+      const btn = document.getElementById("add-content");
+      if (btn) btn.click();
+    }
+    if (c.action === "toggleDark") {
+      const tg = document.getElementById("theme-toggle-admin");
+      if (tg) tg.click();
+    }
+    if (c.action === "switchLang") {
+      const lg = document.getElementById("admin-lang");
+      if (lg) lg.click();
+    }
+    if (c.action === "exportJson") {
+      const btn = document.getElementById("export-config-btn") || document.getElementById("exportBtn");
+      if (btn) btn.click();
+    }
+  }
+
+  function openPalette() {
+    buildCommands();
+    activeIndex = 0;
+    renderCommands();
+    modal.style.display = "flex";
+    input.value = "";
+    input.focus();
+    setActive(0);
+  }
+
+  function closePalette() {
+    modal.style.display = "none";
+    input.value = "";
+    activeIndex = -1;
+    renderCommands();
+  }
+
+  input.addEventListener("input", () => {
+    activeIndex = 0;
+    renderCommands(input.value);
+  });
+
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { e.preventDefault(); closePalette(); return; }
+    if (e.key === "ArrowDown") { e.preventDefault(); setActive(Math.min(activeIndex + 1, document.querySelectorAll(".cmd-item").length - 1)); return; }
+    if (e.key === "ArrowUp") { e.preventDefault(); setActive(Math.max(activeIndex - 1, 0)); return; }
+    if (e.key === "Enter") { e.preventDefault(); const sel = document.querySelectorAll(".cmd-item")[activeIndex]; if (sel) { const cmd = commands.find((c) => c.id === sel.dataset.id); if (cmd) executeCommand(cmd); } return; }
+  });
+
+  backdrop.addEventListener("click", closePalette);
+
+  document.getElementById("cmd-trigger")?.addEventListener("click", () => {
+    if (modal.style.display === "flex") closePalette(); else openPalette();
+  });
+
+  window.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (modal.style.display === "flex") closePalette(); else openPalette();
+    }
+  });
+
+  window.openCommandPalette = openPalette;
 })();
+
+// ===== Studio Dashboard: Live Preview =====
+(function initLivePreview() {
+  const iframe = document.getElementById("live-preview-iframe");
+  const wrap = document.getElementById("preview-frame-wrap");
+  const refreshBtn = document.getElementById("refresh-preview");
+  const viewportBtns = document.querySelectorAll(".viewport-btn");
+
+  if (!iframe) return;
+
+  function setViewport(mode) {
+    viewportBtns.forEach((b) => {
+      const active = b.dataset.viewport === mode;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-pressed", active);
+    });
+    if (mode === "mobile") {
+      wrap.style.maxWidth = "375px";
+      iframe.style.width = "375px";
+    } else {
+      wrap.style.maxWidth = "1280px";
+      iframe.style.width = "100%";
+    }
+  }
+
+  viewportBtns.forEach((b) => {
+    b.addEventListener("click", () => setViewport(b.dataset.viewport));
+  });
+
+  refreshBtn.addEventListener("click", () => {
+    iframe.src = "index.html?v=" + Date.now();
+  });
+
+  // Auto-refresh on content save
+  window.addEventListener("alonso-content-change", () => {
+    iframe.src = "index.html?v=" + Date.now();
+  });
+})();
+
+// ===== Studio Dashboard: JSON State Inspector =====
+(function initJsonInspector() {
+  const select = document.getElementById("inspector-key");
+  const editor = document.getElementById("inspector-editor");
+  const copyBtn = document.getElementById("inspector-copy");
+  const validateBtn = document.getElementById("inspector-validate");
+  const saveBtn = document.getElementById("inspector-save");
+  const status = document.getElementById("inspector-status");
+
+  if (!select || !editor) return;
+
+  const STORAGE_KEYS = {
+    "alonso-content-overrides": STORAGE_CONTENT,
+    "alonso-theme-overrides": STORAGE_THEME,
+    "alonso-bg-overrides": STORAGE_BG,
+    "alonso-submissions": STORAGE_SUBMISSIONS,
+    "alonso-projects": STORAGE_PROJECTS,
+    "alonso-social-urls": STORAGE_SOCIAL_URLS,
+  };
+
+  function setStatus(msg, ok) {
+    status.textContent = msg;
+    status.className = "inspector-status " + (ok ? "ok" : "err");
+  }
+
+  function loadKey() {
+    const key = select.value;
+    const lsKey = STORAGE_KEYS[key] || key;
+    const val = localStorage.getItem(lsKey) || "";
+    editor.value = val;
+    try {
+      JSON.parse(val || "{}");
+      setStatus("Valid JSON", true);
+    } catch {
+      setStatus("Empty or invalid JSON", false);
+    }
+  }
+
+  select.addEventListener("change", loadKey);
+
+  copyBtn.addEventListener("click", () => {
+    navigator.clipboard.writeText(editor.value).then(() => {
+      setStatus("Copied to clipboard", true);
+    });
+  });
+
+  validateBtn.addEventListener("click", () => {
+    try {
+      JSON.parse(editor.value || "{}");
+      setStatus("Valid JSON", true);
+    } catch (e) {
+      setStatus("Invalid JSON: " + e.message, false);
+    }
+  });
+
+  saveBtn.addEventListener("click", () => {
+    const key = select.value;
+    const lsKey = STORAGE_KEYS[key] || key;
+    try {
+      JSON.parse(editor.value || "{}");
+      localStorage.setItem(lsKey, editor.value);
+      setStatus("Saved to localStorage", true);
+      window.dispatchEvent(new CustomEvent("alonso-content-change"));
+    } catch (e) {
+      setStatus("Cannot save invalid JSON", false);
+    }
+  });
+
+  // Initial load
+  loadKey();
+})();
+
+// ===== Studio Dashboard: Developer Status Bar =====
+(function initDevStatusBar() {
+  const themeLabel = document.getElementById("dev-theme-label");
+  const langLabel = document.getElementById("dev-lang-label");
+  const fill = document.getElementById("dev-storage-fill");
+  const text = document.getElementById("dev-storage-text");
+
+  function update() {
+    const theme = document.documentElement.dataset.theme || "dark";
+    const lang = currentLang();
+    if (themeLabel) themeLabel.textContent = "Theme: " + (theme === "light" ? "Light" : "Dark");
+    if (langLabel) langLabel.textContent = "Lang: " + lang.toUpperCase();
+
+    const keys = [
+      STORAGE_CONTENT, STORAGE_THEME, STORAGE_BG, STORAGE_SUBMISSIONS,
+      STORAGE_PROJECTS, STORAGE_SOCIAL_URLS,
+    ];
+    let totalBytes = 0;
+    const quota = 5 * 1024 * 1024; // 5 MB
+    keys.forEach((k) => {
+      const v = localStorage.getItem(k) || "";
+      totalBytes += new Blob([v]).size;
+    });
+    const pct = Math.min(100, Math.round((totalBytes / quota) * 100));
+    if (fill) fill.style.width = pct + "%";
+    if (text) text.textContent = formatBytes(totalBytes) + " / 5 MB";
+    fill.setAttribute("aria-valuenow", pct);
+  }
+
+  update();
+  window.addEventListener("storage", update);
+  window.addEventListener("alonso-content-change", update);
+  window.addEventListener("alonso-lang-change", update);
+  document.getElementById("theme-toggle-admin")?.addEventListener("click", update);
+  document.getElementById("admin-lang")?.addEventListener("click", update);
+})();
+
+// Spinner animation CSS injected dynamically
 
 // Spinner animation CSS injected dynamically
 const style = document.createElement("style");

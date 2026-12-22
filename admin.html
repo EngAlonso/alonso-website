@@ -31,6 +31,9 @@
           <span class="status-indicator" id="status-indicator"></span>
           <span class="status-text" id="status-text">تم الحفظ</span>
         </div>
+        <button class="btn btn-sm topbar-search-pill" id="cmd-trigger" title="Command palette (Ctrl+K)" aria-label="Command palette">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
       </div>
       <div class="topbar-right">
         <button id="theme-toggle-admin" class="theme-toggle btn btn-sm" aria-label="Toggle dark mode" title="Toggle dark/light mode">🌙</button>
@@ -76,6 +79,14 @@
           <button class="admin-nav-btn" data-view="settings">
             <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
             <span data-i18n="nav.backupImport">Backup & Reset</span>
+          </button>
+          <button class="admin-nav-btn" data-view="preview">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            <span data-i18n="nav.livePreview">Live Preview</span>
+          </button>
+          <button class="admin-nav-btn" data-view="inspector">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+            <span data-i18n="nav.jsonInspector">JSON Inspector</span>
           </button>
         </nav>
         <a href="index.html" class="admin-back" target="_blank" rel="noopener">
@@ -708,6 +719,55 @@
             </div>
           </div>
         </section>
+        <!-- LIVE PREVIEW VIEW -->
+        <section id="view-preview" class="admin-view" aria-labelledby="preview-title">
+          <div class="admin-card">
+            <header class="card-header card-header-flex">
+              <h2 id="preview-title" class="card-title" data-i18n="preview.title">Live Preview</h2>
+              <div class="preview-viewport-switcher" role="group" aria-label="Viewport">
+                <button class="btn btn-sm viewport-btn active" data-viewport="desktop" aria-pressed="true" data-i18n="preview.desktop">Desktop</button>
+                <button class="btn btn-sm viewport-btn" data-viewport="mobile" aria-pressed="false" data-i18n="preview.mobile">Mobile (375px)</button>
+              </div>
+            </header>
+            <div class="card-body preview-card-body">
+              <div class="preview-frame-wrap" id="preview-frame-wrap">
+                <iframe id="live-preview-iframe" class="live-preview-iframe" src="index.html" title="Live site preview" loading="lazy"></iframe>
+              </div>
+              <div class="preview-actions">
+                <button id="refresh-preview" class="btn btn-outline btn-sm" data-i18n="preview.refresh">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                  <span data-i18n="preview.refresh">Refresh</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- JSON INSPECTOR VIEW -->
+        <section id="view-inspector" class="admin-view" aria-labelledby="inspector-title">
+          <div class="admin-card">
+            <header class="card-header card-header-flex">
+              <h2 id="inspector-title" class="card-title" data-i18n="inspector.title">JSON State Inspector</h2>
+              <div class="inspector-controls">
+                <select id="inspector-key" aria-label="Storage key">
+                  <option value="alonso-content-overrides">alonso-content-overrides</option>
+                  <option value="alonso-theme-overrides">alonso-theme-overrides</option>
+                  <option value="alonso-bg-overrides">alonso-bg-overrides</option>
+                  <option value="alonso-submissions">alonso-submissions</option>
+                  <option value="alonso-projects">alonso-projects</option>
+                  <option value="alonso-social-urls">alonso-social-urls</option>
+                </select>
+                <button id="inspector-copy" class="btn btn-outline btn-sm" data-i18n="inspector.copy">Copy</button>
+                <button id="inspector-validate" class="btn btn-outline btn-sm" data-i18n="inspector.validate">Validate</button>
+                <button id="inspector-save" class="btn btn-primary btn-sm" data-i18n="inspector.save">Save</button>
+              </div>
+            </header>
+            <div class="card-body">
+              <textarea id="inspector-editor" class="inspector-editor" spellcheck="false" aria-label="JSON editor"></textarea>
+              <p id="inspector-status" class="inspector-status" aria-live="polite"></p>
+            </div>
+          </div>
+        </section>
       </main>
 
       <!-- CONFIRMATION MODAL (replaces confirm()) -->
@@ -727,6 +787,42 @@
           </div>
         </div>
       </div>
+
+      <!-- COMMAND PALETTE MODAL -->
+      <div id="cmd-modal" class="cmd-modal" role="dialog" aria-modal="true" aria-labelledby="cmd-modal-title" style="display:none;">
+        <div class="cmd-backdrop" id="cmd-backdrop"></div>
+        <div class="cmd-panel" role="document">
+          <header class="cmd-header">
+            <input id="cmd-input" class="cmd-input" type="text" placeholder="Type a command or search…" aria-label="Command palette" autocomplete="off" />
+          </header>
+          <ul id="cmd-list" class="cmd-list" role="listbox" aria-label="Commands"></ul>
+          <footer class="cmd-footer">
+            <span class="cmd-hint">↑↓ navigate</span>
+            <span class="cmd-hint">↵ select</span>
+            <span class="cmd-hint">Esc close</span>
+          </footer>
+        </div>
+      </div>
+
+      <!-- DEVELOPER STATUS BAR -->
+      <footer class="dev-status-bar" id="dev-status-bar" role="contentinfo">
+        <div class="dev-status-left">
+          <span id="dev-theme-label">Theme: dark</span>
+          <span class="dev-sep" aria-hidden="true">|</span>
+          <span id="dev-lang-label">Lang: ar</span>
+        </div>
+        <div class="dev-status-center">
+          <span class="dev-storage-label">localStorage</span>
+          <div class="dev-storage-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="dev-storage-fill" class="dev-storage-fill"></div>
+          </div>
+          <span id="dev-storage-text">0 / 0 KB</span>
+        </div>
+        <div class="dev-status-right">
+          <kbd class="dev-kbd">Ctrl+K</kbd>
+          <span class="dev-hint">Command Palette</span>
+        </div>
+      </footer>
 
     </div>
   </div>
