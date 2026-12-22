@@ -27,7 +27,7 @@
   --admin-text-muted: #b7c0c6;
   --admin-card-bg: #0E1C16;
   --admin-card-bg-rgb: 14, 28, 22;
-  --admin-border: #1A212B;
+  --admin-border: rgba(46, 204, 138, 0.25);
   --admin-border-focus: #2ECC8A;
   --admin-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.55);
   --admin-shadow-sm: 0 4px 20px -4px rgba(0, 0, 0, 0.45);
@@ -147,8 +147,8 @@ textarea {
 
 /* ---------- Reveal Animations ---------- */
 .reveal {
-  opacity: 0;
-  transform: translateY(20px);
+  opacity: 1;
+  transform: translateY(0);
   transition: opacity var(--dur-reveal) var(--ease-smooth),
               transform var(--dur-reveal) var(--ease-smooth);
 }
@@ -160,12 +160,12 @@ textarea {
 
 /* Stagger children container */
 .stagger-children {
-  opacity: 0;
+  opacity: 1;
 }
 
 .stagger-children .stagger-item {
-  opacity: 0;
-  transform: translateY(20px);
+  opacity: 1;
+  transform: translateY(0);
   transition: opacity var(--dur-reveal) var(--ease-smooth),
               transform var(--dur-reveal) var(--ease-smooth);
 }
@@ -186,7 +186,7 @@ textarea {
 .stagger-item:nth-child(8) { transition-delay: calc(var(--stagger-base) * 8); }
 
 .reveal-fade {
-  opacity: 0;
+  opacity: 1;
   transition: opacity var(--dur-reveal) var(--ease-smooth);
 }
 
@@ -195,8 +195,8 @@ textarea {
 }
 
 .reveal-slide-up {
-  opacity: 0;
-  transform: translateY(30px);
+  opacity: 1;
+  transform: translateY(0);
   transition: opacity var(--dur-reveal) var(--ease-smooth),
               transform var(--dur-reveal) var(--ease-smooth);
 }
@@ -207,8 +207,8 @@ textarea {
 }
 
 .reveal-scale {
-  opacity: 0;
-  transform: scale(0.95);
+  opacity: 1;
+  transform: scale(1);
   transition: opacity var(--dur-reveal) var(--ease-smooth),
               transform var(--dur-reveal) var(--ease-smooth);
 }
@@ -589,7 +589,7 @@ textarea {
 .admin-main {
   flex: 1;
   min-width: 0;
-  padding: 24px;
+  padding: 24px 20px 48px;
   overflow-y: auto;
 }
 
@@ -1517,13 +1517,42 @@ textarea:focus-visible {
 }
 .cmd-hint { display: inline-flex; gap: 4px; }
 
-/* ---------- Part 2: Dev Status Bar ---------- */
-.dev-status-bar {
+.storage-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  direction: ltr;
+}
+.storage-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 6px 16px;
+  padding: 8px 12px;
+  border: 1px solid var(--admin-border);
+  border-radius: var(--admin-radius-sm);
+  background: var(--admin-card-bg);
+  font-size: 12px;
+  direction: ltr;
+}
+.storage-item strong { font-family: "JetBrains Mono", monospace; }
+.storage-total {
+  grid-column: 1 / -1;
+  font-weight: 700;
+  border-color: rgba(46, 204, 138, 0.25);
+}
+
+/* ---------- Part 2: Dev Status Bar ---------- */
+.dev-status-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 32px;
+  z-index: 120;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
   font-size: 11px;
   font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
   color: var(--admin-text-muted);
