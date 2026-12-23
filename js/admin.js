@@ -1567,7 +1567,7 @@
           </div>
           <div class="form-field" data-show-for="color">
             <label data-i18n="bg.color">Color</label>
-            <input type="color" data-field="color" data-section="${section.id}" value="${escapeAttr(bg.color || "")}" />
+            <input type="color" data-field="color" data-section="${section.id}" value="${escapeAttr(bg.color || "#2ECC8A")}" />
           </div>
           <div class="form-field" data-show-for="gradient">
             <label data-i18n="bg.gradient">Gradient (CSS)</label>
