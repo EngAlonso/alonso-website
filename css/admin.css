@@ -27,6 +27,8 @@
   --admin-text-muted: #b7c0c6;
   --admin-card-bg: #0E1C16;
   --admin-card-bg-rgb: 14, 28, 22;
+  --admin-nested-bg: #13261E;
+  --admin-nested-bg-rgb: 19, 38, 30;
   --admin-border: rgba(46, 204, 138, 0.25);
   --admin-border-focus: #2ECC8A;
   --admin-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.55);
@@ -56,6 +58,7 @@
   --admin-text: #1A1A1A;
   --admin-text-muted: #555;
   --admin-card-bg: #FFFFFF;
+  --admin-nested-bg: #F3F7F5;
   --admin-border: rgba(46, 204, 138, 0.18);
   --admin-border-focus: #2ECC8A;
   --admin-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.08);
@@ -85,8 +88,8 @@
 }
 .topbar-search-pill svg { width: 14px; height: 14px; }
 :root[data-theme="light"] .inspector-editor {
-  background: #eef6f2;
-  color: #1a4a34;
+  background: #FFFFFF;
+  color: #0D1B15;
 }
 :root[data-theme="light"] .inspector-editor::placeholder {
   color: #5a8a73;
@@ -397,7 +400,7 @@ textarea {
   color: var(--admin-text-muted);
   padding: 6px 10px;
   border-radius: var(--admin-radius-sm);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--admin-nested-bg);
   border: 1px solid transparent;
   transition: var(--admin-transition-fast);
   white-space: nowrap;
@@ -417,7 +420,7 @@ textarea {
 
 .save-status.saving {
   color: var(--admin-text-muted);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--admin-nested-bg);
   border-color: var(--admin-border);
 }
 
@@ -550,7 +553,8 @@ textarea {
   width: 20px;
   height: 20px;
   flex-shrink: 0;
-  color: var(--admin-text-muted);
+  color: #B8C7C0;
+  stroke: currentColor;
 }
 
 .admin-nav-btn:hover {
@@ -560,7 +564,7 @@ textarea {
 
 .admin-nav-btn:hover svg,
 .admin-nav-btn.active svg {
-  color: var(--admin-accent);
+  color: #2ECC8A;
 }
 
 .admin-nav-btn.active {
@@ -645,7 +649,7 @@ textarea {
   justify-content: space-between;
   padding: 16px 20px;
   border-bottom: 1px solid var(--admin-border);
-  background: rgba(0, 0, 0, 0.15);
+  background: var(--admin-nested-bg);
 }
 
 .card-header-flex {
@@ -655,7 +659,7 @@ textarea {
   gap: 12px;
   padding: 16px 20px;
   border-bottom: 1px solid var(--admin-border);
-  background: rgba(0, 0, 0, 0.15);
+  background: var(--admin-nested-bg);
   flex-wrap: wrap;
 }
 
@@ -685,7 +689,7 @@ textarea {
   gap: 10px;
   padding: 12px 20px;
   border-top: 1px solid var(--admin-border);
-  background: rgba(0, 0, 0, 0.1);
+  background: var(--admin-nested-bg);
 }
 
 /* ---------- Form Grid & Fields ---------- */
@@ -839,7 +843,7 @@ textarea {
   height: 100px;
   border: 1px dashed var(--admin-border);
   border-radius: var(--admin-radius-sm);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--admin-nested-bg);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1169,7 +1173,7 @@ textarea {
   justify-content: space-between;
   padding: 18px 22px;
   border-bottom: 1px solid var(--admin-border);
-  background: rgba(0, 0, 0, 0.15);
+  background: var(--admin-nested-bg);
 }
 
 .modal-header h3 {
@@ -1193,7 +1197,7 @@ textarea {
 
 .modal-close:hover {
   color: var(--admin-text);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--admin-nested-bg);
 }
 
 .modal-body {
@@ -1209,7 +1213,7 @@ textarea {
   gap: 10px;
   padding: 14px 22px;
   border-top: 1px solid var(--admin-border);
-  background: rgba(0, 0, 0, 0.1);
+  background: var(--admin-nested-bg);
 }
 
 .modal-section {
@@ -1316,7 +1320,7 @@ table.admin-table td {
 table.admin-table th {
   font-weight: 700;
   color: var(--admin-text-muted);
-  background: rgba(0, 0, 0, 0.1);
+  background: var(--admin-nested-bg);
 }
 
 table.admin-table td {
@@ -1463,7 +1467,7 @@ textarea:focus-visible {
 .viewport-btn.active { background: var(--admin-accent); color: #052617; border-color: var(--admin-accent); }
 .preview-frame-wrap {
   width: 100%;
-  background: #000;
+  background: var(--admin-card-bg);
   border: 1px solid var(--admin-border);
   border-radius: var(--admin-radius);
   overflow: hidden;
@@ -1500,8 +1504,8 @@ textarea:focus-visible {
   font-size: 13px;
   line-height: 1.5;
   padding: 14px;
-  background: #0b1a14;
-  color: #cfe8dc;
+  background: var(--admin-card-bg);
+  color: var(--admin-text);
   border: 1px solid var(--admin-border);
   border-radius: var(--admin-radius-sm);
   resize: vertical;
