@@ -442,9 +442,10 @@ textarea {
 .btn.btn-lg { padding: 10px 18px; font-size: 14px; }
 
 .btn.btn-primary {
-  background: var(--admin-accent);
-  color: #052617;
-  border-color: var(--admin-accent);
+  background: #2ECC8A;
+  color: #09130F;
+  border-color: #2ECC8A;
+  font-weight: 700;
 }
 
 .btn.btn-primary:hover {
@@ -895,6 +896,38 @@ textarea {
   font-weight: 500;
   color: var(--admin-text-muted);
   text-align: start;
+}
+
+/* ---------- Dark mode KPI card text (force bright) ---------- */
+:not([data-theme="light"]) .kpi-card,
+[data-theme="dark"] .kpi-card {
+  color: #F2F2ED;
+}
+:not([data-theme="light"]) .kpi-card *,
+[data-theme="dark"] .kpi-card * {
+  color: #F2F2ED !important;
+}
+:not([data-theme="light"]) .kpi-card .kpi-value,
+[data-theme="dark"] .kpi-card .kpi-value {
+  color: #F2F2ED !important;
+}
+/* Accent figure: the storage/usage readout stays emerald */
+:not([data-theme="light"]) .kpi-card-storage .kpi-value,
+[data-theme="dark"] .kpi-card-storage .kpi-value {
+  color: #2ECC8A !important;
+}
+
+/* ---------- Light mode storage breakdown (white/mint, dark text) ---------- */
+[data-theme="light"] #overview-storage-info,
+[data-theme="light"] #overview-storage-info .storage-grid {
+  background: #FFFFFF;
+  color: #0D1B15;
+}
+[data-theme="light"] #overview-storage-info .storage-item,
+[data-theme="light"] #overview-storage-info .storage-total {
+  background: #F8FBF9;
+  color: #0D1B15;
+  border-color: rgba(46, 204, 138, 0.18);
 }
 
 .storage-bar {

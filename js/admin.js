@@ -2350,7 +2350,7 @@
     kpiGrid.innerHTML = kpis.map((k, i) => `
       <div class="kpi-card${i === 3 ? " kpi-card-storage" : ""}">
         <div class="kpi-label">${escapeHtml(k.label)}</div>
-        <div class="kpi-value">${escapeHtml(k.value)}</div>
+        <div class="kpi-value">${i === 3 ? "<span dir=\"ltr\">" + k.value + "</span>" : escapeHtml(k.value)}</div>
         ${i === 3 ? `
           <div class="storage-bar"><div class="storage-fill" id="overview-storage-fill" style="width:45%"></div></div>
         ` : ""}
@@ -2687,7 +2687,7 @@
     });
     const pct = Math.min(100, Math.round((totalBytes / quota) * 100));
     if (fill) fill.style.width = pct + "%";
-    if (text) text.textContent = formatBytes(totalBytes) + " / 5 MB";
+    if (text) text.innerHTML = "<span dir=\"ltr\">" + formatBytes(totalBytes) + " / 5 MB</span>";
     fill.setAttribute("aria-valuenow", pct);
   }
 
