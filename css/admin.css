@@ -318,38 +318,54 @@ textarea {
 }
 
 .brand {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
+  direction: ltr;
 }
 
+/* Subtle emerald glow on the brand mark, matching index.html's .logo mark glow */
 .nav-logo {
-  width: 32px;
-  height: 32px;
+  width: auto;
+  height: 28px;
+  max-width: 44px;
   object-fit: contain;
   flex-shrink: 0;
+  direction: ltr;
+  filter: drop-shadow(0 0 6px rgba(46, 204, 138, 0.45))
+          drop-shadow(0 0 14px rgba(46, 204, 138, 0.22));
 }
 
 .brand-text {
   display: inline-flex;
+  align-items: center;
   gap: 0;
+  line-height: 1;
+  direction: ltr;
+  unicode-bidi: isolate;
   min-width: 0;
 }
 
-.brand-1 {
-  font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
-  font-weight: 800;
-  font-size: 18px;
-  color: var(--admin-text);
-  white-space: nowrap;
-}
-
+.brand-1,
 .brand-2 {
   font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
   font-weight: 800;
   font-size: 18px;
-  color: var(--admin-accent);
+  letter-spacing: -1px;
   white-space: nowrap;
+}
+
+/* ALON — crisp white in Dark Mode, near-black in Light Mode */
+.brand-1 {
+  color: #F2F2ED !important;
+}
+[data-theme="light"] .brand-1 {
+  color: #0D1B15 !important;
+}
+
+/* SO — vibrant emerald, zero space between ALON and SO */
+.brand-2 {
+  color: #2ECC8A !important;
 }
 
 .topbar-divider {
@@ -1387,7 +1403,7 @@ textarea:focus-visible {
   }
 
   .nav-logo {
-    width: 28px;
+    width: auto;
     height: 28px;
   }
 
