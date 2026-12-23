@@ -17,9 +17,9 @@
       "nav.projects": "Projects",
       "nav.contact": "Contact",
       "nav.contactMe": "Contact Me",
-      "hero.badge": "Web Designer & Developer",
-      "hero.title": 'Building <span class="highlight">Exceptional</span> Digital Experiences',
-      "hero.subtitle": "Modern UI design and responsive web development with a creative technical touch, focusing on performance and user experience.",
+      "hero.badge": "— Design & Engineering Agency",
+      "hero.title": "ALONSO",
+      "hero.subtitle": "We are ALONSO — a design and software engineering team building fast websites, online stores, and custom management systems for business owners in Egypt and the Gulf. No ready-made templates. No bloated code. Just systems that work.",
       "hero.myWork": "My Work",
       "hero.contactMe": "Contact Me",
       "hero.projects": "Projects",
@@ -142,9 +142,9 @@
       "nav.projects": "المشاريع",
       "nav.contact": "تواصل",
       "nav.contactMe": "تواصل معي",
-      "hero.badge": "مصمم ومطور مواقع",
-      "hero.title": 'بناء <span class="highlight">تجارب رقمية</span> استثنائية',
-      "hero.subtitle": "تصميم واجهات عصرية وتطوير مواقع متجاوبة بلمسة تقنية إبداعية، مع تركيز على الأداء وتجربة المستخدم.",
+      "hero.badge": "— وكالة تصميم وهندسة برمجيات",
+      "hero.title": "ALONSO",
+      "hero.subtitle": "نحن ألونسو — فريق تصميم وهندسة برمجيات يبني مواقع ويب سريعة ومتاجر إلكترونية وأنظمة إدارة مخصصة لأصحاب الأعمال في مصر والخليج. لا قوالب جاهزة. لا كود باهظ. فقط أنظمة تعمل.",
       "hero.myWork": "أعمالي",
       "hero.contactMe": "تواصل معي",
       "hero.projects": "مشاريع",
@@ -2722,7 +2722,7 @@
     });
     const pct = Math.min(100, Math.round((totalBytes / quota) * 100));
     if (fill) fill.style.width = pct + "%";
-    if (text) text.innerHTML = "<span dir=\"ltr\">" + formatBytes(totalBytes) + " / 5 MB</span>";
+    if (text) text.innerHTML = "<span class=\"dev-storage-text-ltr\">" + formatBytes(totalBytes) + " / 5 MB</span>";
     fill.setAttribute("aria-valuenow", pct);
   }
 

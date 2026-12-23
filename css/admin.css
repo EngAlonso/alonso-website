@@ -944,6 +944,12 @@ textarea {
   color: #2ECC8A !important;
 }
 
+/* Light mode KPI card text (dark, readable on white cards) */
+[data-theme="light"] .kpi-card { color: #1A1A1A; }
+[data-theme="light"] .kpi-card * { color: #1A1A1A !important; }
+[data-theme="light"] .kpi-card .kpi-value,
+[data-theme="light"] .kpi-card .kpi-label { color: #1A1A1A !important; }
+
 /* ---------- Light mode storage breakdown (white/mint, dark text) ---------- */
 [data-theme="light"] #overview-storage-info,
 [data-theme="light"] #overview-storage-info .storage-grid {
@@ -1656,6 +1662,7 @@ textarea:focus-visible {
   overflow: hidden;
 }
 .dev-storage-fill { height: 100%; width: 0%; background: var(--admin-accent); transition: width 0.3s ease; }
+.dev-storage-text-ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
 .dev-kbd {
   padding: 1px 6px;
   border: 1px solid var(--admin-border);

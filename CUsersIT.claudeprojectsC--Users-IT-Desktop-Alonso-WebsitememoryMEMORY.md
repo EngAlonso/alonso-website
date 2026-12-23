@@ -1,0 +1,1 @@
+- [admin-light-mode-cache](admin-light-mode-cache.md) — Light-mode black-background fixes required cache-busting on admin.html asset links because browsers served stale CSS/JS
