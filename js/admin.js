@@ -1179,6 +1179,8 @@
   document.querySelectorAll("[data-var]").forEach((inp) => {
     inp.addEventListener("input", (e) => {
       document.documentElement.style.setProperty(inp.dataset.var, inp.value);
+      const valSpan = document.getElementById(inp.id + "-val");
+      if (valSpan) valSpan.textContent = inp.value;
       debouncedSave();
     });
   });
@@ -2385,11 +2387,31 @@
   }
 
   // ===== Light mode color inputs =====
+  // Default hex values so pickers never render #000000; mirrors CSS design tokens.
+  const COLOR_DEFAULTS = {
+    "--admin-accent": "#2ECC8A",
+    "--admin-accent-dark": "#19825A",
+    "--admin-bg": "#09130F",
+    "--admin-card-bg": "#0E1C16",
+    "--admin-text": "#F2F2ED",
+    "--admin-text-muted": "#b7c0c6",
+    "--admin-border": "#2ECC8A",
+    "--shadow-color": "#09130F",
+    "--admin-bg-light": "#F3F7F5",
+    "--admin-text-light": "#1A1A1A",
+    "--admin-text-muted-light": "#555",
+    "--admin-card-bg-light": "#FFFFFF",
+    "--admin-border-light": "#2ECC8A",
+    "--shadow-color-light": "#09130F"
+  };
+
   document.querySelectorAll("[data-var-light]").forEach(inp => {
     inp.addEventListener("input", (e) => {
       const theme = JSON.parse(localStorage.getItem(STORAGE_THEME) || "{}");
       theme[e.target.dataset.varLight + "-light"] = e.target.value;
       localStorage.setItem(STORAGE_THEME, JSON.stringify(theme));
+      const valSpan = document.getElementById(e.target.id + "-val");
+      if (valSpan) valSpan.textContent = e.target.value;
       debouncedSave();
     });
   });
@@ -2403,6 +2425,13 @@
         if (inp) inp.value = theme[k];
       }
     });
+    // Populate defaults so every swatch shows its real theme color (never #000000).
+    document.querySelectorAll("[data-var-light]").forEach(inp => {
+      const key = inp.dataset.varLight + "-light";
+      if (inp.value === "#000000") inp.value = COLOR_DEFAULTS[key] || "#000000";
+      const valSpan = document.getElementById(inp.id + "-val");
+      if (valSpan) valSpan.textContent = inp.value;
+    });
   })();
 
   // ===== Load Saved Values =====
@@ -2411,6 +2440,12 @@
     Object.keys(theme).forEach((k) => {
       const inp = document.querySelector(`[data-var="${k}"]`);
       if (inp) { inp.value = theme[k]; document.documentElement.style.setProperty(k, theme[k]); }
+    });
+    // Populate defaults so every swatch shows its real theme color (never #000000).
+    document.querySelectorAll("[data-var]").forEach(inp => {
+      if (inp.value === "#000000") inp.value = COLOR_DEFAULTS[inp.dataset.var] || "#000000";
+      const valSpan = document.getElementById(inp.id + "-val");
+      if (valSpan) valSpan.textContent = inp.value;
     });
     const bg = getBg();
     if (bg.footer) document.getElementById("footer-bg-image").value = bg.footer;

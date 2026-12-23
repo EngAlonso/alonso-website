@@ -612,6 +612,7 @@ textarea {
   min-width: 0;
   padding: 24px 20px 48px;
   overflow-y: auto;
+  background: var(--admin-bg);
 }
 
 .admin-view {
@@ -650,6 +651,12 @@ textarea {
   padding: 16px 20px;
   border-bottom: 1px solid var(--admin-border);
   background: var(--admin-nested-bg);
+}
+
+.card-header .danger-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
 }
 
 .card-header-flex {
@@ -950,6 +957,20 @@ textarea {
   border-color: rgba(46, 204, 138, 0.18);
 }
 
+/* Backup tab storage breakdown — same clean surfaces */
+[data-theme="light"] #settings-storage-info,
+[data-theme="light"] #settings-storage-info .storage-item,
+[data-theme="light"] #settings-storage-info .storage-total {
+  background: #FFFFFF;
+  color: #0D1B15;
+}
+
+[data-theme="light"] #settings-storage-info .storage-item,
+[data-theme="light"] #settings-storage-info .storage-total {
+  background: #F8FBF9;
+  border-color: rgba(46, 204, 138, 0.18);
+}
+
 .storage-bar {
   margin-top: 14px;
   height: 6px;
@@ -1088,8 +1109,8 @@ textarea {
   padding: 10px 16px;
   font-size: 13px;
   font-weight: 600;
-  color: var(--admin-text-muted);
-  background: var(--admin-card-bg);
+  color: #F2F2ED;
+  background: #13261E;
   border: 1px solid var(--admin-border);
   border-radius: var(--admin-radius-sm);
   cursor: pointer;
@@ -1098,9 +1119,21 @@ textarea {
   flex-shrink: 0;
 }
 
+[data-theme="light"] .content-tab-btn {
+  background: #FFFFFF;
+  color: #0D1B15;
+  border-color: rgba(46, 204, 138, 0.18);
+}
+
 .content-tab-btn:hover {
   border-color: var(--admin-accent);
   color: var(--admin-text);
+}
+
+[data-theme="light"] .content-tab-btn:hover {
+  background: #EAF4EF;
+  color: #0D1B15;
+  border-color: var(--admin-accent);
 }
 
 .content-tab-btn.active {
