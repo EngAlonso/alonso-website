@@ -757,8 +757,8 @@
         });
       },
       {
-        threshold: 0.01,
-        rootMargin: '0px 0px 150px 0px',
+        threshold: 0.05,
+        rootMargin: '0px 0px -40px 0px',
       }
     );
 
@@ -774,8 +774,8 @@
         });
       },
       {
-        threshold: 0.01,
-        rootMargin: '0px 0px 150px 0px',
+        threshold: 0.05,
+        rootMargin: '0px 0px -40px 0px',
       }
     );
 
@@ -793,14 +793,16 @@
       }
     });
 
-    // Add initial hidden state via CSS classes (handled by CSS .reveal { opacity: 0.25; transform: translateY(8px); })
+    // Add initial hidden state via CSS classes (handled by CSS .reveal { opacity: 0; transform: translateY(28px); })
     // The .revealed class triggers the transition to opacity: 1, transform: none
 
-    // Safety fallback: never leave a section ghosted — reveal everything
-    // after 1.5s regardless of observer state (fast checked-out scrolling).
+    // Safety fallback: reveal any section still hidden once it's well within
+    // view, so fast scrolling never leaves content ghosted.
     setTimeout(() => {
-      revealElements.forEach((el) => el.classList.add('revealed'));
-      $$('.stagger-children').forEach((el) => el.classList.add('revealed'));
+      revealElements.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight) el.classList.add('revealed');
+      });
     }, 1500);
   }
 
@@ -1476,10 +1478,17 @@
     // Phase boundaries as fractions of the section's scroll range:
     // P1: 0–25%, P2: 25–50%, P3: 50–75%, P4: 75–100%
     const PHASES = [0.25, 0.50, 0.75, 1.00];
-    // Desktop: keep the background zoom subtle (1 → 1.1) so the full-bleed
-    // scale stays cheap and scrolling matches mobile's smooth 60fps.
-    // Mobile keeps the richer 1 → 1.55 zoom where the viewport is smaller.
-    const ZOOM_MAX = window.matchMedia('(min-width: 769px)').matches ? 1.1 : 1.55;
+    // Desktop gets a deep dive too (1 → 1.65); mobile goes further (1 → 1.9)
+    // where the viewport is smaller.
+    const ZOOM_MAX = window.matchMedia('(min-width: 769px)').matches ? 1.65 : 1.9;
+    // Focal point (% of the dashboard) each stage zooms toward, so the dive
+    // drifts across real details: interface → code → security → control.
+    const FOCALS = [
+      { x: 50, y: 40 },
+      { x: 62, y: 32 },
+      { x: 44, y: 52 },
+      { x: 50, y: 60 },
+    ];
 
     let ticking = false;
     let lastStageIdx = -1;
@@ -1501,9 +1510,16 @@
         ? Math.min(1, Math.max(0, (window.scrollY - stickyStart) / scrollRange))
         : 0;
 
-      // 1) Background zoom: 1 → 1.55, GPU-composited scale from the center
+      // 1) Background zoom: 1 → ZOOM_MAX, GPU-composited scale, with the
+      // focal point drifting per stage so each phase dives into a different detail
       if (zoom) {
         const scale = 1 + (ZOOM_MAX - 1) * progress;
+        const fPos = progress * (FOCALS.length - 1);
+        const fIdx = Math.min(FOCALS.length - 2, Math.floor(fPos));
+        const fT = fPos - fIdx;
+        const fx = FOCALS[fIdx].x + (FOCALS[fIdx + 1].x - FOCALS[fIdx].x) * fT;
+        const fy = FOCALS[fIdx].y + (FOCALS[fIdx + 1].y - FOCALS[fIdx].y) * fT;
+        zoom.style.transformOrigin = `${fx.toFixed(2)}% ${fy.toFixed(2)}%`;
         zoom.style.transform = `scale(${scale.toFixed(4)})`;
       }
 
